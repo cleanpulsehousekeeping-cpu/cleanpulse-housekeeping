@@ -1,46 +1,595 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b3b60"><meta name="description" content="Reliable housekeeping staff supply and cleaning support in Cooch Behar, West Bengal.">
-<title>CleanPulse Housekeeping | Cooch Behar</title>
-<link rel="stylesheet" href="styles.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-</head>
-<body>
-<header class="topbar"><a class="brand" href="#"><span class="brandmark">✚</span><span>CleanPulse <small>HOUSEKEEPING</small></span></a>
-<nav><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#contact">Contact</a><a href="#customer">Customer Login</a><a href="#admin">Admin</a></nav>
-<a class="btn btn-small call-link" id="headerCall" href="tel:+917477569655">Call Now</a><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></header>
-<main>
-<section class="hero"><div class="hero-copy"><span class="eyebrow">YOUR LOCAL HOUSEKEEPING PARTNER</span><h1>Reliable &amp; Verified Housekeeping Staff Supply in <em>Cooch Behar</em></h1><p>Trained, punctual, and ID-verified housekeeping boys and cleaning support staff for homes, offices, clinics, and commercial spaces.</p><div class="actions"><a class="btn" id="heroCall" href="tel:+917477569655">Call Now</a><a class="btn btn-outline whatsapp-link" href="#">WhatsApp Us</a><a class="btn btn-light" href="#booking">Book Staff Online</a></div><div class="trustline"><span>✓ ID verification</span><span>✓ Flexible shifts</span><span>✓ Local support</span></div></div><div class="hero-art"><div class="orb"></div><div class="art-card"><div class="art-icon">✦</div><h3>A cleaner space.<br>More peace of mind.</h3><p>Dependable people. Thoughtful service.</p><div class="art-stats"><b>Daily</b><b>Monthly</b><b>Full-time</b></div></div><div class="float-chip">✚ Clean spaces, cared for</div></div></section>
-<section class="strip"><div><b>Local service</b><span>Cooch Behar &amp; nearby</span></div><div><b>Flexible plans</b><span>Daily, monthly &amp; shifts</span></div><div><b>Customer-first</b><span>Clear communication</span></div></section>
-<section class="section" id="services"><div class="section-head"><span class="eyebrow">WHAT WE DO</span><h2>Housekeeping support that fits your day</h2><p>Practical, dependable cleaning support for everyday spaces and special requirements.</p></div><div class="grid four">
-<article class="service"><i>♧</i><h3>Housekeeping Boy &amp; Staff Supply</h3><p>Daily, part-time, and full-time staff matched to your schedule.</p></article>
-<article class="service"><i>⌂</i><h3>Home, Flat &amp; Office Cleaning</h3><p>Regular cleaning, tidying, and upkeep for homes and workplaces.</p></article>
-<article class="service"><i>✚</i><h3>Clinic &amp; Commercial Maintenance</h3><p>Routine housekeeping support for clinics, shops, and showrooms.</p></article>
-<article class="service"><i>✧</i><h3>On-Demand &amp; Deep Cleaning</h3><p>Flexible support for periodic deep cleaning and urgent tasks.</p></article>
-</div></section>
-<section class="section pricing-section" id="pricing"><div class="section-head"><span class="eyebrow">SIMPLE &amp; FLEXIBLE</span><h2>Choose the shift that works for you</h2><p>Transparent plan details. Final quotation may depend on the work and location.</p></div><div class="grid four" id="plans"><div class="loading">Loading plans…</div></div></section>
-<section class="section sectors"><div><span class="eyebrow">WHO WE SERVE</span><h2>Support for the places that matter</h2></div><div class="sector-list"><span>Homes &amp; Flats</span><span>Offices &amp; Banks</span><span>Clinics &amp; Healthcare</span><span>Retail Shops</span><span>Hotels &amp; Guest Houses</span></div></section>
-<section class="section how" id="how"><div class="section-head"><span class="eyebrow">HOW IT WORKS</span><h2>Three simple steps</h2></div><div class="grid three"><article><b class="step">01</b><h3>Share your requirement</h3><p>Tell us your location, shift plan, and work details by call, WhatsApp, or online enquiry.</p></article><article><b class="step">02</b><h3>Staff selection</h3><p>We work to match your requirement with suitable staff and discuss the details with you.</p></article><article><b class="step">03</b><h3>Service begins</h3><p>Coordinate the joining time, attendance, and any support needed during the service.</p></article></div></section>
-<section class="why"><div><span class="eyebrow">WHY CLEANPULSE</span><h2>Trust is built into every step.</h2></div><div class="why-list"><p>✓ Identity and address verification process</p><p>✓ Punctual staff and clear coordination</p><p>✓ Flexible, transparent shift options</p><p>✓ Support for replacement requests</p></div></section>
-<section class="section contact-section" id="contact"><div class="contact-info"><span class="eyebrow">GET IN TOUCH</span><h2>Let’s make your space feel better.</h2><p>Tell us what kind of housekeeping support you need. We’ll get back to you.</p><div class="contact-lines"><p>☎ <a id="phoneText" href="tel:+917477569655">+91 7477569655</a></p><p>✉ <a id="emailText" href="mailto:cleanpulsehousekeeping@gmail.com">cleanpulsehousekeeping@gmail.com</a></p><p>⌖ <span id="addressText">2 No Kalighat Road, Cooch Behar, West Bengal</span></p></div><div class="map"><iframe title="Map of Cooch Behar" src="https://www.google.com/maps?q=Cooch%20Behar%2C%20West%20Bengal&output=embed" loading="lazy"></iframe></div></div>
-<div class="form-card" id="booking"><h3>Quick inquiry / booking</h3><p class="muted">No account needed to send an enquiry.</p><form id="inquiryForm"><label>Your name<input name="name" required placeholder="Full name"></label><div class="form-row"><label>Phone<input name="phone" required type="tel" placeholder="Mobile number"></label><label>Email<input name="email" type="email" placeholder="Email (optional)"></label></div><label>What do you need?<select name="plan"><option value="">Select a service / shift</option></select></label><label>Address / locality<textarea name="address" required rows="2" placeholder="Your area in Cooch Behar"></textarea></label><label>Work details<textarea name="notes" rows="2" placeholder="Tell us about your requirement"></textarea></label><button class="btn full" type="submit">Send inquiry</button><p id="inquiryMsg" class="form-msg"></p></form></div></section>
-<section class="auth-section" id="customer"><div class="auth-card"><span class="eyebrow">CUSTOMER PORTAL</span><h2>Customer login / sign up</h2><p class="muted">Create an account to request staff, view bookings, and receive your one-time welcome coupon.</p><form id="authForm"><label>Full name<input name="full_name" required placeholder="Your name"></label><label>Phone number<input name="phone" required type="tel" placeholder="Mobile number"></label><label>Email<input name="email" required type="email" placeholder="Email address"></label><label>Password<input name="password" required type="password" minlength="8" placeholder="At least 8 characters"></label><div class="actions"><button class="btn" type="submit" name="mode" value="signup">Create account</button><button class="btn btn-outline" type="button" id="loginBtn">Login</button></div><p id="authMsg" class="form-msg"></p></form></div>
-<div class="auth-card hidden" id="customerDash"><div class="dash-head"><div><span class="eyebrow">YOUR ACCOUNT</span><h2>My bookings</h2></div><button class="btn btn-outline btn-small" id="logoutBtn">Log out</button></div><div class="coupon-panel"><b>Your welcome coupon</b><div><code id="welcomeCode">—</code><span>10% off, up to ₹100 · one use only</span></div></div><form id="bookingForm"><h3>Request housekeeping staff</h3><label>Shift plan<select name="plan_id" id="bookingPlan" required></select></label><div class="form-row"><label>Property type<select name="property_type"><option>Home</option><option>Office</option><option>Clinic</option><option>Shop</option><option>Other</option></select></label><label>Preferred start date<input name="start_date" type="date" required></label></div><label>Full address<textarea name="address" required rows="2"></textarea></label><label>Special instructions<textarea name="notes" rows="2"></textarea></label><label>Have a coupon code?<div class="coupon-input"><input name="coupon_code" id="couponInput" placeholder="Your personal welcome code"><button type="button" class="btn btn-outline btn-small" id="applyCoupon">Apply</button></div></label><p id="couponPreview" class="muted">Your eligible welcome discount will be calculated at booking.</p><button class="btn full" type="submit">Submit booking request</button><p id="bookingMsg" class="form-msg"></p></form><h3 class="history-title">Booking history</h3><div id="bookingHistory" class="history">Loading…</div></div></section>
-<section class="admin-section hidden" id="admin"><div class="admin-wrap"><div class="dash-head"><div><span class="eyebrow">OWNER ACCESS</span><h2>Admin dashboard</h2></div><button class="btn btn-outline btn-small" id="adminLogout">Log out</button></div><div id="adminLoginBox"><p class="muted">Sign in with the account granted admin access in Supabase.</p><form id="adminLoginForm"><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button class="btn">Admin login</button><p id="adminMsg" class="form-msg"></p></form></div><div id="adminPanel" class="hidden"><div class="stats" id="adminStats"></div><div class="admin-card"><h3>Staff Management</h3><p class="muted">Add and manage your housekeeping team. Only admins can view staff records.</p><form id="staffForm" class="staff-entry-form"><div class="form-row"><label>Full name<input name="full_name" required placeholder="Staff member name"></label><label>Phone number<input name="phone" type="tel" required placeholder="Mobile number"></label></div><div class="form-row"><label>Job title<input name="job_title" value="Housekeeping Staff"></label><label>Work type<select name="work_type"><option value="Daily">Daily</option><option value="Monthly" selected>Monthly</option></select></label></div><label>Notes (optional)<input name="notes" placeholder="Skills or other notes"></label><button class="btn" type="submit">Add staff member</button></form><div id="adminStaff" class="table-wrap"><p class="muted">Loading staff…</p></div></div><div class="admin-grid"><div class="admin-card"><h3>Contact &amp; site settings</h3><form id="settingsForm"><label>Phone<input name="phone"></label><label>WhatsApp number<input name="whatsapp"></label><label>Email<input name="email" type="email"></label><label>Office address<textarea name="address" rows="2"></textarea></label><button class="btn">Save settings</button></form></div><div class="admin-card"><h3>Pricing plans</h3><div id="adminPlans"></div></div></div><div class="admin-card"><h3>Bookings &amp; inquiries</h3><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Contact</th><th>Plan / details</th><th>Amount</th><th>Status</th><th>Update</th></tr></thead><tbody id="adminBookings"></tbody></table></div></div><div class="admin-card"><h3>Quick inquiries</h3><div id="adminInquiries" class="table-wrap"></div></div><div class="admin-card"><h3>Registered customers</h3><div id="adminCustomers"></div></div></div></div></section>
-</main>
-<footer><a class="brand brand-light" href="#"><span class="brandmark">✚</span><span>CleanPulse <small>HOUSEKEEPING</small></span></a><p>Reliable housekeeping support in Cooch Behar, West Bengal.</p><small>© <span id="year"></span> CleanPulse Housekeeping. All rights reserved.</small></footer>
-<a class="float-wa whatsapp-link" href="#" aria-label="Chat on WhatsApp">◉</a>
-<div class="toast" id="toast" role="status"></div>
-<script src="app.js"></script>
-</body></html>
-<button class="google-login-btn" type="button" id="googleLoginBtn">
-  <span class="google-g">G</span>
-  Continue with Google
-</button>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b3b60">
 
-<div class="auth-divider">
-  <span>OR USE EMAIL</span>
-</div>
+  <title>CleanPulse Housekeeping | Cooch Behar</title>
+
+  <meta name="description" content="Professional housekeeping staff and cleaning support in Cooch Behar, West Bengal. Daily and monthly housekeeping services.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a href="#home" class="brand">
+        <span class="brand-icon">✚</span>
+        <span class="brand-text">
+          <strong>CleanPulse</strong>
+          <small>HOUSEKEEPING</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+        ☰
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#how">How It Works</a>
+        <a href="#contact">Contact</a>
+        <a href="#customer">Customer Login</a>
+        <a href="#admin">Admin</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div class="hero-content">
+          <span class="eyebrow">YOUR TRUSTED HOUSEKEEPING PARTNER</span>
+
+          <h1>
+            A Cleaner Space.<br>
+            <span> A Better Life.</span>
+          </h1>
+
+          <p>
+            Reliable housekeeping staff and professional cleaning
+            support for homes, offices, shops and businesses in
+            Cooch Behar.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary">Book Staff Now</a>
+            <a href="#contact" class="btn btn-outline">Contact Us</a>
+          </div>
+
+          <div class="hero-points">
+            <span>✓ Daily & Monthly Staff</span>
+            <span>✓ Trusted Service</span>
+            <span>✓ Local Support</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-symbol">✚</div>
+            <h2>CleanPulse</h2>
+            <p>Professional Housekeeping Services</p>
+            <div class="hero-card-line"></div>
+            <span>CARE • CLEANLINESS • TRUST</span>
+          </div>
+          <div class="floating-tag">Serving Cooch Behar</div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- TRUST BAR -->
+    <section class="trust-section">
+      <div class="container trust-grid">
+        <div><strong>Daily</strong><span>Staff Service</span></div>
+        <div><strong>Monthly</strong><span>Staff Service</span></div>
+        <div><strong>Local</strong><span>Cooch Behar Support</span></div>
+        <div><strong>Reliable</strong><span>Housekeeping Help</span></div>
+      </div>
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">WHAT WE OFFER</span>
+          <h2>Our Housekeeping Services</h2>
+          <p>Flexible housekeeping support for your everyday needs.</p>
+        </div>
+
+        <div class="service-grid">
+
+          <article class="service-card">
+            <div class="service-icon">⌂</div>
+            <h3>Home Housekeeping</h3>
+            <p>Daily cleaning and household support for your home.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">▤</div>
+            <h3>Office Housekeeping</h3>
+            <p>Cleaning and maintenance support for offices and workplaces.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">▣</div>
+            <h3>Commercial Cleaning</h3>
+            <p>Housekeeping staff for shops, showrooms and businesses.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">◷</div>
+            <h3>Daily Staff Service</h3>
+            <p>Book housekeeping staff for your daily requirements.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PRICING -->
+    <section class="section section-light" id="pricing">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">SIMPLE & TRANSPARENT</span>
+          <h2>Our Service Plans</h2>
+          <p>Choose a suitable housekeeping plan for your needs.</p>
+        </div>
+
+        <div class="pricing-grid" id="plans">
+          <div class="loading-message">Loading service plans...</div>
+        </div>
+
+        <p class="pricing-note">
+          Final pricing and availability will be confirmed by our team.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">EASY BOOKING</span>
+          <h2>How It Works</h2>
+          <p>Getting housekeeping support is simple.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span>01</span>
+            <h3>Choose a Service</h3>
+            <p>Select your preferred service or pricing plan.</p>
+          </div>
+
+          <div class="step-card">
+            <span>02</span>
+            <h3>Send a Booking</h3>
+            <p>Submit your contact information and requirements.</p>
+          </div>
+
+          <div class="step-card">
+            <span>03</span>
+            <h3>Get Confirmation</h3>
+            <p>Our team will contact you to confirm availability.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- BOOKING -->
+    <section class="section section-light" id="booking">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">GET STARTED</span>
+          <h2>Book Housekeeping Staff</h2>
+          <p>Tell us what kind of housekeeping support you need.</p>
+        </div>
+
+        <div class="form-card">
+          <form id="bookingForm">
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="bookingName">Your Name</label>
+                <input id="bookingName" name="name" type="text" placeholder="Enter your name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="bookingPhone">Mobile Number</label>
+                <input id="bookingPhone" name="phone" type="tel" placeholder="Enter mobile number" required>
+              </div>
+
+              <div class="form-group">
+                <label for="bookingService">Service Type</label>
+                <select id="bookingService" name="service" required>
+                  <option value="">Select service</option>
+                  <option value="Home Housekeeping">Home Housekeeping</option>
+                  <option value="Office Housekeeping">Office Housekeeping</option>
+                  <option value="Commercial Cleaning">Commercial Cleaning</option>
+                  <option value="Daily Staff">Daily Staff</option>
+                  <option value="Monthly Staff">Monthly Staff</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="bookingDuration">Booking Duration</label>
+                <select id="bookingDuration" name="duration" required>
+                  <option value="">Select duration</option>
+                  <option value="Daily">Daily</option>
+                  <option value="Monthly">Monthly</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="bookingAddress">Service Address</label>
+                <input id="bookingAddress" name="address" type="text" placeholder="Enter your address" required>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="bookingMessage">Additional Requirements</label>
+                <textarea id="bookingMessage" name="message" rows="4" placeholder="Tell us about your requirements"></textarea>
+              </div>
+
+            </div>
+
+            <button class="btn btn-primary btn-full" type="submit">
+              Submit Booking Request
+            </button>
+
+            <p id="bookingMsg" class="form-message" aria-live="polite"></p>
+
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- CUSTOMER ACCOUNT -->
+    <section class="section" id="customer">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">CUSTOMER ACCOUNT</span>
+          <h2>Login or Create Account</h2>
+          <p>Register to manage your housekeeping bookings.</p>
+        </div>
+
+        <div class="auth-card">
+
+          <form id="authForm">
+
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input id="fullName" name="full_name" type="text" placeholder="Your full name" autocomplete="name">
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone">Mobile Number</label>
+              <input id="customerPhone" name="phone" type="tel" placeholder="Your mobile number" autocomplete="tel">
+            </div>
+
+            <div class="form-group">
+              <label for="customerEmail">Email Address</label>
+              <input id="customerEmail" name="email" type="email" placeholder="Email address" autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+              <label for="customerPassword">Password</label>
+              <input id="customerPassword" name="password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="current-password" required>
+            </div>
+
+            <div class="auth-actions">
+              <button class="btn btn-primary" type="submit">Create Account</button>
+              <button class="btn btn-outline" type="button" id="loginBtn">Login</button>
+            </div>
+
+            <div class="auth-divider"><span>OR</span></div>
+
+            <button class="google-login-btn" type="button" id="googleLoginBtn">
+              <span class="google-g">G</span>
+              Continue with Google
+            </button>
+
+            <p id="authMsg" class="form-message" aria-live="polite"></p>
+
+          </form>
+
+        </div>
+
+
+        <!-- CUSTOMER DASHBOARD -->
+        <div id="customerDash" class="dashboard-card hidden">
+
+          <div class="dashboard-heading">
+            <div>
+              <span class="eyebrow">CUSTOMER DASHBOARD</span>
+              <h3>Welcome, <span id="customerWelcome">Customer</span></h3>
+            </div>
+            <button class="btn btn-outline" type="button" id="customerLogoutBtn">Logout</button>
+          </div>
+
+          <div class="dashboard-content">
+            <h3>My Booking History</h3>
+            <div id="customerBookings">
+              <p>Your bookings will appear here.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="section section-light" id="contact">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">GET IN TOUCH</span>
+          <h2>Contact CleanPulse</h2>
+          <p>We are ready to help with your housekeeping requirements.</p>
+        </div>
+
+        <div class="contact-grid">
+
+          <div class="contact-info">
+
+            <div class="contact-item">
+              <span>☎</span>
+              <div>
+                <h3>Call Us</h3>
+                <a id="contactPhone" href="tel:+917477569655">+91 7477569655</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span>◉</span>
+              <div>
+                <h3>WhatsApp</h3>
+                <a id="contactWhatsApp" href="https://wa.me/917477569655" target="_blank" rel="noopener">Chat with us</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span>✉</span>
+              <div>
+                <h3>Email</h3>
+                <a id="contactEmail" href="mailto:cleanpulsehousekeeping@gmail.com">cleanpulsehousekeeping@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span>⌖</span>
+              <div>
+                <h3>Office Address</h3>
+                <p id="contactAddress">2 No Kalighat Road, Cooch Behar, West Bengal</p>
+              </div>
+            </div>
+
+          </div>
+
+
+          <div class="form-card">
+            <h3>Send an Inquiry</h3>
+
+            <form id="inquiryForm">
+
+              <div class="form-group">
+                <label for="inquiryName">Your Name</label>
+                <input id="inquiryName" name="name" type="text" placeholder="Enter your name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="inquiryPhone">Mobile Number</label>
+                <input id="inquiryPhone" name="phone" type="tel" placeholder="Enter mobile number" required>
+              </div>
+
+              <div class="form-group">
+                <label for="inquiryEmail">Email Address</label>
+                <input id="inquiryEmail" name="email" type="email" placeholder="Email address">
+              </div>
+
+              <div class="form-group">
+                <label for="inquiryMessage">Your Message</label>
+                <textarea id="inquiryMessage" name="message" rows="4" placeholder="Write your message" required></textarea>
+              </div>
+
+              <button class="btn btn-primary btn-full" type="submit">Send Inquiry</button>
+
+              <p id="inquiryMsg" class="form-message" aria-live="polite"></p>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ADMIN LOGIN -->
+    <section class="section admin-section" id="admin">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">RESTRICTED ACCESS</span>
+          <h2>Admin Panel</h2>
+          <p>Authorized CleanPulse administrators only.</p>
+        </div>
+
+        <div id="adminLoginBox" class="auth-card">
+
+          <form id="adminLoginForm">
+
+            <div class="form-group">
+              <label for="adminEmail">Admin Email</label>
+              <input id="adminEmail" name="email" type="email" placeholder="Admin email address" required>
+            </div>
+
+            <div class="form-group">
+              <label for="adminPassword">Password</label>
+              <input id="adminPassword" name="password" type="password" placeholder="Admin password" required>
+            </div>
+
+            <button class="btn btn-primary btn-full" type="submit">Admin Login</button>
+
+            <p id="adminMsg" class="form-message" aria-live="polite"></p>
+
+          </form>
+
+        </div>
+
+
+        <!-- ADMIN DASHBOARD -->
+        <div id="adminDashboard" class="admin-dashboard hidden">
+
+          <div class="admin-topbar">
+            <div>
+              <span class="eyebrow">CONTROL CENTER</span>
+              <h2>CleanPulse Admin</h2>
+              <p>Manage your business from one place.</p>
+            </div>
+
+            <button class="btn btn-outline" type="button" id="adminLogoutBtn">Logout</button>
+          </div>
+
+
+          <!-- ADMIN NAVIGATION -->
+          <div class="admin-tabs">
+            <button type="button" class="admin-tab active" data-admin-tab="overview">Overview</button>
+            <button type="button" class="admin-tab" data-admin-tab="pricing">Pricing</button>
+            <button type="button" class="admin-tab" data-admin-tab="bookings">Bookings</button>
+            <button type="button" class="admin-tab" data-admin-tab="staff">Staff</button>
+            <button type="button" class="admin-tab" data-admin-tab="inquiries">Inquiries</button>
+            <button type="button" class="admin-tab" data-admin-tab="customers">Customers</button>
+            <button type="button" class="admin-tab" data-admin-tab="settings">Settings</button>
+          </div>
+
+
+          <!-- OVERVIEW -->
+          <section class="admin-panel active" id="admin-overview">
+
+            <h3>Business Overview</h3>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span>Total Bookings</span>
+                <strong id="statBookings">0</strong>
+              </div>
+
+              <div class="stat-card">
+                <span>Total Staff</span>
+                <strong id="statStaff">0</strong>
+              </div>
+
+              <div class="stat-card">
+                <span>Total Inquiries</span>
+                <strong id="statInquiries">0</strong>
+              </div>
+
+              <div class="stat-card">
+                <span>Total Customers</span>
+                <strong id="statCustomers">0</strong>
+              </div>
+            </div>
+
+            <div class="admin-content-card">
+              <h3>Recent Activity</h3>
+              <div id="adminRecentActivity">Your latest business activity will appear here.</div>
+            </div>
+
+          </section>
+
+
+          <!-- PRICING MANAGEMENT -->
+          <section class="admin-panel" id="admin-pricing">
+
+            <h3>Pricing Management</h3>
+            <p>Change prices, add plans and manage existing service packages.</p>
+
+            <div class="admin-content-card">
+
+              <form id="pricingForm">
+
+                <input type="hidden" id="planId" name="id">
+
+                <div class="form-grid">
+
+                  <div class="form-group">
+                    <label for="planName">Plan Name</label>
+                    <input id="planName" name="name" type="text" placeholder="Example: Daily Plan" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="planPrice">Price (₹)</label>
+                    <input id="planPrice" name="price" type="number" min="0" step="1" placeholder="Enter price" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="planDuration">Duration</label>
+                    <input id="planDuration" name="duration" type="text" placeholder="Daily / Monthly">
+                  </div>
+
+                  <div class="form-group">
+                    <label for="planSort">Display Order</label>
+                    <input id="planSort" name="sort_order" type="number" min="0" value="0">
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="planDescription">Plan Description</label>
+                    <textarea id="planDescription" name="description" rows="3" placeholder="Describe this plan"></textarea>
+                  </div>
+
+                </div>
+
+                <label class="checkbox-label">
+                  <input id="planActive" name="active" type="checkbox" checked>
+                  Show this plan on website
+                </label>
+
+                <div class="admin-actions">
+                  <button class="btn btn-primary" type="submit">Save Plan</button>
+                  <button class="btn btn-outline" type="button" id="resetPricingBtn">Clear Form</button>
+                </div>
+
+                <p id="pricingMsg" class="form-message" aria-live="polite"></p>
+
+              </form>
+
+            </div>
+
+            <div class="a
