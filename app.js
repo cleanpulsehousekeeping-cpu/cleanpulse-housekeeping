@@ -20,4 +20,34 @@ async function savePlans(allPlans){for(let p of allPlans){let price=Number($(`[d
 $("#inquiryForm").addEventListener("submit",inquiry);$("#authForm").addEventListener("submit",signUp);$("#loginBtn").addEventListener("click",login);$("#bookingForm").addEventListener("submit",submitBooking);$("#logoutBtn").addEventListener("click",logout);$("#adminLogout").addEventListener("click",logout);$("#adminLoginForm").addEventListener("submit",adminLogin);$("#staffForm").addEventListener("submit",addStaff);$("#settingsForm").addEventListener("submit",saveSettings);$("#menuBtn").onclick=()=> $("nav").classList.toggle("open");$("#year").textContent=new Date().getFullYear();
 document.querySelectorAll('a[href="#admin"]').forEach(a=>a.addEventListener("click",()=>{$("#admin").classList.remove("hidden");setTimeout(()=>$("#admin").scrollIntoView(),20)}));
 (async()=>{await loadSettings();await loadPlans();if(db){db.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));await refreshAuth()}else{$("#authMsg").textContent="Database setup needed — follow README.md.";}})();
-})();
+})();async function googleLogin() {
+  if (!db) {
+    $("#authMsg").textContent = "Database is not connected.";
+    return;
+  }
+
+  const button = $("#googleLoginBtn");
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Connecting to Google...";
+  }
+
+  $("#authMsg").textContent = "Redirecting to Google...";
+
+  const { error } = await db.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: window.location.href.split("#")[0]
+    }
+  });
+
+  if (error) {
+    $("#authMsg").textContent = error.message;
+
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Continue with Google";
+    }
+  }
+  }
