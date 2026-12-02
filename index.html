@@ -1,595 +1,1097 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b3b60">
-
-  <title>CleanPulse Housekeeping | Cooch Behar</title>
-
-  <meta name="description" content="Professional housekeeping staff and cleaning support in Cooch Behar, West Bengal. Daily and monthly housekeeping services.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css">
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
-</head>
-
-<body>
-
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="container header-inner">
-
-      <a href="#home" class="brand">
-        <span class="brand-icon">✚</span>
-        <span class="brand-text">
-          <strong>CleanPulse</strong>
-          <small>HOUSEKEEPING</small>
-        </span>
-      </a>
-
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
-        ☰
-      </button>
-
-      <nav class="main-nav" id="mainNav">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#how">How It Works</a>
-        <a href="#contact">Contact</a>
-        <a href="#customer">Customer Login</a>
-        <a href="#admin">Admin</a>
-      </nav>
-
-    </div>
-  </header>
-
-
-  <!-- HERO -->
-  <main>
-
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-
-        <div class="hero-content">
-          <span class="eyebrow">YOUR TRUSTED HOUSEKEEPING PARTNER</span>
-
-          <h1>
-            A Cleaner Space.<br>
-            <span> A Better Life.</span>
-          </h1>
-
-          <p>
-            Reliable housekeeping staff and professional cleaning
-            support for homes, offices, shops and businesses in
-            Cooch Behar.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#booking" class="btn btn-primary">Book Staff Now</a>
-            <a href="#contact" class="btn btn-outline">Contact Us</a>
-          </div>
-
-          <div class="hero-points">
-            <span>✓ Daily & Monthly Staff</span>
-            <span>✓ Trusted Service</span>
-            <span>✓ Local Support</span>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="hero-card">
-            <div class="hero-symbol">✚</div>
-            <h2>CleanPulse</h2>
-            <p>Professional Housekeeping Services</p>
-            <div class="hero-card-line"></div>
-            <span>CARE • CLEANLINESS • TRUST</span>
-          </div>
-          <div class="floating-tag">Serving Cooch Behar</div>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- TRUST BAR -->
-    <section class="trust-section">
-      <div class="container trust-grid">
-        <div><strong>Daily</strong><span>Staff Service</span></div>
-        <div><strong>Monthly</strong><span>Staff Service</span></div>
-        <div><strong>Local</strong><span>Cooch Behar Support</span></div>
-        <div><strong>Reliable</strong><span>Housekeeping Help</span></div>
-      </div>
-    </section>
-
-
-    <!-- SERVICES -->
-    <section class="section" id="services">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">WHAT WE OFFER</span>
-          <h2>Our Housekeeping Services</h2>
-          <p>Flexible housekeeping support for your everyday needs.</p>
-        </div>
-
-        <div class="service-grid">
-
-          <article class="service-card">
-            <div class="service-icon">⌂</div>
-            <h3>Home Housekeeping</h3>
-            <p>Daily cleaning and household support for your home.</p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon">▤</div>
-            <h3>Office Housekeeping</h3>
-            <p>Cleaning and maintenance support for offices and workplaces.</p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon">▣</div>
-            <h3>Commercial Cleaning</h3>
-            <p>Housekeeping staff for shops, showrooms and businesses.</p>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon">◷</div>
-            <h3>Daily Staff Service</h3>
-            <p>Book housekeeping staff for your daily requirements.</p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- PRICING -->
-    <section class="section section-light" id="pricing">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">SIMPLE & TRANSPARENT</span>
-          <h2>Our Service Plans</h2>
-          <p>Choose a suitable housekeeping plan for your needs.</p>
-        </div>
-
-        <div class="pricing-grid" id="plans">
-          <div class="loading-message">Loading service plans...</div>
-        </div>
-
-        <p class="pricing-note">
-          Final pricing and availability will be confirmed by our team.
-        </p>
-
-      </div>
-    </section>
-
-
-    <!-- HOW IT WORKS -->
-    <section class="section" id="how">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">EASY BOOKING</span>
-          <h2>How It Works</h2>
-          <p>Getting housekeeping support is simple.</p>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card">
-            <span>01</span>
-            <h3>Choose a Service</h3>
-            <p>Select your preferred service or pricing plan.</p>
-          </div>
-
-          <div class="step-card">
-            <span>02</span>
-            <h3>Send a Booking</h3>
-            <p>Submit your contact information and requirements.</p>
-          </div>
-
-          <div class="step-card">
-            <span>03</span>
-            <h3>Get Confirmation</h3>
-            <p>Our team will contact you to confirm availability.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- BOOKING -->
-    <section class="section section-light" id="booking">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">GET STARTED</span>
-          <h2>Book Housekeeping Staff</h2>
-          <p>Tell us what kind of housekeeping support you need.</p>
-        </div>
-
-        <div class="form-card">
-          <form id="bookingForm">
-
-            <div class="form-grid">
-
-              <div class="form-group">
-                <label for="bookingName">Your Name</label>
-                <input id="bookingName" name="name" type="text" placeholder="Enter your name" required>
-              </div>
-
-              <div class="form-group">
-                <label for="bookingPhone">Mobile Number</label>
-                <input id="bookingPhone" name="phone" type="tel" placeholder="Enter mobile number" required>
-              </div>
-
-              <div class="form-group">
-                <label for="bookingService">Service Type</label>
-                <select id="bookingService" name="service" required>
-                  <option value="">Select service</option>
-                  <option value="Home Housekeeping">Home Housekeeping</option>
-                  <option value="Office Housekeeping">Office Housekeeping</option>
-                  <option value="Commercial Cleaning">Commercial Cleaning</option>
-                  <option value="Daily Staff">Daily Staff</option>
-                  <option value="Monthly Staff">Monthly Staff</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="bookingDuration">Booking Duration</label>
-                <select id="bookingDuration" name="duration" required>
-                  <option value="">Select duration</option>
-                  <option value="Daily">Daily</option>
-                  <option value="Monthly">Monthly</option>
-                </select>
-              </div>
-
-              <div class="form-group full-width">
-                <label for="bookingAddress">Service Address</label>
-                <input id="bookingAddress" name="address" type="text" placeholder="Enter your address" required>
-              </div>
-
-              <div class="form-group full-width">
-                <label for="bookingMessage">Additional Requirements</label>
-                <textarea id="bookingMessage" name="message" rows="4" placeholder="Tell us about your requirements"></textarea>
-              </div>
-
-            </div>
-
-            <button class="btn btn-primary btn-full" type="submit">
-              Submit Booking Request
-            </button>
-
-            <p id="bookingMsg" class="form-message" aria-live="polite"></p>
-
-          </form>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- CUSTOMER ACCOUNT -->
-    <section class="section" id="customer">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">CUSTOMER ACCOUNT</span>
-          <h2>Login or Create Account</h2>
-          <p>Register to manage your housekeeping bookings.</p>
-        </div>
-
-        <div class="auth-card">
-
-          <form id="authForm">
-
-            <div class="form-group">
-              <label for="fullName">Full Name</label>
-              <input id="fullName" name="full_name" type="text" placeholder="Your full name" autocomplete="name">
-            </div>
-
-            <div class="form-group">
-              <label for="customerPhone">Mobile Number</label>
-              <input id="customerPhone" name="phone" type="tel" placeholder="Your mobile number" autocomplete="tel">
-            </div>
-
-            <div class="form-group">
-              <label for="customerEmail">Email Address</label>
-              <input id="customerEmail" name="email" type="email" placeholder="Email address" autocomplete="email" required>
-            </div>
-
-            <div class="form-group">
-              <label for="customerPassword">Password</label>
-              <input id="customerPassword" name="password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="current-password" required>
-            </div>
-
-            <div class="auth-actions">
-              <button class="btn btn-primary" type="submit">Create Account</button>
-              <button class="btn btn-outline" type="button" id="loginBtn">Login</button>
-            </div>
-
-            <div class="auth-divider"><span>OR</span></div>
-
-            <button class="google-login-btn" type="button" id="googleLoginBtn">
-              <span class="google-g">G</span>
-              Continue with Google
-            </button>
-
-            <p id="authMsg" class="form-message" aria-live="polite"></p>
-
-          </form>
-
-        </div>
-
-
-        <!-- CUSTOMER DASHBOARD -->
-        <div id="customerDash" class="dashboard-card hidden">
-
-          <div class="dashboard-heading">
-            <div>
-              <span class="eyebrow">CUSTOMER DASHBOARD</span>
-              <h3>Welcome, <span id="customerWelcome">Customer</span></h3>
-            </div>
-            <button class="btn btn-outline" type="button" id="customerLogoutBtn">Logout</button>
-          </div>
-
-          <div class="dashboard-content">
-            <h3>My Booking History</h3>
-            <div id="customerBookings">
-              <p>Your bookings will appear here.</p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- CONTACT -->
-    <section class="section section-light" id="contact">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">GET IN TOUCH</span>
-          <h2>Contact CleanPulse</h2>
-          <p>We are ready to help with your housekeeping requirements.</p>
-        </div>
-
-        <div class="contact-grid">
-
-          <div class="contact-info">
-
-            <div class="contact-item">
-              <span>☎</span>
-              <div>
-                <h3>Call Us</h3>
-                <a id="contactPhone" href="tel:+917477569655">+91 7477569655</a>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <span>◉</span>
-              <div>
-                <h3>WhatsApp</h3>
-                <a id="contactWhatsApp" href="https://wa.me/917477569655" target="_blank" rel="noopener">Chat with us</a>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <span>✉</span>
-              <div>
-                <h3>Email</h3>
-                <a id="contactEmail" href="mailto:cleanpulsehousekeeping@gmail.com">cleanpulsehousekeeping@gmail.com</a>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <span>⌖</span>
-              <div>
-                <h3>Office Address</h3>
-                <p id="contactAddress">2 No Kalighat Road, Cooch Behar, West Bengal</p>
-              </div>
-            </div>
-
-          </div>
-
-
-          <div class="form-card">
-            <h3>Send an Inquiry</h3>
-
-            <form id="inquiryForm">
-
-              <div class="form-group">
-                <label for="inquiryName">Your Name</label>
-                <input id="inquiryName" name="name" type="text" placeholder="Enter your name" required>
-              </div>
-
-              <div class="form-group">
-                <label for="inquiryPhone">Mobile Number</label>
-                <input id="inquiryPhone" name="phone" type="tel" placeholder="Enter mobile number" required>
-              </div>
-
-              <div class="form-group">
-                <label for="inquiryEmail">Email Address</label>
-                <input id="inquiryEmail" name="email" type="email" placeholder="Email address">
-              </div>
-
-              <div class="form-group">
-                <label for="inquiryMessage">Your Message</label>
-                <textarea id="inquiryMessage" name="message" rows="4" placeholder="Write your message" required></textarea>
-              </div>
-
-              <button class="btn btn-primary btn-full" type="submit">Send Inquiry</button>
-
-              <p id="inquiryMsg" class="form-message" aria-live="polite"></p>
-
-            </form>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ADMIN LOGIN -->
-    <section class="section admin-section" id="admin">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">RESTRICTED ACCESS</span>
-          <h2>Admin Panel</h2>
-          <p>Authorized CleanPulse administrators only.</p>
-        </div>
-
-        <div id="adminLoginBox" class="auth-card">
-
-          <form id="adminLoginForm">
-
-            <div class="form-group">
-              <label for="adminEmail">Admin Email</label>
-              <input id="adminEmail" name="email" type="email" placeholder="Admin email address" required>
-            </div>
-
-            <div class="form-group">
-              <label for="adminPassword">Password</label>
-              <input id="adminPassword" name="password" type="password" placeholder="Admin password" required>
-            </div>
-
-            <button class="btn btn-primary btn-full" type="submit">Admin Login</button>
-
-            <p id="adminMsg" class="form-message" aria-live="polite"></p>
-
-          </form>
-
-        </div>
-
-
-        <!-- ADMIN DASHBOARD -->
-        <div id="adminDashboard" class="admin-dashboard hidden">
-
-          <div class="admin-topbar">
-            <div>
-              <span class="eyebrow">CONTROL CENTER</span>
-              <h2>CleanPulse Admin</h2>
-              <p>Manage your business from one place.</p>
-            </div>
-
-            <button class="btn btn-outline" type="button" id="adminLogoutBtn">Logout</button>
-          </div>
-
-
-          <!-- ADMIN NAVIGATION -->
-          <div class="admin-tabs">
-            <button type="button" class="admin-tab active" data-admin-tab="overview">Overview</button>
-            <button type="button" class="admin-tab" data-admin-tab="pricing">Pricing</button>
-            <button type="button" class="admin-tab" data-admin-tab="bookings">Bookings</button>
-            <button type="button" class="admin-tab" data-admin-tab="staff">Staff</button>
-            <button type="button" class="admin-tab" data-admin-tab="inquiries">Inquiries</button>
-            <button type="button" class="admin-tab" data-admin-tab="customers">Customers</button>
-            <button type="button" class="admin-tab" data-admin-tab="settings">Settings</button>
-          </div>
-
-
-          <!-- OVERVIEW -->
-          <section class="admin-panel active" id="admin-overview">
-
-            <h3>Business Overview</h3>
-
-            <div class="stats-grid">
-              <div class="stat-card">
-                <span>Total Bookings</span>
-                <strong id="statBookings">0</strong>
-              </div>
-
-              <div class="stat-card">
-                <span>Total Staff</span>
-                <strong id="statStaff">0</strong>
-              </div>
-
-              <div class="stat-card">
-                <span>Total Inquiries</span>
-                <strong id="statInquiries">0</strong>
-              </div>
-
-              <div class="stat-card">
-                <span>Total Customers</span>
-                <strong id="statCustomers">0</strong>
-              </div>
-            </div>
-
-            <div class="admin-content-card">
-              <h3>Recent Activity</h3>
-              <div id="adminRecentActivity">Your latest business activity will appear here.</div>
-            </div>
-
-          </section>
-
-
-          <!-- PRICING MANAGEMENT -->
-          <section class="admin-panel" id="admin-pricing">
-
-            <h3>Pricing Management</h3>
-            <p>Change prices, add plans and manage existing service packages.</p>
-
-            <div class="admin-content-card">
-
-              <form id="pricingForm">
-
-                <input type="hidden" id="planId" name="id">
-
-                <div class="form-grid">
-
-                  <div class="form-group">
-                    <label for="planName">Plan Name</label>
-                    <input id="planName" name="name" type="text" placeholder="Example: Daily Plan" required>
-                  </div>
-
-                  <div class="form-group">
-                    <label for="planPrice">Price (₹)</label>
-                    <input id="planPrice" name="price" type="number" min="0" step="1" placeholder="Enter price" required>
-                  </div>
-
-                  <div class="form-group">
-                    <label for="planDuration">Duration</label>
-                    <input id="planDuration" name="duration" type="text" placeholder="Daily / Monthly">
-                  </div>
-
-                  <div class="form-group">
-                    <label for="planSort">Display Order</label>
-                    <input id="planSort" name="sort_order" type="number" min="0" value="0">
-                  </div>
-
-                  <div class="form-group full-width">
-                    <label for="planDescription">Plan Description</label>
-                    <textarea id="planDescription" name="description" rows="3" placeholder="Describe this plan"></textarea>
-                  </div>
-
-                </div>
-
-                <label class="checkbox-label">
-                  <input id="planActive" name="active" type="checkbox" checked>
-                  Show this plan on website
-                </label>
-
-                <div class="admin-actions">
-                  <button class="btn btn-primary" type="submit">Save Plan</button>
-                  <button class="btn btn-outline" type="button" id="resetPricingBtn">Clear Form</button>
-                </div>
-
-                <p id="pricingMsg" class="form-message" aria-live="polite"></p>
-
-              </form>
-
-            </div>
-
-            <div class="a
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy: #173b55;
+  --teal: #168b91;
+  --ink: #263b49;
+  --muted: #788894;
+  --line: #e8edf0;
+  --bg: #ffffff;
+  --soft: #f7f9fa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.65;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  width: min(1120px, calc(100% - 36px));
+  margin: auto;
+}
+
+/* HEADER */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 25px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-text strong {
+  color: var(--navy);
+  font-family: 'Outfit', sans-serif;
+  font-size: 23px;
+}
+
+.brand-text small {
+  color: var(--teal);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.main-nav a {
+  color: #425665;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.main-nav a:hover {
+  color: var(--teal);
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font-size: 26px;
+}
+
+/* BUTTONS */
+
+.btn {
+  min-height: 45px;
+  padding: 11px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.btn-primary {
+  color: white;
+  background: var(--navy);
+}
+
+.btn-primary:hover {
+  background: var(--teal);
+}
+
+.btn-outline {
+  color: var(--navy);
+  border-color: #dce5e9;
+  background: white;
+}
+
+.btn-outline:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* HERO */
+
+.hero {
+  padding: 75px 0;
+  background: #f8fafb;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  margin-bottom: 13px;
+}
+
+.hero h1 {
+  color: var(--navy);
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(40px, 5vw, 59px);
+  line-height: 1.13;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: var(--teal);
+}
+
+.hero-content > p {
+  max-width: 510px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.hero-points span {
+  color: #526776;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hero-visual {
+  min-height: 290px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.hero-card {
+  width: min(100%, 320px);
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px #173b550c;
+  color: var(--navy);
+}
+
+.hero-symbol {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #eaf5f5;
+  color: var(--teal);
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.hero-card h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 29px;
+}
+
+.hero-card p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.hero-card-line {
+  width: 40px;
+  height: 2px;
+  background: var(--teal);
+  margin: 18px 0;
+}
+
+.hero-card > span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.floating-tag {
+  position: absolute;
+  bottom: 12px;
+  right: 0;
+  padding: 10px 15px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* TRUST */
+
+.trust-section {
+  padding: 22px 0;
+  background: var(--navy);
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.trust-grid > div {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #ffffff30;
+}
+
+.trust-grid > div:last-child {
+  border: 0;
+}
+
+.trust-grid strong {
+  color: white;
+  font-family: 'Outfit', sans-serif;
+  font-size: 17px;
+}
+
+.trust-grid span {
+  color: #d1dfe7;
+  font-size: 10px;
+}
+
+/* SECTIONS */
+
+.section {
+  padding: 70px 0;
+}
+
+.section-light {
+  background: var(--soft);
+}
+
+.section-heading {
+  max-width: 630px;
+  text-align: center;
+  margin: 0 auto 38px;
+}
+
+.section-heading h2 {
+  color: var(--navy);
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(27px, 4vw, 36px);
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* SERVICES */
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.service-card {
+  padding: 24px 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: .2s;
+}
+
+.service-card:hover {
+  border-color: #b5d9db;
+  transform: translateY(-3px);
+}
+
+.service-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #edf6f6;
+  color: var(--teal);
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  color: var(--navy);
+  font-family: 'Outfit', sans-serif;
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* PRICING */
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.loading-message {
+  grid-column: 1 / -1;
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.pricing-card {
+  padding: 26px 22px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.pricing-card h3 {
+  color: var(--navy);
+  font-family: 'Outfit', sans-serif;
+  font-size: 19px;
+}
+
+.pricing-card .price {
+  color: var(--teal);
+  font-family: 'Outfit', sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  margin: 13px 0;
+}
+
+.pricing-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pricing-card .btn {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.pricing-note {
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+  margin-top: 20px;
+}
+
+/* STEPS */
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.step-card {
+  padding: 25px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.step-card > span {
+  color: var(--teal);
+  font-family: 'Outfit', sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.step-card h3 {
+  color: var(--navy);
+  font-family: 'Outfit', sans-serif;
+  font-size: 17px;
+  margin: 8px 0;
+}
+
+.step-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* FORMS */
+
+.form-card,
+.auth-card,
+.dashboard-card {
+  width: min(100%, 720px);
+  margin: auto;
+  padding: 30px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.form-card > h3 {
+  color: var(--navy);
+  font-family: 'Outfit', sans-serif;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  min-height: 47px;
+  padding: 11px 13px;
+  border: 1px solid #dce5e9;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  outline: none;
+  font-size: 13px;
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px #168b9115;
+}
+
+.form-message {
+  min-height: 20px;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.form-message:empty {
+  display: none;
+}
+
+/* CUSTOMER LOGIN */
+
+.auth-card {
+  max-width: 560px;
+}
+
+.auth-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.google-login-btn {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid #dce5e9;
+  border-radius: 8px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.google-login-btn:hover {
+  border-color: var(--teal);
+}
+
+.google-g {
+  color: #4285f4;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* DASHBOARD */
+
+.dashboard-card {
+  max-width: 900px;
+  margin-top: 30px;
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dashboard-heading h3 {
+  color: var(--navy);
+  font-family: 'Outfit', sans-serif;
+}
+
+/* CONTACT */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.contact-item > span {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf6f6;
+  color: var(--teal);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.contact-item h3 {
+  color: var(--navy);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+}
+
+.contact-item a,
+.contact-item p {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* ADMIN */
+
+.admin-section {
+  background: #f7f9fa;
+}
+
+.admin-dashboard {
+  padding: 26px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.admin-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-topbar h2 {
+  color: var(--navy);
+  font-family: 'Outfit', sans-serif;
+  font-size: 25px;
+}
+
+.admin-topbar p,
+.admin-panel > p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-tab {
+  flex-shrink: 0;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-tab.active,
+.admin-tab:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: white;
+}
+
+.admin-panel {
+  display: none;
+  padding-top: 24px;
+}
+
+.admin-panel.active {
+  display: block;
+}
+
+.admin-panel > h3 {
+  color: var(--navy);
+  font-family: 'Outfit', sans-serif;
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.admin-content-card {
+  margin-top: 20px;
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.admin-content-card h3 {
+  color: var(--navy);
+  font-family: 'Outfit', sans-serif;
+  margin-bottom: 15px;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.checkbox-label input {
+  accent-color: var(--teal);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.stat-card {
+  padding: 17px;
+  background: #f7f9fa;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-card span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.stat-card strong {
+  color: var(--teal);
+  font-family: 'Outfit', sans-serif;
+  font-size: 27px;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 12px;
+}
+
+.admin-table th {
+  color: var(--navy);
+  background: var(--soft);
+}
+
+.admin-table button {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: var(--navy);
+  font-size: 11px;
+}
+
+/* FOOTER */
+
+.site-footer {
+  padding: 50px 0 18px;
+  background: #122f44;
+  color: white;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 35px;
+  padding-bottom: 30px;
+}
+
+.footer-brand .brand-text strong {
+  color: white;
+}
+
+.footer-grid > div:first-child > p {
+  max-width: 390px;
+  color: #c1d0d9;
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footer-links h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.footer-links a,
+.footer-links p {
+  color: #c1d0d9;
+  font-size: 12px;
+}
+
+.footer-links a:hover {
+  color: #62c6c9;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 17px;
+  border-top: 1px solid #ffffff20;
+  color: #b5c7d2;
+  font-size: 10px;
+}
+
+/* WHATSAPP */
+
+.floating-whatsapp {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 900;
+  width: 51px;
+  height: 51px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #159b68;
+  color: white;
+  font-size: 24px;
+  box-shadow: 0 5px 15px #159b6830;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .main-nav {
+    gap: 11px;
+  }
+
+  .main-nav a {
+    font-size: 11px;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .header-inner {
+    min-height: 68px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 12px 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: white;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav a {
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 48px 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero-visual {
+    min-height: 260px;
+  }
+
+  .hero-card {
+    min-height: 235px;
+    max-width: 290px;
+  }
+
+  .trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 16px;
+  }
+
+  .trust-grid > div:nth-child(2) {
+    border: 0;
+  }
+
+  .section {
+    padding: 55px 0;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .form-card,
+  .auth-card,
+  .dashboard-card {
+    padding: 22px 17px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-dashboard {
+    padding: 15px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 400px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 37px;
+  }
+}
