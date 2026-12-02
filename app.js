@@ -50,4 +50,4 @@ document.querySelectorAll('a[href="#admin"]').forEach(a=>a.addEventListener("cli
       button.textContent = "Continue with Google";
     }
   }
-  }
+  }$("#googleLoginBtn")?.addEventListener("click", googleLogin);
