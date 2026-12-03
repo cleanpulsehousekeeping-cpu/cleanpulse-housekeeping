@@ -587,3 +587,9 @@ footer p {
   }
    }
    
+
+/* Hide protected sections until authorized */
+.hidden {
+  display: none !important;
+ }
+   
