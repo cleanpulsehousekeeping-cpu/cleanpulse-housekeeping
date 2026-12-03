@@ -3,22 +3,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#6845ed">
-  <meta name="description" content="CleanPulse Housekeeping - Daily and monthly housekeeping staff services in Cooch Behar.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B3B60">
+  <meta name="description" content="CleanPulse Housekeeping provides daily and monthly housekeeping staff in Cooch Behar, West Bengal.">
   <title>CleanPulse Housekeeping | Professional Staff Services</title>
-
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header>
+<header class="site-header">
   <div class="container header-inner">
-    <a href="#home" class="logo">CleanPulse</a>
+    <a class="brand" href="#home">
+      <span class="brand-icon">C</span>
+      <span>CleanPulse<small>HOUSEKEEPING</small></span>
+    </a>
 
-    <button id="menuToggle" type="button" aria-label="Open menu">☰</button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">☰</button>
 
-    <nav class="main-nav">
+    <nav class="main-nav" id="mainNav">
       <a href="#home">Home</a>
       <a href="#services">Services</a>
       <a href="#pricing">Pricing</a>
@@ -32,492 +34,392 @@
 
 <main>
 
-  <!-- HERO -->
   <section class="hero" id="home">
     <div class="container hero-inner">
       <div class="hero-content">
-        <span class="hero-tag">WELCOME TO CLEANPULSE</span>
-
-        <h1>
-          A Cleaner Space.<br>
-          <span>A Better Life.</span>
-        </h1>
-
-        <p>
-          Reliable housekeeping staff for your home, office and business.
-          Daily and monthly service available in Cooch Behar.
-        </p>
-
-        <a href="#pricing" class="btn">Explore Our Services</a>
-        <a href="#contact" class="btn btn-outline">Contact Us</a>
-      </div>
-
-      <div class="hero-image">
-        <div>
-          <div style="font-size:75px;text-align:center">✨</div>
-          <h2 style="text-align:center">Clean Home, Happy Life</h2>
-          <p style="color:white;text-align:center;margin-top:12px">
-            Professional Housekeeping Services
-          </p>
+        <span class="eyebrow">YOUR TRUSTED HOUSEKEEPING PARTNER</span>
+        <h1>Reliable Housekeeping Staff for Your Everyday Needs</h1>
+        <p>Daily and monthly housekeeping staff for homes, offices, shops and other workplaces in Cooch Behar.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing">View Our Plans</a>
+          <a class="btn btn-outline" id="heroCall" href="tel:+917477569655">Call Now</a>
+        </div>
+        <div class="hero-points">
+          <span>✓ Daily & Monthly Service</span>
+          <span>✓ Local Staff Support</span>
+          <span>✓ Easy Booking</span>
         </div>
       </div>
+      <div class="hero-panel">
+        <div class="hero-symbol">CP</div>
+        <h2>CleanPulse Housekeeping</h2>
+        <p>Clean spaces. Reliable people. Better service.</p>
+        <a class="btn btn-primary btn-full" href="#booking">Book a Service</a>
+      </div>
     </div>
   </section>
 
-  <!-- TRUST -->
-  <div class="trust-bar">
+  <section class="trust-strip">
     <div class="container trust-inner">
-      <strong>✓ Daily & Monthly Staff</strong>
-      <strong>✓ Flexible Service</strong>
-      <strong>✓ Customer Support</strong>
-      <strong>✓ Cooch Behar City</strong>
+      <div><strong>Daily</strong><span>Staff Service</span></div>
+      <div><strong>Monthly</strong><span>Staff Service</span></div>
+      <div><strong>Cooch Behar</strong><span>Service Area</span></div>
     </div>
-  </div>
+  </section>
 
-  <!-- SERVICES -->
-  <section id="services">
+  <section class="section" id="services">
     <div class="container">
       <div class="section-heading">
+        <span class="eyebrow">WHAT WE DO</span>
         <h2>Our Services</h2>
-        <p>Housekeeping support for your everyday needs.</p>
+        <p>Housekeeping support for your home and workplace.</p>
       </div>
 
-      <div class="services-grid">
+      <div class="service-grid">
         <article class="service-card">
-          <div style="font-size:38px">🏠</div>
+          <span class="service-icon">⌂</span>
           <h3>Home Housekeeping</h3>
-          <p>Daily cleaning and household assistance for your home.</p>
+          <p>Daily cleaning and household support.</p>
         </article>
-
         <article class="service-card">
-          <div style="font-size:38px">🏢</div>
+          <span class="service-icon">▦</span>
           <h3>Office Cleaning</h3>
-          <p>Housekeeping support for offices and workplaces.</p>
+          <p>Housekeeping staff for offices and shops.</p>
         </article>
-
         <article class="service-card">
-          <div style="font-size:38px">🧹</div>
+          <span class="service-icon">◷</span>
           <h3>Daily Staff</h3>
-          <p>Flexible daily housekeeping staff according to your needs.</p>
+          <p>Staff for daily or short-duration work.</p>
         </article>
-
         <article class="service-card">
-          <div style="font-size:38px">📅</div>
+          <span class="service-icon">▣</span>
           <h3>Monthly Staff</h3>
-          <p>Monthly housekeeping staff arrangements for regular support.</p>
-        </article>
-
-        <article class="service-card">
-          <div style="font-size:38px">🏬</div>
-          <h3>Commercial Cleaning</h3>
-          <p>Cleaning assistance for shops and commercial spaces.</p>
-        </article>
-
-        <article class="service-card">
-          <div style="font-size:38px">🤝</div>
-          <h3>Custom Requirements</h3>
-          <p>Contact us to discuss your specific housekeeping needs.</p>
+          <p>Regular housekeeping staff for monthly service.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- PRICING -->
-  <section id="pricing" class="pricing-section">
+  <section class="section section-soft" id="pricing">
     <div class="container">
       <div class="section-heading">
+        <span class="eyebrow">SIMPLE & TRANSPARENT</span>
         <h2>Our Pricing Plans</h2>
-        <p>Choose a housekeeping plan that suits your requirements.</p>
+        <p>Choose a suitable service plan. Contact us for details.</p>
       </div>
-
-      <div id="plans">
-        <p>Loading available plans...</p>
+      <div class="pricing-grid" id="plans">
+        <p class="loading-text">Loading plans...</p>
       </div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section id="how">
+  <section class="section" id="how">
     <div class="container">
       <div class="section-heading">
+        <span class="eyebrow">EASY PROCESS</span>
         <h2>How It Works</h2>
-        <p>Getting housekeeping support is simple.</p>
       </div>
-
       <div class="steps-grid">
-        <article class="step-card">
-          <h3>01. Choose a Service</h3>
-          <p>Select a suitable daily or monthly service plan.</p>
-        </article>
-
-        <article class="step-card">
-          <h3>02. Contact Us</h3>
-          <p>Share your requirements and preferred schedule.</p>
-        </article>
-
-        <article class="step-card">
-          <h3>03. Confirm Booking</h3>
-          <p>Our team will contact you to discuss your request.</p>
-        </article>
+        <article class="step-card"><span>01</span><h3>Choose a Plan</h3><p>Select daily or monthly service.</p></article>
+        <article class="step-card"><span>02</span><h3>Send a Request</h3><p>Share your contact and service details.</p></article>
+        <article class="step-card"><span>03</span><h3>We Contact You</h3><p>Our team will discuss your requirements.</p></article>
       </div>
     </div>
   </section>
 
-  <!-- BOOKING -->
-  <section id="booking" class="form-section">
-    <div class="container">
+  <section class="section section-soft" id="booking">
+    <div class="container narrow">
       <div class="section-heading">
-        <h2>Book Our Service</h2>
-        <p>Please log in to submit your booking request.</p>
+        <span class="eyebrow">GET STARTED</span>
+        <h2>Book a Housekeeping Service</h2>
+        <p>Please log in before submitting a booking.</p>
       </div>
 
-      <form id="bookingForm">
-        <label for="bookingName">Your Name</label>
-        <input id="bookingName" name="name" type="text" placeholder="Enter your name" required>
-
-        <label for="bookingPhone">Phone Number</label>
-        <input id="bookingPhone" name="phone" type="tel" placeholder="Enter phone number" required>
-
+      <form id="bookingForm" class="form-card">
         <label for="bookingPlan">Select Plan</label>
-        <select id="bookingPlan" name="plan_id" required>
-          <option value="">Choose a plan</option>
-        </select>
+        <select id="bookingPlan" name="plan_id" required></select>
 
-        <label for="bookingProperty">Property Type</label>
-        <select id="bookingProperty" name="property_type">
+        <label for="propertyType">Service Location Type</label>
+        <select id="propertyType" name="property_type" required>
           <option value="Home">Home</option>
           <option value="Office">Office</option>
           <option value="Shop">Shop</option>
           <option value="Other">Other</option>
         </select>
 
-        <label for="bookingDate">Preferred Start Date</label>
-        <input id="bookingDate" name="start_date" type="date">
+        <label for="startDate">Preferred Start Date</label>
+        <input id="startDate" name="start_date" type="date" required>
 
         <label for="bookingAddress">Full Address</label>
-        <textarea id="bookingAddress" name="address" placeholder="Enter your address" required></textarea>
+        <textarea id="bookingAddress" name="address" rows="3" required></textarea>
 
         <label for="bookingNotes">Additional Details</label>
-        <textarea id="bookingNotes" name="notes" placeholder="Tell us your requirements"></textarea>
+        <textarea id="bookingNotes" name="notes" rows="3" placeholder="Timing, number of staff, requirements..."></textarea>
 
-        <label for="bookingCoupon">Coupon Code (Optional)</label>
-        <input id="bookingCoupon" name="coupon_code" type="text" placeholder="Enter coupon code">
+        <label for="couponCode">Welcome Coupon (Optional)</label>
+        <input id="couponCode" name="coupon_code" type="text" placeholder="Enter coupon code">
 
-        <button type="submit">Submit Booking Request</button>
-        <p id="bookingMsg"></p>
+        <button class="btn btn-primary btn-full" type="submit">Submit Booking</button>
+        <p class="form-message" id="bookingMsg" aria-live="polite"></p>
       </form>
     </div>
   </section>
 
-  <!-- CUSTOMER LOGIN -->
-  <section id="customer">
-    <div class="container">
+  <section class="section" id="customer">
+    <div class="container narrow">
       <div class="section-heading">
+        <span class="eyebrow">CUSTOMER AREA</span>
         <h2>Customer Account</h2>
         <p>Create an account or log in to manage your bookings.</p>
       </div>
 
-      <div id="customerAuthBox">
+      <div class="form-card" id="customerAuthBox">
         <form id="authForm">
-          <h3>Create Your Account / Login</h3>
-
           <label for="customerName">Full Name</label>
-          <input id="customerName" name="full_name" type="text" placeholder="Your full name">
+          <input id="customerName" name="full_name" type="text" placeholder="Your full name" required>
 
           <label for="customerPhone">Phone Number</label>
-          <input id="customerPhone" name="phone" type="tel" placeholder="Your phone number">
+          <input id="customerPhone" name="phone" type="tel" placeholder="10-digit mobile number" required>
 
           <label for="customerEmail">Email Address</label>
           <input id="customerEmail" name="email" type="email" placeholder="Your email" required>
 
           <label for="customerPassword">Password</label>
-          <input id="customerPassword" name="password" type="password" placeholder="Password" required>
+          <input id="customerPassword" name="password" type="password" minlength="6" placeholder="At least 6 characters" required>
 
-          <button type="submit">Create Account</button>
-          <button type="button" id="loginBtn" class="btn-outline">Login</button>
+          <div class="auth-actions">
+            <button class="btn btn-primary" type="submit">Create Account</button>
+            <button class="btn btn-outline" id="loginBtn" type="button">Login</button>
+          </div>
 
-          <button type="button" id="googleLoginBtn">
+          <button class="btn btn-google btn-full" id="googleLoginBtn" type="button">
             Continue with Google
           </button>
-
-          <p id="authMsg"></p>
+          <p class="form-message" id="authMsg" aria-live="polite"></p>
         </form>
       </div>
 
-      <div id="customerDash" class="hidden">
-        <h3 id="customerWelcome">Welcome!</h3>
+      <div class="customer-dashboard hidden" id="customerDash">
+        <div class="dashboard-heading">
+          <div>
+            <span class="eyebrow">CUSTOMER DASHBOARD</span>
+            <h3 id="customerWelcome">Welcome!</h3>
+          </div>
+          <button class="btn btn-outline btn-small" id="customerLogoutBtn" type="button">Logout</button>
+        </div>
         <h3>My Bookings</h3>
-        <div id="customerBookings"></div>
-        <button type="button" id="customerLogoutBtn">Logout</button>
+        <div id="customerBookings">
+          <p class="loading-text">Your bookings will appear here.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="contact-section">
+  <section class="section section-soft" id="contact">
     <div class="container">
       <div class="section-heading">
+        <span class="eyebrow">GET IN TOUCH</span>
         <h2>Contact Us</h2>
-        <p>We are ready to help you with your housekeeping requirements.</p>
+        <p>Tell us what service you need. We are ready to help.</p>
       </div>
 
       <div class="contact-grid">
-        <div class="contact-info">
-          <h3>CleanPulse Housekeeping</h3>
-
-          <p>📞 Phone: <a id="contactPhone" href="tel:+917477569655">+91 7477569655</a></p>
-
-          <p>💬 WhatsApp:
-            <a id="contactWhatsApp" href="https://wa.me/917477569655" target="_blank">
-              Chat with us
-            </a>
-          </p>
-
-          <p>✉️ Email:
-            <a id="contactEmail" href="mailto:cleanpulsehousekeeping@gmail.com">
-              cleanpulsehousekeeping@gmail.com
-            </a>
-          </p>
-
-          <p>📍 Address:
-            <span id="contactAddress">2 No Kalighat Road, Cooch Behar, West Bengal</span>
-          </p>
+        <div class="contact-details">
+          <div class="contact-item"><strong>Phone</strong><a id="contactPhone" href="tel:+917477569655">+91 7477569655</a></div>
+          <div class="contact-item"><strong>WhatsApp</strong><a id="contactWhatsApp" href="https://wa.me/917477569655" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+          <div class="contact-item"><strong>Email</strong><a id="contactEmail" href="mailto:cleanpulsehousekeeping@gmail.com">cleanpulsehousekeeping@gmail.com</a></div>
+          <div class="contact-item"><strong>Office Address</strong><span id="contactAddress">2 No Kalighat Road, Cooch Behar, West Bengal</span></div>
         </div>
 
-        <form id="inquiryForm">
-          <h3>Send an Enquiry</h3>
-
+        <form id="inquiryForm" class="form-card">
+          <h3>Send an Inquiry</h3>
           <label for="inquiryName">Your Name</label>
-          <input id="inquiryName" name="name" type="text" placeholder="Your name" required>
+          <input id="inquiryName" name="name" required>
 
           <label for="inquiryPhone">Phone Number</label>
-          <input id="inquiryPhone" name="phone" type="tel" placeholder="Phone number" required>
+          <input id="inquiryPhone" name="phone" type="tel" required>
 
           <label for="inquiryEmail">Email (Optional)</label>
-          <input id="inquiryEmail" name="email" type="email" placeholder="Email address">
+          <input id="inquiryEmail" name="email" type="email">
 
-          <label for="inquiryPlan">Service / Plan</label>
-          <select id="inquiryPlan" name="plan">
-            <option value="">Select a service</option>
-          </select>
+          <label for="inquiryPlan">Service Plan</label>
+          <select id="inquiryPlan" name="plan"></select>
 
           <label for="inquiryAddress">Address</label>
-          <textarea id="inquiryAddress" name="address" placeholder="Your address"></textarea>
+          <textarea id="inquiryAddress" name="address" rows="2" required></textarea>
 
           <label for="inquiryNotes">Message</label>
-          <textarea id="inquiryNotes" name="notes" placeholder="Your requirements"></textarea>
+          <textarea id="inquiryNotes" name="notes" rows="3"></textarea>
 
-          <button type="submit">Send Enquiry</button>
-          <p id="inquiryMsg"></p>
+          <button class="btn btn-primary btn-full" type="submit">Send Inquiry</button>
+          <p class="form-message" id="inquiryMsg" aria-live="polite"></p>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- ADMIN -->
-  <section id="admin" class="admin-section">
+  <!-- ADMIN AREA: Dashboard stays hidden until an authorized admin logs in -->
+  <section class="section admin-section" id="admin">
     <div class="container">
       <div class="section-heading">
-        <h2>Admin Dashboard</h2>
-        <p>Manage pricing, staff, bookings and website settings.</p>
+        <span class="eyebrow">SECURE MANAGEMENT</span>
+        <h2>Admin Login</h2>
+        <p>Authorized staff only.</p>
       </div>
 
-      <div id="adminLoginBox">
+      <div class="form-card admin-login-card" id="adminLoginBox">
         <form id="adminLoginForm">
-          <h3>Admin Login</h3>
-
           <label for="adminEmail">Admin Email</label>
-          <input id="adminEmail" name="email" type="email" placeholder="Admin email" required>
+          <input id="adminEmail" name="email" type="email" autocomplete="username" required>
 
           <label for="adminPassword">Password</label>
-          <input id="adminPassword" name="password" type="password" placeholder="Password" required>
+          <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
 
-          <button type="submit">Admin Login</button>
-          <p id="adminMsg"></p>
+          <button class="btn btn-primary btn-full" type="submit">Secure Admin Login</button>
+          <p class="form-message" id="adminMsg" aria-live="polite"></p>
         </form>
       </div>
 
-      <div id="adminDashboard" class="hidden">
-
-        <div class="admin-tabs">
-          <button type="button" data-admin-tab="overview">Overview</button>
-          <button type="button" data-admin-tab="pricing">Pricing</button>
-          <button type="button" data-admin-tab="bookings">Bookings</button>
-          <button type="button" data-admin-tab="staff">Staff</button>
-          <button type="button" data-admin-tab="inquiries">Inquiries</button>
-          <button type="button" data-admin-tab="customers">Customers</button>
-          <button type="button" data-admin-tab="settings">Settings</button>
+      <div class="admin-dashboard hidden" id="adminDashboard">
+        <div class="dashboard-heading">
+          <div>
+            <span class="eyebrow">CONTROL PANEL</span>
+            <h2>Admin Dashboard</h2>
+          </div>
+          <button class="btn btn-outline btn-small" id="adminLogoutBtn" type="button">Logout</button>
         </div>
 
-        <!-- OVERVIEW -->
-        <div data-admin-panel="overview">
+        <div class="admin-stats">
+          <article class="stat-card"><strong id="statBookings">0</strong><span>Total Bookings</span></article>
+          <article class="stat-card"><strong id="statStaff">0</strong><span>Total Staff</span></article>
+          <article class="stat-card"><strong id="statInquiries">0</strong><span>Total Inquiries</span></article>
+          <article class="stat-card"><strong id="statCustomers">0</strong><span>Total Customers</span></article>
+        </div>
+
+        <div class="admin-tabs" id="adminTabs">
+          <button type="button" class="admin-tab active" data-tab="overview">Overview</button>
+          <button type="button" class="admin-tab" data-tab="pricing">Pricing</button>
+          <button type="button" class="admin-tab" data-tab="bookings">Bookings</button>
+          <button type="button" class="admin-tab" data-tab="staff">Staff</button>
+          <button type="button" class="admin-tab" data-tab="inquiries">Inquiries</button>
+          <button type="button" class="admin-tab" data-tab="customers">Customers</button>
+          <button type="button" class="admin-tab" data-tab="settings">Settings</button>
+        </div>
+
+        <div class="admin-panel" data-panel="overview">
           <h3>Dashboard Overview</h3>
-
-          <div class="stats-grid">
-            <div class="stat-card">
-              <strong id="statBookings">0</strong>
-              <span>Total Bookings</span>
-            </div>
-
-            <div class="stat-card">
-              <strong id="statStaff">0</strong>
-              <span>Total Staff</span>
-            </div>
-
-            <div class="stat-card">
-              <strong id="statInquiries">0</strong>
-              <span>Total Inquiries</span>
-            </div>
-
-            <div class="stat-card">
-              <strong id="statCustomers">0</strong>
-              <span>Total Customers</span>
-            </div>
-          </div>
-
-          <h3>Recent Activity</h3>
+          <h4>Recent Activity</h4>
           <div id="adminRecentActivity"></div>
         </div>
 
-        <!-- PRICING -->
-        <div data-admin-panel="pricing" class="hidden">
+        <div class="admin-panel hidden" data-panel="pricing">
           <h3>Manage Pricing Plans</h3>
-          <p>Add new plans or edit existing prices. Changes will appear on the website.</p>
+          <p>Add new plans or edit existing prices. Saved changes appear on the public website.</p>
 
-          <form id="pricingForm">
+          <form id="pricingForm" class="admin-form">
             <input type="hidden" id="planId" name="id">
 
             <label for="planName">Plan Name</label>
-            <input id="planName" name="name" type="text" placeholder="Plan name" required>
+            <input id="planName" name="name" required>
 
             <label for="planPrice">Price (₹)</label>
-            <input id="planPrice" name="price" type="number" min="0" placeholder="Enter price" required>
+            <input id="planPrice" name="price" type="number" min="0" step="0.01" required>
 
-            <label for="planDuration">Duration / Unit</label>
-            <input id="planDuration" name="unit" type="text" placeholder="Per day / Per month">
+            <label for="planDuration">Price Unit</label>
+            <input id="planDuration" name="unit" placeholder="per day / per month" required>
 
             <label for="planSort">Display Order</label>
             <input id="planSort" name="sort_order" type="number" value="1">
 
             <label for="planDescription">Description</label>
-            <textarea id="planDescription" name="description" placeholder="Plan details"></textarea>
+            <textarea id="planDescription" name="description" rows="3" required></textarea>
 
-            <label>
-              <input id="planActive" name="active" type="checkbox" checked>
-              Show this plan on website
-            </label>
+            <label class="check-label"><input id="planActive" name="active" type="checkbox" checked> Show this plan on website</label>
 
-            <button type="submit">Save Pricing Plan</button>
-            <button type="button" id="resetPricingBtn" class="btn-outline">Add New Plan</button>
-
-            <p id="pricingMsg"></p>
+            <div class="auth-actions">
+              <button class="btn btn-primary" type="submit">Save Plan</button>
+              <button class="btn btn-outline" id="resetPricingBtn" type="button">Clear Form</button>
+            </div>
+            <p class="form-message" id="pricingMsg" aria-live="polite"></p>
           </form>
-
-          <h3>Existing Pricing Plans</h3>
           <div id="adminPricingList"></div>
         </div>
 
-        <!-- BOOKINGS -->
-        <div data-admin-panel="bookings" class="hidden">
-          <h3>Customer Bookings</h3>
-          <div id="adminBookingsList"></div>
+        <div class="admin-panel hidden" data-panel="bookings">
+          <h3>Manage Bookings</h3>
+          <div class="table-wrap"><table><tbody id="adminBookingsList"></tbody></table></div>
         </div>
 
-        <!-- STAFF -->
-        <div data-admin-panel="staff" class="hidden">
+        <div class="admin-panel hidden" data-panel="staff">
           <h3>Manage Staff</h3>
-
-          <form id="staffForm">
+          <form id="staffForm" class="admin-form">
             <input type="hidden" id="staffId" name="id">
-
             <label for="staffName">Staff Name</label>
-            <input id="staffName" name="name" type="text" placeholder="Staff name" required>
-
+            <input id="staffName" name="full_name" required>
             <label for="staffPhone">Phone Number</label>
-            <input id="staffPhone" name="phone" type="tel" placeholder="Phone number">
-
-            <label for="staffRole">Role</label>
-            <input id="staffRole" name="role" type="text" placeholder="Housekeeping staff">
-
+            <input id="staffPhone" name="phone" required>
+            <label for="staffRole">Job Role</label>
+            <input id="staffRole" name="job_title" value="Housekeeping Staff">
             <label for="staffStatus">Status</label>
-            <select id="staffStatus" name="status">
-              <option value="Active">Active</option>
-              <option value="Inactive">Inactive</option>
-            </select>
-
-            <button type="submit">Save Staff</button>
-            <button type="button" id="resetStaffBtn" class="btn-outline">Add New Staff</button>
-
-            <p id="staffMsg"></p>
+            <select id="staffStatus" name="status"><option>Active</option><option>Inactive</option></select>
+            <button class="btn btn-primary" type="submit">Save Staff</button>
+            <button class="btn btn-outline" id="resetStaffBtn" type="button">Clear</button>
+            <p class="form-message" id="staffMsg" aria-live="polite"></p>
           </form>
-
-          <h3>Staff List</h3>
           <div id="adminStaffList"></div>
         </div>
 
-        <!-- INQUIRIES -->
-        <div data-admin-panel="inquiries" class="hidden">
+        <div class="admin-panel hidden" data-panel="inquiries">
           <h3>Customer Inquiries</h3>
           <div id="adminInquiriesList"></div>
         </div>
 
-        <!-- CUSTOMERS -->
-        <div data-admin-panel="customers" class="hidden">
-          <h3>Registered Customers</h3>
+        <div class="admin-panel hidden" data-panel="customers">
+          <h3>Customer Accounts</h3>
           <div id="adminCustomersList"></div>
         </div>
 
-        <!-- SETTINGS -->
-        <div data-admin-panel="settings" class="hidden">
-          <h3>Website Settings</h3>
-
-          <form id="settingsForm">
+        <div class="admin-panel hidden" data-panel="settings">
+          <h3>Website Contact Settings</h3>
+          <p>Change your business contact details here. The website will use the saved details.</p>
+          <form id="settingsForm" class="admin-form">
             <label for="settingBusinessName">Business Name</label>
-            <input id="settingBusinessName" name="business_name" type="text">
+            <input id="settingBusinessName" name="business_name" value="CleanPulse Housekeeping">
 
             <label for="settingPhone">Phone Number</label>
-            <input id="settingPhone" name="phone" type="tel">
+            <input id="settingPhone" name="phone" type="tel" required>
 
             <label for="settingWhatsApp">WhatsApp Number</label>
-            <input id="settingWhatsApp" name="whatsapp" type="tel">
+            <input id="settingWhatsApp" name="whatsapp" type="tel" required>
 
-            <label for="settingEmail">Email</label>
-            <input id="settingEmail" name="email" type="email">
+            <label for="settingEmail">Email Address</label>
+            <input id="settingEmail" name="email" type="email" required>
 
             <label for="settingAddress">Office Address</label>
-            <textarea id="settingAddress" name="address"></textarea>
+            <textarea id="settingAddress" name="address" rows="2" required></textarea>
 
-            <button type="submit">Save Website Settings</button>
-            <p id="settingsMsg"></p>
+            <button class="btn btn-primary" type="submit">Save Website Settings</button>
+            <p class="form-message" id="settingsMsg" aria-live="polite"></p>
           </form>
         </div>
-
-        <button type="button" id="adminLogoutBtn">Admin Logout</button>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer>
-  <div class="container">
-    <h2>CleanPulse Housekeeping</h2>
-    <p>Professional housekeeping staff services in Cooch Behar, West Bengal.</p>
-    <p>© 2026 CleanPulse Housekeeping. All rights reserved.</p>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><strong>CleanPulse Housekeeping</strong><p>Reliable housekeeping staff in Cooch Behar.</p></div>
+    <p>© <span id="year"></span> CleanPulse Housekeeping. All rights reserved.</p>
   </div>
 </footer>
 
-<a class="whatsapp-float"
-   href="https://wa.me/917477569655"
-   target="_blank"
-   rel="noopener">
-  WhatsApp
-</a>
+<a class="whatsapp-float" id="floatingWhatsApp" href="https://wa.me/917477569655" target="_blank" rel="noopener">WhatsApp</a>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
-
 </body>
-      </html>
-  
+            </html>
+            
