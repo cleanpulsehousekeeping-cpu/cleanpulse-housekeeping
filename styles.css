@@ -593,3 +593,53 @@ footer p {
   display: none !important;
  }
    
+
+/* CLEANPULSE AUTH BUTTON DESIGN */
+
+#authForm button,
+#adminLoginForm button,
+#bookingForm button,
+#inquiryForm button,
+#staffForm button,
+#pricingForm button,
+#settingsForm button,
+#customerLogoutBtn,
+#adminLogoutBtn {
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: #6845ed;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 6px 5px 6px 0;
+}
+
+#authForm button:hover,
+#adminLoginForm button:hover {
+  background: #5030ce;
+}
+
+#authForm #loginBtn {
+  background: #ffffff;
+  color: #6845ed;
+  border: 1px solid #6845ed;
+}
+
+#authForm #googleLoginBtn {
+  width: 100%;
+  background: #ffffff;
+  color: #263b49;
+  border: 1px solid #dce2ed;
+}
+
+#customerDash.hidden,
+#adminDashboard.hidden,
+#adminLoginBox.hidden,
+#customerAuthBox.hidden {
+  display: none !important;
+ }
+   
