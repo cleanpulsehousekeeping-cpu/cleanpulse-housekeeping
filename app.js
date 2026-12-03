@@ -1,53 +1,722 @@
-(()=>{const cfg=window.CLEANPULSE_CONFIG||{};const ready=cfg.SUPABASE_URL?.startsWith("https://")&&cfg.SUPABASE_ANON_KEY?.length>20;const db=ready?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;let settings={phone:"+91 7477569655",whatsapp:"+917477569655",email:"cleanpulsehousekeeping@gmail.com",address:"2 No Kalighat Road, Cooch Behar, West Bengal"},plans=[],user=null;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const toast=m=>{let t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)};const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const digits=s=>String(s||"").replace(/\D/g,"");const wa=()=>`https://wa.me/${digits(settings.whatsapp||settings.phone)}`;function applySettings(){let tel="tel:"+digits(settings.phone);$("#headerCall").href=tel;$("#heroCall").href=tel;$("#phoneText").href=tel;$("#phoneText").textContent=settings.phone;$("#emailText").href="mailto:"+settings.email;$("#emailText").textContent=settings.email;$("#addressText").textContent=settings.address;$$(".whatsapp-link").forEach(a=>a.href=wa());}
-async function loadSettings(){if(db){let {data}=await db.from("site_settings").select("key,value");if(data?.length)data.forEach(x=>settings[x.key]=x.value)}applySettings()}
-async function loadPlans(){if(db){let {data,error}=await db.from("pricing_plans").select("*").eq("active",true).order("sort_order");if(!error&&data)plans=data}if(!plans.length)plans=[{id:"hourly",name:"Hourly Short Tasks",description:"Quick cleaning or short support for 1–2 hours.",price:150,price_label:"₹150",unit:"per task"},{id:"daily1",name:"Monthly 1 Hour Daily",description:"One daily visit for one hour throughout the month.",price:1800,price_label:"₹1,800",unit:"per month"},{id:"daily2",name:"Monthly Twice-a-Day",description:"Two daily sessions for morning and evening support.",price:3000,price_label:"₹3,000",unit:"per month"},{id:"full8",name:"Full Shift · 8 Hours",description:"Dedicated staff for an eight-hour working shift.",price:8000,price_label:"₹8,000",unit:"per month"}];renderPlans()}
-function renderPlans(){let p=$("#plans");p.innerHTML=plans.map(x=>`<article class="plan-card"><span class="eyebrow">FLEXIBLE PLAN</span><h3>${esc(x.name)}</h3><p>${esc(x.description)}</p><div class="price">${esc(x.price_label||("₹"+x.price))}</div><div class="rate">${esc(x.unit||"Rate as discussed")}</div><a class="btn" href="#booking" data-plan="${esc(x.id)}">Book this plan</a><a class="wa-plan" href="${wa()}" target="_blank" rel="noopener">WhatsApp for a quote ↗</a></article>`).join("");let opts=plans.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");$("#inquiryForm [name=plan]").innerHTML='<option value="">Select a service / shift</option>'+opts;$("#bookingPlan").innerHTML=opts;p.querySelectorAll("[data-plan]").forEach(a=>a.addEventListener("click",()=>{setTimeout(()=>{$("#inquiryForm [name=plan]").value=a.dataset.plan;$("#bookingPlan").value=a.dataset.plan},10)}))}
-async function inquiry(e){e.preventDefault();let f=new FormData(e.target),v=Object.fromEntries(f);$("#inquiryMsg").textContent="Sending…";if(!db){$("#inquiryMsg").textContent="Connect the free database first. You can still contact us on WhatsApp.";window.open(wa()+"?text="+encodeURIComponent(`CleanPulse enquiry\nName: ${v.name}\nPhone: ${v.phone}\nPlan: ${v.plan}\nAddress: ${v.address}\nDetails: ${v.notes}`),"_blank");return}let {error}=await db.from("inquiries").insert({name:v.name,phone:v.phone,email:v.email||null,plan_id:v.plan||null,address:v.address,notes:v.notes});$("#inquiryMsg").textContent=error?"Could not save. Please WhatsApp us.":"Thank you! Your enquiry has been received.";if(!error)e.target.reset()}
-async function signUp(e){e.preventDefault();if(!db){$("#authMsg").textContent="Please connect the database first (setup guide in README).";return}let v=Object.fromEntries(new FormData(e.target));$("#authMsg").textContent="Creating account…";let {data,error}=await db.auth.signUp({email:v.email,password:v.password,options:{data:{full_name:v.full_name,phone:v.phone}}});$("#authMsg").textContent=error?error.message:(data.session?"Account created and logged in.":"Account created. Check your email to confirm, then log in.");if(data.session)await refreshAuth()}
-async function login(){if(!db){$("#authMsg").textContent="Database not connected yet.";return}let v=Object.fromEntries(new FormData($("#authForm")));let {error}=await db.auth.signInWithPassword({email:v.email,password:v.password});$("#authMsg").textContent=error?error.message:"Login successful.";if(!error)await refreshAuth()}
-async function refreshAuth(){let {data}=await db.auth.getUser();user=data.user;if(user){$("#customerDash").classList.remove("hidden");$("#authForm").parentElement.classList.add("hidden");await loadCustomer();if(user.app_metadata?.role==="admin"){ $("#admin").classList.remove("hidden"); await checkAdmin(); }}else{$("#customerDash").classList.add("hidden");$("#authForm").parentElement.classList.remove("hidden")}}
-async function loadCustomer(){let {data:coupon}=await db.from("welcome_coupons").select("code,used_at").eq("user_id",user.id).maybeSingle();$("#welcomeCode").textContent=coupon?.code||"Not available";$("#couponInput").value=coupon?.code||"";let {data}=await db.from("bookings").select("*,pricing_plans(name)").eq("customer_id",user.id).order("created_at",{ascending:false});$("#bookingHistory").innerHTML=(data||[]).length?(data||[]).map(b=>`<div class="history-item"><b>${esc(b.pricing_plans?.name||"Housekeeping request")}</b> <span class="badge">${esc(b.status)}</span><p>${esc(b.address)} · ${esc(b.start_date||"Date to confirm")}</p><p>Base ₹${b.base_amount} · Discount ₹${b.discount_amount} · Estimated ₹${b.final_amount}</p></div>`).join(""):"No bookings yet."}
-$("#applyCoupon").addEventListener("click",()=>{let c=$("#couponInput").value.trim();$("#couponPreview").textContent=c?"Your personal code will be verified securely when you submit the booking. Discount: 10%, maximum ₹100, one use only.":"Enter your welcome coupon code."});
-async function submitBooking(e){e.preventDefault();if(!db||!user){$("#bookingMsg").textContent="Please log in first.";return}let v=Object.fromEntries(new FormData(e.target));$("#bookingMsg").textContent="Submitting…";let {data,error}=await db.rpc("create_customer_booking",{p_plan_id:v.plan_id,p_property_type:v.property_type,p_start_date:v.start_date,p_address:v.address,p_notes:v.notes,p_coupon_code:v.coupon_code||null});$("#bookingMsg").textContent=error?error.message:"Booking request submitted successfully.";if(!error){e.target.reset();await loadCustomer()}}
-async function logout(){await db?.auth.signOut();user=null;$("#customerDash").classList.add("hidden");$("#authForm").parentElement.classList.remove("hidden");$("#adminPanel").classList.add("hidden");$("#adminLoginBox").classList.remove("hidden")}
-async function adminLogin(e){e.preventDefault();let v=Object.fromEntries(new FormData(e.target));let {error}=await db.auth.signInWithPassword({email:v.email,password:v.password});if(error){$("#adminMsg").textContent=error.message;return}await checkAdmin()}
-async function checkAdmin(){let {data}=await db.auth.getUser();let u=data.user;if(u?.app_metadata?.role!=="admin"){toast("This account does not have admin access.");return}$("#adminLoginBox").classList.add("hidden");$("#adminPanel").classList.remove("hidden");await loadAdmin()}
-async function loadAdmin(){let [{data:b},{data:c},{data:i},{data:allPlans},{data:coupons}]=await Promise.all([db.from("bookings").select("id,status,customer_id,plan_id,base_amount,discount_amount,final_amount,property_type,start_date,address,notes,created_at,pricing_plans(name)").order("created_at",{ascending:false}),db.from("profiles").select("*").order("created_at",{ascending:false}),db.from("inquiries").select("*").order("created_at",{ascending:false}),db.from("pricing_plans").select("*").order("sort_order"),db.from("welcome_coupons").select("user_id,used_at")]);b=b||[];c=c||[];i=i||[];allPlans=allPlans||[];coupons=coupons||[];$("#adminStats").innerHTML=[["Customers",c.length],["New / Pending",b.filter(x=>x.status==="Pending").length+i.length],["Active",b.filter(x=>["Confirmed","Staff Assigned"].includes(x.status)).length],["Completed",b.filter(x=>x.status==="Completed").length],["Unused welcome coupons",coupons.filter(x=>!x.used_at).length]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");await loadStaff();$("#settingsForm").phone.value=settings.phone;$("#settingsForm").whatsapp.value=settings.whatsapp;$("#settingsForm").email.value=settings.email;$("#settingsForm").address.value=settings.address;$("#adminPlans").innerHTML=allPlans.map(p=>`<div class="admin-plan"><label>${esc(p.name)}<input type="text" data-price-label="${esc(p.id)}" value="${esc(p.price_label||"")}"><input type="text" data-desc="${esc(p.id)}" value="${esc(p.description)}" aria-label="Description"></label><label>Base price<input type="number" data-price="${esc(p.id)}" value="${p.price}"><select data-active="${esc(p.id)}"><option value="true">Active</option><option value="false">Inactive</option></select></label></div>`).join("")+'<button class="btn btn-small" id="savePlans">Save prices</button>';$$("#adminPlans [data-active]").forEach(x=>{let q=allPlans.find(p=>p.id===x.dataset.active);x.value=String(q.active)});$("#savePlans").onclick=()=>savePlans(allPlans);$("#adminBookings").innerHTML=b.map(x=>`<tr><td>${esc(c.find(z=>z.id===x.customer_id)?.full_name||"Customer")}<br>${esc(x.property_type||"")}</td><td>${esc(c.find(z=>z.id===x.customer_id)?.phone||"")}<br>${esc(c.find(z=>z.id===x.customer_id)?.email||"")}</td><td>${esc(x.pricing_plans?.name||"")}<br>${esc(x.address)}<br><small>${esc(x.notes||"")}</small></td><td>₹${x.base_amount}<br>−₹${x.discount_amount}<br><b>₹${x.final_amount}</b></td><td>${esc(x.status)}</td><td><select data-status="${x.id}"><option>Pending</option><option>Confirmed</option><option>Staff Assigned</option><option>Completed</option></select></td></tr>`).join("")||'<tr><td colspan="6">No bookings yet.</td></tr>';$$("[data-status]").forEach(s=>{let row=b.find(x=>x.id===s.dataset.status);s.value=row.status;s.onchange=async()=>{let {error}=await db.from("bookings").update({status:s.value}).eq("id",s.dataset.status);toast(error?error.message:"Booking status updated");}});$("#adminInquiries").innerHTML=i.length?`<table><thead><tr><th>Name / contact</th><th>Requested plan</th><th>Address &amp; notes</th><th>Received</th></tr></thead><tbody>${i.map(x=>`<tr><td>${esc(x.name)}<br>${esc(x.phone)}<br>${esc(x.email||"")}</td><td>${esc(allPlans.find(p=>p.id===x.plan_id)?.name||"Not selected")}</td><td>${esc(x.address)}<br>${esc(x.notes||"")}</td><td>${new Date(x.created_at).toLocaleString()}</td></tr>`).join("")}</tbody></table>`:"No quick inquiries yet.";$("#adminCustomers").innerHTML=c.map(x=>`<div class="customer-row"><b>${esc(x.full_name||"")}</b> · ${esc(x.phone||"")} · ${esc(x.email||"")} <a href="tel:${digits(x.phone)}">Call</a><a target="_blank" href="https://wa.me/${digits(x.phone)}">WhatsApp</a></div>`).join("")||"No customers yet."}
-async function loadStaff(){const host=$("#adminStaff");if(!host)return;const {data,error}=await db.from("staff").select("*").order("created_at",{ascending:false});if(error){host.innerHTML='<p class="form-msg">Could not load staff: '+esc(error.message)+'</p>';return}const rows=data||[];host.innerHTML=rows.length?'<table><thead><tr><th>Name / phone</th><th>Role</th><th>Work type</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+rows.map(x=>'<tr data-staff-row="'+esc(x.id)+'"><td><input data-field="full_name" aria-label="Staff name" value="'+esc(x.full_name)+'"><input data-field="phone" aria-label="Phone" value="'+esc(x.phone)+'"></td><td><input data-field="job_title" aria-label="Job title" value="'+esc(x.job_title||"Housekeeping Staff")+'"></td><td><select data-field="work_type"><option value="Daily">Daily</option><option value="Monthly">Monthly</option></select></td><td><select data-field="status"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></td><td><button type="button" class="btn btn-small" data-save-staff>Save</button> <button type="button" class="btn btn-small btn-outline" data-delete-staff>Delete</button></td></tr>').join("")+'</tbody></table>':'<p class="muted">No staff added yet. Use the form above to add your first team member.</p>';host.querySelectorAll("[data-staff-row]").forEach(row=>{const item=rows.find(x=>x.id===row.dataset.staffRow);row.querySelector('[data-field="work_type"]').value=item.work_type||"Monthly";row.querySelector('[data-field="status"]').value=item.status||"Active";row.querySelector("[data-save-staff]").onclick=async()=>{const v={};row.querySelectorAll("[data-field]").forEach(el=>v[el.dataset.field]=el.value);const {error}=await db.from("staff").update(v).eq("id",item.id);toast(error?error.message:"Staff details updated.");if(!error)await loadStaff()};row.querySelector("[data-delete-staff]").onclick=async()=>{if(!confirm("Delete this staff member?"))return;const {error}=await db.from("staff").delete().eq("id",item.id);toast(error?error.message:"Staff member deleted.");if(!error)await loadStaff()}})}
-async function addStaff(e){e.preventDefault();const v=Object.fromEntries(new FormData(e.target));const {error}=await db.from("staff").insert({full_name:v.full_name,phone:v.phone,job_title:v.job_title||"Housekeeping Staff",work_type:v.work_type,status:"Active",notes:v.notes||null});if(error){toast(error.message);return}e.target.reset();toast("Staff member added.");await loadStaff()}
-async function saveSettings(e){e.preventDefault();let v=Object.fromEntries(new FormData(e.target));for(let [key,value] of Object.entries({phone:v.phone,whatsapp:v.whatsapp,email:v.email,address:v.address})){let {error}=await db.from("site_settings").upsert({key,value},{onConflict:"key"});if(error){toast(error.message);return}settings[key]=value}applySettings();toast("Site settings saved.")}
-async function savePlans(allPlans){for(let p of allPlans){let price=Number($(`[data-price="${p.id}"]`).value),label=$(`[data-price-label="${p.id}"]`).value,description=$(`[data-desc="${p.id}"]`).value,active=$(`[data-active="${p.id}"]`).value==="true";let {error}=await db.from("pricing_plans").update({price,price_label:label,description,active}).eq("id",p.id);if(error){toast(error.message);return}}await loadPlans();toast("Pricing updated.")}
-$("#inquiryForm").addEventListener("submit",inquiry);$("#authForm").addEventListener("submit",signUp);$("#loginBtn").addEventListener("click",login);$("#bookingForm").addEventListener("submit",submitBooking);$("#logoutBtn").addEventListener("click",logout);$("#adminLogout").addEventListener("click",logout);$("#adminLoginForm").addEventListener("submit",adminLogin);$("#staffForm").addEventListener("submit",addStaff);$("#settingsForm").addEventListener("submit",saveSettings);$("#menuBtn").onclick=()=> $("nav").classList.toggle("open");$("#year").textContent=new Date().getFullYear();
-document.querySelectorAll('a[href="#admin"]').forEach(a=>a.addEventListener("click",()=>{$("#admin").classList.remove("hidden");setTimeout(()=>$("#admin").scrollIntoView(),20)}));
-(async()=>{await loadSettings();await loadPlans();if(db){db.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));await refreshAuth()}else{$("#authMsg").textContent="Database setup needed — follow README.md.";}})();
-})();async function googleLogin() {
-  if (!db) {
-    $("#authMsg").textContent = "Database is not connected.";
-    return;
-  }
 
-  const button = $("#googleLoginBtn");
+/* =========================================
+   CLEANPULSE HOUSEKEEPING
+   Main Application JavaScript
+   ========================================= */
 
-  if (button) {
-    button.disabled = true;
-    button.textContent = "Connecting to Google...";
-  }
+(() => {
+  "use strict";
 
-  $("#authMsg").textContent = "Redirecting to Google...";
+  const CONFIG = window.CLEANPULSE_CONFIG || {};
+  const SUPABASE_URL = CONFIG.SUPABASE_URL;
+  const SUPABASE_KEY = CONFIG.SUPABASE_ANON_KEY;
 
-  const { error } = await db.auth.signInWithOAuth({
-    provider: "google",
-    options: {
-      redirectTo: window.location.href.split("#")[0]
+  const DB_READY =
+    typeof window.supabase !== "undefined" &&
+    SUPABASE_URL?.startsWith("https://") &&
+    SUPABASE_KEY?.length > 20;
+
+  const db = DB_READY
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+    : null;
+
+  let currentUser = null;
+  let isAdmin = false;
+  let plans = [];
+  let settings = {
+    business_name: "CleanPulse Housekeeping",
+    phone: "+91 7477569655",
+    whatsapp: "+917477569655",
+    email: "cleanpulsehousekeeping@gmail.com",
+    address: "2 No Kalighat Road, Cooch Behar, West Bengal"
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  const show = (id) => $(id)?.classList.remove("hidden");
+  const hide = (id) => $(id)?.classList.add("hidden");
+
+  const message = (id, text, error = false) => {
+    const el = $(id);
+    if (!el) return;
+    el.textContent = text;
+    el.style.color = error ? "#c62828" : "#16804a";
+  };
+
+  const escapeHTML = (value) =>
+    String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+
+  const digits = (value) => String(value || "").replace(/\D/g, "");
+
+  const notify = (text) => {
+    const toast = $("toast");
+    if (toast) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    } else {
+      alert(text);
     }
+  };
+
+  const formValues = (form) =>
+    Object.fromEntries(new FormData(form).entries());
+
+  const whatsappURL = () =>
+    "https://wa.me/" + digits(settings.whatsapp || settings.phone);
+
+  const money = (value) =>
+    "₹" + Number(value || 0).toLocaleString("en-IN");
+
+  function setLink(id, url, text) {
+    const el = $(id);
+    if (!el) return;
+    if (url) el.href = url;
+    if (text !== undefined) el.textContent = text;
+  }
+
+  /* =========================================
+     SITE SETTINGS
+     ========================================= */
+
+  function applySettings() {
+    const phone = settings.phone || "";
+    const email = settings.email || "";
+    const address = settings.address || "";
+
+    setLink("heroCall", "tel:" + digits(phone));
+    setLink("headerCall", "tel:" + digits(phone));
+    setLink("contactPhone", "tel:" + digits(phone), phone);
+    setLink("contactWhatsApp", whatsappURL());
+    setLink("contactEmail", "mailto:" + email, email);
+
+    const addressEl = $("contactAddress");
+    if (addressEl) addressEl.textContent = address;
+
+    document.querySelectorAll(".whatsapp-link").forEach((link) => {
+      link.href = whatsappURL();
+      link.target = "_blank";
+      link.rel = "noopener";
+    });
+
+    const floating = $("floatingWhatsApp");
+    if (floating) {
+      floating.href = whatsappURL();
+      floating.target = "_blank";
+      floating.rel = "noopener";
+    }
+
+    document.querySelectorAll("[data-business-name]").forEach((el) => {
+      el.textContent = settings.business_name || "CleanPulse Housekeeping";
+    });
+  }
+
+  async function loadSettings() {
+    if (!db) {
+      applySettings();
+      return;
+    }
+
+    const { data, error } = await db
+      .from("site_settings")
+      .select("key,value");
+
+    if (error) {
+      console.warn("Settings:", error.message);
+      applySettings();
+      return;
+    }
+
+    (data || []).forEach((item) => {
+      if (item.key) settings[item.key] = item.value;
+    });
+
+    applySettings();
+  }
+
+  /* =========================================
+     PRICING / PUBLIC PLANS
+     ========================================= */
+
+  async function loadPlans() {
+    if (!db) {
+      renderPlans();
+      return;
+    }
+
+    const { data, error } = await db
+      .from("pricing_plans")
+      .select("*")
+      .eq("active", true)
+      .order("sort_order", { ascending: true });
+
+    if (error) {
+      console.error("Pricing:", error.message);
+      return;
+    }
+
+    plans = data || [];
+    renderPlans();
+  }
+
+  function renderPlans() {
+    const host = $("plans");
+    if (!host) return;
+
+    if (!plans.length) {
+      host.innerHTML =
+        '<p class="muted">No active plans are available right now. Please contact us.</p>';
+    } else {
+      host.innerHTML = plans.map((plan) => `
+        <article class="plan-card">
+          <span class="eyebrow">CLEANPULSE SERVICE</span>
+          <h3>${escapeHTML(plan.name)}</h3>
+          <p>${escapeHTML(plan.description || "")}</p>
+          <div class="price">
+            ${escapeHTML(plan.price_label || money(plan.price))}
+          </div>
+          <div class="rate">${escapeHTML(plan.unit || "Rate as discussed")}</div>
+          <a class="btn btn-primary" href="#booking"
+             data-select-plan="${escapeHTML(plan.id)}">
+             Book this plan
+          </a>
+          <a class="wa-plan" href="${whatsappURL()}"
+             target="_blank" rel="noopener">
+             Ask on WhatsApp ↗
+          </a>
+        </article>
+      `).join("");
+    }
+
+    const options = plans.map((plan) => `
+      <option value="${escapeHTML(plan.id)}">
+        ${escapeHTML(plan.name)}
+      </option>
+    `).join("");
+
+    const bookingSelect = $("bookingPlan");
+    if (bookingSelect) {
+      bookingSelect.innerHTML =
+        '<option value="">Select a plan</option>' + options;
+    }
+
+    const inquirySelect =
+      $("inquiryPlan") ||
+      document.querySelector("#inquiryForm [name='plan']");
+
+    if (inquirySelect) {
+      inquirySelect.innerHTML =
+        '<option value="">Select a service</option>' + options;
+    }
+  }
+
+  document.addEventListener("click", (event) => {
+    const planLink = event.target.closest("[data-select-plan]");
+    if (!planLink) return;
+
+    const id = planLink.dataset.selectPlan;
+
+    setTimeout(() => {
+      if ($("bookingPlan")) $("bookingPlan").value = id;
+      if ($("inquiryPlan")) $("inquiryPlan").value = id;
+    }, 100);
   });
 
-  if (error) {
-    $("#authMsg").textContent = error.message;
+  /* =========================================
+     CUSTOMER INQUIRY
+     ========================================= */
 
-    if (button) {
-      button.disabled = false;
-      button.textContent = "Continue with Google";
+  async function submitInquiry(event) {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const v = formValues(form);
+
+    if (!db) {
+      message("inquiryMsg", "Database connection is not ready.", true);
+      return;
+    }
+
+    message("inquiryMsg", "Sending your enquiry...");
+
+    const { error } = await db.from("inquiries").insert({
+      name: v.name || v.inquiryName,
+      phone: v.phone || v.inquiryPhone,
+      email: v.email || v.inquiryEmail || null,
+      plan_id: v.plan || v.inquiryPlan || null,
+      address: v.address || v.inquiryAddress || null,
+      notes: v.notes || v.inquiryNotes || null
+    });
+
+    if (error) {
+      message("inquiryMsg", error.message, true);
+      return;
+    }
+
+    message("inquiryMsg", "Thank you! Your enquiry has been received.");
+    form.reset();
+  }
+
+  /* =========================================
+     CUSTOMER AUTHENTICATION
+     ========================================= */
+
+  async function customerSignup(event) {
+    event.preventDefault();
+
+    if (!db) {
+      message("authMsg", "Database is not connected.", true);
+      return;
+    }
+
+    const v = formValues(event.currentTarget);
+
+    const name = v.customerName || v.full_name || "";
+    const phone = v.customerPhone || v.phone || "";
+    const email = v.customerEmail || v.email || "";
+    const password = v.customerPassword || v.password || "";
+
+    if (!email || !password) {
+      message("authMsg", "Enter your email and password.", true);
+      return;
+    }
+
+    message("authMsg", "Creating your account...");
+
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: name,
+          phone
+        }
+      }
+    });
+
+    if (error) {
+      message("authMsg", error.message, true);
+      return;
+    }
+
+    if (data.session) {
+      message("authMsg", "Account created successfully.");
+      await refreshAuth();
+    } else {
+      message("authMsg", "Account created. Check your email to confirm it.");
     }
   }
-  }$("#googleLoginBtn")?.addEventListener("click", googleLogin);
+
+  async function customerLogin() {
+    if (!db) {
+      message("authMsg", "Database is not connected.", true);
+      return;
+    }
+
+    const form = $("authForm");
+    if (!form) return;
+
+    const v = formValues(form);
+    const email = v.customerEmail || v.email || "";
+    const password = v.customerPassword || v.password || "";
+
+    if (!email || !password) {
+      message("authMsg", "Enter your email and password.", true);
+      return;
+    }
+
+    message("authMsg", "Logging in...");
+
+    const { error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      message("authMsg", error.message, true);
+      return;
+    }
+
+    message("authMsg", "Login successful.");
+    await refreshAuth();
+  }
+
+  async function googleLogin() {
+    if (!db) {
+      message("authMsg", "Database is not connected.", true);
+      return;
+    }
+
+    const button = $("googleLoginBtn");
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Connecting...";
+    }
+
+    message("authMsg", "Redirecting to Google...");
+
+    const { error } = await db.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin + window.location.pathname
+      }
+    });
+
+    if (error) {
+      message("authMsg", error.message, true);
+      if (button) {
+        button.disabled = false;
+        button.textContent = "Continue with Google";
+      }
+    }
+  }
+
+  async function logout() {
+    if (!db) return;
+
+    const { error } = await db.auth.signOut();
+
+    if (error) {
+      notify(error.message);
+      return;
+    }
+
+    currentUser = null;
+    isAdmin = false;
+    hide("customerDash");
+    hide("adminDashboard");
+    show("customerAuthBox");
+    show("adminLoginBox");
+
+    notify("Logged out successfully.");
+  }
+
+  /* =========================================
+     AUTH STATE / ADMIN SECURITY
+     ========================================= */
+
+  async function refreshAuth() {
+    if (!db) return;
+
+    const { data, error } = await db.auth.getUser();
+
+    if (error) {
+      console.warn(error.message);
+      return;
+    }
+
+    currentUser = data.user || null;
+    isAdmin = currentUser?.app_metadata?.role === "admin";
+
+    // Admin panel remains hidden unless role is verified.
+    hide("adminDashboard");
+    hide("customerDash");
+
+    if (!currentUser) {
+      show("customerAuthBox");
+      show("adminLoginBox");
+      return;
+    }
+
+    if (isAdmin) {
+      hide("customerAuthBox");
+      hide("adminLoginBox");
+      hide("customerDash");
+      show("adminDashboard");
+      await loadAdmin();
+    } else {
+      hide("adminDashboard");
+      hide("adminLoginBox");
+      show("customerDash");
+      show("customerAuthBox");
+      await loadCustomer();
+    }
+  }
+
+  async function adminLogin(event) {
+    event.preventDefault();
+
+    if (!db) {
+      message("adminMsg", "Database is not connected.", true);
+      return;
+    }
+
+    const v = formValues(event.currentTarget);
+
+    message("adminMsg", "Checking admin account...");
+
+    const { error } = await db.auth.signInWithPassword({
+      email: v.adminEmail,
+      password: v.adminPassword
+    });
+
+    if (error) {
+      message("adminMsg", error.message, true);
+      return;
+    }
+
+    const { data } = await db.auth.getUser();
+    const account = data.user;
+
+    if (account?.app_metadata?.role !== "admin") {
+      await db.auth.signOut();
+      currentUser = null;
+      isAdmin = false;
+      message("adminMsg", "Access denied. This account is not an Admin.", true);
+      hide("adminDashboard");
+      show("adminLoginBox");
+      return;
+    }
+
+    currentUser = account;
+    isAdmin = true;
+
+    hide("adminLoginBox");
+    show("adminDashboard");
+
+    message("adminMsg", "Admin login successful.");
+    await loadAdmin();
+  }
+
+  /* =========================================
+     CUSTOMER DASHBOARD / BOOKINGS
+     ========================================= */
+
+  async function loadCustomer() {
+    if (!db || !currentUser) return;
+
+    const name =
+      currentUser.user_metadata?.full_name ||
+      currentUser.user_metadata?.name ||
+      currentUser.email ||
+      "Customer";
+
+    if ($("customerWelcome")) {
+      $("customerWelcome").textContent = "Welcome, " + name;
+    }
+
+    const { data, error } = await db
+      .from("bookings")
+      .select("*, pricing_plans(name)")
+      .eq("customer_id", currentUser.id)
+      .order("created_at", { ascending: false });
+
+    const host = $("customerBookings");
+    if (!host) return;
+
+    if (error) {
+      host.textContent = "Could not load bookings: " + error.message;
+      return;
+    }
+
+    const rows = data || [];
+
+    host.innerHTML = rows.length
+      ? rows.map((booking) => `
+          <article class="history-item">
+            <b>${escapeHTML(booking.pricing_plans?.name || "Housekeeping service")}</b>
+            <span class="badge">${escapeHTML(booking.status || "Pending")}</span>
+            <p>${escapeHTML(booking.address || "")}</p>
+            <p>Date: ${escapeHTML(booking.start_date || "To be confirmed")}</p>
+            <p>Estimated amount: ${money(booking.final_amount)}</p>
+          </article>
+        `).join("")
+      : "<p>No bookings yet.</p>";
+  }
+
+  async function submitBooking(event) {
+    event.preventDefault();
+
+    if (!db || !currentUser) {
+      message("bookingMsg", "Please log in before booking.", true);
+      return;
+    }
+
+    const form = event.currentTarget;
+    const v = formValues(form);
+
+    const planId = v.bookingPlan || v.plan_id || "";
+    const propertyType = v.propertyType || v.property_type || "";
+    const startDate = v.startDate || v.start_date || "";
+    const address = v.bookingAddress || v.address || "";
+    const notes = v.bookingNotes || v.notes || "";
+    const couponCode = v.couponCode || v.coupon_code || "";
+
+    if (!planId || !address) {
+      message("bookingMsg", "Please select a plan and enter your address.", true);
+      return;
+    }
+
+    message("bookingMsg", "Submitting your booking...");
+
+    const { error } = await db.rpc("create_customer_booking", {
+      p_plan_id: planId,
+      p_property_type: propertyType,
+      p_start_date: startDate || null,
+      p_address: address,
+      p_notes: notes,
+      p_coupon_code: couponCode || null
+    });
+
+    if (error) {
+      message("bookingMsg", error.message, true);
+      return;
+    }
+
+    message("bookingMsg", "Your booking request was submitted successfully.");
+    form.reset();
+    await loadCustomer();
+  }
+
+  /* =========================================
+     ADMIN DASHBOARD
+     ========================================= */
+
+  async function loadAdmin() {
+    if (!db || !isAdmin || !currentUser) return;
+
+    hide("adminDashboard");
+
+    // Verify role again before loading private admin data.
+    const { data: authData } = await db.auth.getUser();
+
+    if (authData.user?.app_metadata?.role !== "admin") {
+      await logout();
+      return;
+    }
+
+    show("adminDashboard");
+
+    const results = await Promise.all([
+      db.from("bookings").select("*, pricing_plans(name)")
+        .order("created_at", { ascending: false }),
+      db.from("profiles").select("*")
+        .order("created_at", { ascending: false }),
+      db.from("inquiries").select("*")
+        .order("created_at", { ascending: false }),
+      db.from("pricing_plans").select("*")
+        .order("sort_order", { ascending: true })
+    ]);
+
+    const bookings = results[0].data || [];
+    const customers = results[1].data || [];
+    const inquiries = results[2].data || [];
+    const allPlans = results[3].data || [];
+
+    if (results.some((result) => result.error)) {
+      console.warn("Admin data:", results.map((r) => r.error?.message).filter(Boolean));
+    }
+
+    if ($("statBookings")) $("statBookings").textContent = bookings.length;
+    if ($("statStaff")) {
+      const { count } = await db.from("staff").select("*", { count: "exact", head: true });
+      $("statStaff").textContent = count ?? "—";
+    }
+    if ($("statInquiries")) $("statInquiries").textContent = inquiries.length;
+    if ($("statCustomers")) $("statCustomers").textContent = customers.length;
+
+    await renderAdminPricing(allPlans);
+    await renderAdminBookings(bookings, customers, allPlans);
+    await renderAdminInquiries(inquiries, allPlans);
+    await renderAdminCustomers(customers);
+    await loadStaff();
+    await loadAdminSettings();
+  }
+
+  /* =========================================
+     ADMIN PRICING
+     ========================================= */
+
+  async function renderAdminPricing(allPlans) {
+    const host = $("adminPricingList");
+    if (!host) return;
+
+    host.innerHTML = allPlans.length
+      ? allPlans.map((p) => `
+        <article class="admin-plan">
+          <label>
+            Plan name
+            <input data-plan-name="${escapeHTML(p.id)}"
+              value="${escapeHTML(p.name)}">
+          </label>
+          <label>
+            Price
+            <input type="number" min="0" data-plan-price="${escapeHTML(p.id)}"
+              value="${Number(p.price || 0)}">
+          </label>
+          <label>
+            Price label
+            <input data-plan-label="${escapeHTML(p.id)}"
+              value="${escapeHTML(p.price_label || "")}">
+          </label>
+          <label>
+            Duration / unit
+            <input data-plan-unit="${escapeHTML(p.id)}"
+              value="${escapeHTML(p.unit || "")}">
+          </label>
+          <label>
+            Description
+            <textarea data-plan-description="${escapeHTML(p.id)}">${escapeHTML(p.description || "")}</textarea>
+          </label>
+          <label>
+            Status
+            <select data-plan-active="${escapeHTML(p.id)}">
+              <option value="true" ${p.active ? "selected" : ""}>Active</option>
+              <option value="false" ${!p.active ? "selected" : ""}>Inactive</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-primary"
+            data-save-plan="${escapeHTML(p.id)}">Save changes</button>
+          <button type="button" class="btn btn-outline"
+            data-delete-plan="${escapeHTML(p.id)}">Delete plan</button>
+        </article>
+      `).join("")
+      : "<p>No pricing plans found.</p>";
+
+    host.querySelectorAll("[data-save-plan]").forEach((button) => {
+      button.addEventListener("click", () => savePlan(button.dataset.savePlan));
+    });
+
+    host.querySelectorAll("[data-delete-plan]").forEach((button) => {
+      button.addEventListener("click", () => deletePlan(button.dataset.deletePlan));
+    });
+  }
+
+  async function savePlan(id) {
+    if (!isAdmin) return;
+
+    const name = document.querySelector(`[data-plan-name="${CSS.escape(id)}"]`)?.value;
+    const price = Number(document.querySelector(`[data-plan-price="${CSS.escape(id)}"]`)?.value);
+    const priceLabel = document.querySelector(`[data-plan-label="${CSS.escape(id)}"]`)?.value;
+    const unit = document.querySelector(`[data-plan-unit="${CSS.escape(id)}"]`)?.value;
+    const description = document.querySelector(`[data-plan-description="${CSS.escape(id)}"]`)?.value;
+    const active = document.querySelector(`[data-plan-active="${CSS.escape(id)}"]`)?.value === "true";
+
+    if (!name || !Number.isFinite(price) || price < 0) {
+      notify("Enter a valid plan name and price.");
+      return;
+    }
+
+    const { error } = await db.from("pricing_plans").update({
+      name,
+      price,
+      price_label: priceLabel || null,
+      unit: unit || null,
+      description: description || "",
+      active
+    }).eq("id", id);
+
+    if (error) {
+      notify("Could not save: " + error.message);
+      return;
+    }
+
+    notify("Pricing updated.");
+    await loadPlans();
+    await loa
