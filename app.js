@@ -452,8 +452,8 @@
     message("adminMsg", "Checking admin account...");
 
     const { error } = await db.auth.signInWithPassword({
-      email: v.email,
-      password: v.password
+      email: v.adminEmail,
+      password: v.adminPassword
     });
 
     if (error) {
