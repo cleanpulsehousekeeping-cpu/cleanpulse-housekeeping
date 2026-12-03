@@ -14,8 +14,15 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="#home">
-      <span class="brand-icon">C</span>
-      <span>CleanPulse<small>HOUSEKEEPING</small></span>
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <path d="M24 4 42 14v20L24 44 6 34V14L24 4Z" fill="currentColor" opacity=".13"/>
+          <path d="M24 7 39 15.5v17L24 41l-15-8.5v-17L24 7Z" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M31.5 15.5a12 12 0 1 0 1 16.5" fill="none" stroke="#008b9a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M23 13 17 25h7l-2 10 10-14h-7l2-8Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-wordmark">CleanPulse<small>HOUSEKEEPING SERVICES</small></span>
     </a>
 
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">☰</button>
@@ -51,7 +58,13 @@
         </div>
       </div>
       <div class="hero-panel">
-        <div class="hero-symbol">CP</div>
+        <div class="hero-symbol" aria-hidden="true">
+          <svg viewBox="0 0 72 72">
+            <path d="M36 5 63 20v32L36 67 9 52V20L36 5Z" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M47 21a19 19 0 1 0 2 27" fill="none" stroke="#008b9a" stroke-width="5" stroke-linecap="round"/>
+            <path d="m35 18-9 19h11l-3 17 17-25H39l4-11Z" fill="currentColor"/>
+          </svg>
+        </div>
         <h2>CleanPulse Housekeeping</h2>
         <p>Clean spaces. Reliable people. Better service.</p>
         <a class="btn btn-primary btn-full" href="#booking">Book a Service</a>
@@ -225,10 +238,23 @@
 
       <div class="contact-grid">
         <div class="contact-details">
-          <div class="contact-item"><strong>Phone</strong><a id="contactPhone" href="tel:+917477569655">+91 7477569655</a></div>
-          <div class="contact-item"><strong>WhatsApp</strong><a id="contactWhatsApp" href="https://wa.me/917477569655" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
-          <div class="contact-item"><strong>Email</strong><a id="contactEmail" href="mailto:cleanpulsehousekeeping@gmail.com">cleanpulsehousekeeping@gmail.com</a></div>
-          <div class="contact-item"><strong>Office Address</strong><span id="contactAddress">2 No Kalighat Road, Cooch Behar, West Bengal</span></div>
+          <div class="contact-brand">
+            <span class="contact-brand-mark">CP</span>
+            <div><strong>CleanPulse Housekeeping</strong><span>We're here to help you</span></div>
+          </div>
+          <a class="contact-item contact-action" id="contactPhone" href="tel:+917477569655">
+            <span class="contact-icon">☎</span><span class="contact-copy"><small>CALL US</small><strong>+91 74775 69655</strong></span><span class="contact-arrow">↗</span>
+          </a>
+          <a class="contact-item contact-action" id="contactWhatsApp" href="https://wa.me/917477569655" target="_blank" rel="noopener">
+            <span class="contact-icon whatsapp-icon">◉</span><span class="contact-copy"><small>WHATSAPP</small><strong>Chat with our team</strong></span><span class="contact-arrow">↗</span>
+          </a>
+          <a class="contact-item contact-action" id="contactEmail" href="mailto:cleanpulsehousekeeping@gmail.com">
+            <span class="contact-icon email-icon">✉</span><span class="contact-copy"><small>EMAIL US</small><strong>cleanpulsehousekeeping@gmail.com</strong></span><span class="contact-arrow">↗</span>
+          </a>
+          <div class="contact-item contact-address">
+            <span class="contact-icon address-icon">⌖</span><span class="contact-copy"><small>OFFICE ADDRESS</small><strong id="contactAddress">2 No Kalighat Road, Cooch Behar, West Bengal</strong></span>
+          </div>
+          <p class="contact-note">Daily & monthly housekeeping staff services across Cooch Behar.</p>
         </div>
 
         <form id="inquiryForm" class="form-card">
