@@ -452,8 +452,8 @@
     message("adminMsg", "Checking admin account...");
 
     const { error } = await db.auth.signInWithPassword({
-      email: v.adminEmail,
-      password: v.adminPassword
+      email: v.email,
+      password: v.password
     });
 
     if (error) {
@@ -719,4 +719,141 @@
 
     notify("Pricing updated.");
     await loadPlans();
-    await loa
+    dPlans();
+  }
+
+  async function deletePlan(id) {
+    if (!isAdmin || !confirm("Delete this pricing plan?")) return;
+    const { error } = await db.from("pricing_plans").delete().eq("id", id);
+    if (error) return notify("Could not delete plan: " + error.message);
+    notify("Plan deleted.");
+    await loadPlans();
+    await loadAdmin();
+  }
+
+  async function renderAdminBookings(rows) {
+    const host = $("adminBookingsList");
+    if (!host) return;
+    host.innerHTML = rows.length ? rows.map((b) => `<tr><td>${escapeHTML(b.id)}</td><td>${escapeHTML(b.customer_id || "")}</td><td>${escapeHTML(b.address || "")}</td><td>${escapeHTML(b.status || "Pending")}</td><td>${escapeHTML(b.start_date || "")}</td></tr>`).join("") : "<tr><td>No bookings yet.</td></tr>";
+  }
+
+  async function renderAdminInquiries(rows) {
+    const host = $("adminInquiriesList");
+    if (!host) return;
+    host.innerHTML = rows.length ? rows.map((x) => `<article class="history-item"><b>${escapeHTML(x.name || "Inquiry")}</b><p>${escapeHTML(x.phone || "")} · ${escapeHTML(x.email || "")}</p><p>${escapeHTML(x.address || "")}</p><p>${escapeHTML(x.notes || "")}</p></article>`).join("") : "<p>No inquiries yet.</p>";
+  }
+
+  async function renderAdminCustomers(rows) {
+    const host = $("adminCustomersList");
+    if (!host) return;
+    host.innerHTML = rows.length ? rows.map((x) => `<article class="history-item"><b>${escapeHTML(x.full_name || x.email || "Customer")}</b><p>${escapeHTML(x.phone || "")} · ${escapeHTML(x.email || "")}</p></article>`).join("") : "<p>No customer profiles found.</p>";
+  }
+
+  async function loadStaff() {
+    const host = $("adminStaffList");
+    if (!db || !host) return;
+    const { data, error } = await db.from("staff").select("*").order("created_at", { ascending: false });
+    if (error) { host.textContent = "Could not load staff: " + error.message; return; }
+    host.innerHTML = (data || []).map((s) => `<article class="history-item"><b>${escapeHTML(s.full_name || "")}</b><p>${escapeHTML(s.phone || "")} · ${escapeHTML(s.job_title || "Housekeeping Staff")} · ${escapeHTML(s.status || "")}</p></article>`).join("") || "<p>No staff added yet.</p>";
+  }
+
+  async function loadAdminSettings() {
+    if (!db || !isAdmin) return;
+    const { data, error } = await db.from("site_settings").select("key,value");
+    if (error) { console.warn("Admin settings:", error.message); return; }
+    (data || []).forEach((x) => { if (x.key) settings[x.key] = x.value; });
+    const form = $("settingsForm");
+    if (form) ["business_name","phone","whatsapp","email","address"].forEach((key) => {
+      const field = form.elements.namedItem(key);
+      if (field) field.value = settings[key] || "";
+    });
+    applySettings();
+  }
+
+  async function saveSettings(event) {
+    event.preventDefault();
+    if (!isAdmin) return;
+    const values = formValues(event.currentTarget);
+    for (const [key, value] of Object.entries(values)) {
+      const { error } = await db.from("site_settings").upsert({ key, value }, { onConflict: "key" });
+      if (error) { message("settingsMsg", error.message, true); return; }
+      settings[key] = value;
+    }
+    applySettings();
+    message("settingsMsg", "Website settings saved.");
+  }
+
+  async function saveStaff(event) {
+    event.preventDefault();
+    if (!isAdmin) return;
+    const v = formValues(event.currentTarget);
+    const record = { full_name: v.full_name, phone: v.phone, job_title: v.job_title || "Housekeeping Staff", status: v.status || "Active" };
+    const id = $("staffId")?.value;
+    const result = id ? await db.from("staff").update(record).eq("id", id) : await db.from("staff").insert(record);
+    if (result.error) { message("staffMsg", result.error.message, true); return; }
+    event.currentTarget.reset();
+    if ($("staffId")) $("staffId").value = "";
+    message("staffMsg", "Staff saved successfully.");
+    await loadStaff();
+  }
+
+  function switchAdminTab(tab) {
+    document.querySelectorAll("[data-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.panel !== tab));
+    document.querySelectorAll("[data-tab]").forEach((button) => button.classList.toggle("active", button.dataset.tab === tab));
+  }
+
+  $("inquiryForm")?.addEventListener("submit", submitInquiry);
+  $("authForm")?.addEventListener("submit", customerSignup);
+  $("loginBtn")?.addEventListener("click", customerLogin);
+  $("googleLoginBtn")?.addEventListener("click", googleLogin);
+  $("adminLoginForm")?.addEventListener("submit", adminLogin);
+  $("bookingForm")?.addEventListener("submit", submitBooking);
+  $("customerLogoutBtn")?.addEventListener("click", logout);
+  $("adminLogoutBtn")?.addEventListener("click", logout);
+  $("settingsForm")?.addEventListener("submit", saveSettings);
+  $("staffForm")?.addEventListener("submit", saveStaff);
+  $("adminTabs")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-tab]");
+    if (button) switchAdminTab(button.dataset.tab);
+  });
+  $("resetPricingBtn")?.addEventListener("click", () => $("pricingForm")?.reset());
+  $("resetStaffBtn")?.addEventListener("click", () => { $("staffForm")?.reset(); if ($("staffId")) $("staffId").value = ""; });
+  $("pricingForm")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!isAdmin) return;
+    const v = formValues(event.currentTarget);
+    const record = { name: v.name, price: Number(v.price), unit: v.unit, sort_order: Number(v.sort_order || 1), description: v.description, active: $("planActive")?.checked ?? true };
+    const id = $("planId")?.value;
+    const result = id ? await db.from("pricing_plans").update(record).eq("id", id) : await db.from("pricing_plans").insert(record);
+    if (result.error) { message("pricingMsg", result.error.message, true); return; }
+    event.currentTarget.reset();
+    if ($("planId")) $("planId").value = "";
+    message("pricingMsg", "Pricing plan saved.");
+    await loadPlans();
+    await loadAdmin();
+  });
+  $("menuToggle")?.addEventListener("click", () => $("mainNav")?.classList.toggle("open"));
+  if ($("year")) $("year").textContent = new Date().getFullYear();
+
+  async function initialize() {
+    if (!db) {
+      message("authMsg", "Database connection is not ready. Check config.js and Supabase.", true);
+      message("adminMsg", "Database connection is not ready. Check config.js and Supabase.", true);
+      await loadSettings();
+      await loadPlans();
+      return;
+    }
+    await loadSettings();
+    await loadPlans();
+    db.auth.onAuthStateChange((_event, session) => {
+      currentUser = session?.user || null;
+      setTimeout(() => refreshAuth(), 0);
+    });
+    await refreshAuth();
+  }
+
+  initialize().catch((error) => {
+    console.error("CleanPulse initialization:", error);
+    message("authMsg", error.message || "Could not initialize login.", true);
+  });
+})();
