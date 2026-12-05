@@ -293,6 +293,7 @@
       email,
       password,
       options: {
+        emailRedirectTo: "https://cleanpulsehousekeeping-cpu.github.io/cleanpulse-housekeeping/",
         data: {
           full_name: name,
           phone
