@@ -434,8 +434,8 @@
     } else {
       hide("adminDashboard");
       hide("adminLoginBox");
+      hide("customerAuthBox");
       show("customerDash");
-      show("customerAuthBox");
       await loadCustomer();
     }
   }
