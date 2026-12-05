@@ -186,10 +186,6 @@
              data-select-plan="${escapeHTML(plan.id)}">
              Book this plan
           </a>
-          <a class="wa-plan" href="${whatsappURL()}"
-             target="_blank" rel="noopener">
-             Ask on WhatsApp ↗
-          </a>
         </article>
       `).join("");
     }
