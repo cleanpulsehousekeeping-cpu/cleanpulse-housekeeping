@@ -329,6 +329,7 @@
           <button type="button" class="admin-tab" data-tab="staff">Staff</button>
           <button type="button" class="admin-tab" data-tab="inquiries">Inquiries</button>
           <button type="button" class="admin-tab" data-tab="customers">Customers</button>
+          <button type="button" class="admin-tab" data-tab="coupons">Coupons</button>
           <button type="button" class="admin-tab" data-tab="settings">Settings</button>
         </div>
 
@@ -405,6 +406,40 @@
           <div id="adminCustomersList"></div>
         </div>
 
+        <div class="admin-panel hidden" data-panel="coupons">
+          <h3>Customer Coupon Management</h3>
+          <p>Create a personal discount code for a selected customer. Each customer can use their assigned code once.</p>
+          <form id="couponForm" class="admin-form">
+            <input type="hidden" id="couponOriginalCode" value="">
+            <input type="hidden" id="couponOriginalUser" value="">
+
+            <label for="couponCustomer">Select Customer</label>
+            <select id="couponCustomer" name="user_id" required>
+              <option value="">Choose a customer</option>
+            </select>
+
+            <label for="couponCodeAdmin">Coupon Code</label>
+            <div class="auth-actions">
+              <input id="couponCodeAdmin" name="code" placeholder="e.g. CLEAN20" required>
+              <button class="btn btn-outline" id="couponGenerateBtn" type="button">Generate</button>
+            </div>
+
+            <label for="couponPercent">Discount Percentage (%)</label>
+            <input id="couponPercent" name="percent" type="number" min="1" max="100" step="1" required>
+
+            <label for="couponMaxDiscount">Maximum Discount (₹)</label>
+            <input id="couponMaxDiscount" name="max_discount" type="number" min="1" step="0.01" required>
+
+            <label class="check-label"><input id="couponActive" type="checkbox" checked> Coupon Active</label>
+            <div class="auth-actions">
+              <button class="btn btn-primary" type="submit">Save Coupon</button>
+              <button class="btn btn-outline" id="couponResetBtn" type="button">Clear Form</button>
+            </div>
+            <p class="form-message" id="couponMsg" aria-live="polite"></p>
+          </form>
+          <div id="adminCouponsList"></div>
+        </div>
+
         <div class="admin-panel hidden" data-panel="settings">
           <h3>Website Contact Settings</h3>
           <p>Change your business contact details here. The website will use the saved details.</p>
@@ -445,7 +480,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="app.js?v=6a7c42d3"></script>
+<script src="app.js?v=coupons-20261206"></script>
 </body>
             </html>
             
