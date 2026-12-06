@@ -749,10 +749,50 @@
     await loadAdmin();
   }
 
-  async function renderAdminBookings(rows) {
+  async function renderAdminBookings(rows, customers = [], allPlans = []) {
     const host = $("adminBookingsList");
     if (!host) return;
-    host.innerHTML = rows.length ? rows.map((b) => `<tr><td>${escapeHTML(b.id)}</td><td>${escapeHTML(b.customer_id || "")}</td><td>${escapeHTML(b.address || "")}</td><td>${escapeHTML(b.status || "Pending")}</td><td>${escapeHTML(b.start_date || "")}</td></tr>`).join("") : "<tr><td>No bookings yet.</td></tr>";
+
+    if (!rows.length) {
+      host.innerHTML = "<tr><td>No bookings yet.</td></tr>";
+      return;
+    }
+
+    const customerById = new Map(
+      customers.map((customer) => [String(customer.id), customer])
+    );
+
+    host.innerHTML = `
+      <tr>
+        <th>Booking</th>
+        <th>Customer</th>
+        <th>Service</th>
+        <th>Address</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Amount</th>
+      </tr>
+      ` + rows.map((booking) => {
+        const customer = customerById.get(String(booking.customer_id));
+        const customerName = customer?.full_name || customer?.name || customer?.email || "Customer";
+        const customerContact = [customer?.phone, customer?.email].filter(Boolean).join(" · ");
+        const planName = booking.pricing_plans?.name ||
+          allPlans.find((plan) => String(plan.id) === String(booking.plan_id))?.name ||
+          "Housekeeping service";
+        const shortId = String(booking.id || "").slice(0, 8).toUpperCase();
+
+        return `
+          <tr>
+            <td>#${escapeHTML(shortId || "—")}</td>
+            <td><strong>${escapeHTML(customerName)}</strong><br><small>${escapeHTML(customerContact || "Contact not available")}</small></td>
+            <td>${escapeHTML(planName)}</td>
+            <td>${escapeHTML(booking.address || "—")}</td>
+            <td>${escapeHTML(booking.status || "Pending")}</td>
+            <td>${escapeHTML(booking.start_date || "To be confirmed")}</td>
+            <td>${money(booking.final_amount)}</td>
+          </tr>
+        `;
+      }).join("");
   }
 
   async function renderAdminInquiries(rows) {
