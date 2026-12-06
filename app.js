@@ -787,12 +787,34 @@
             <td><strong>${escapeHTML(customerName)}</strong><br><small>${escapeHTML(customerContact || "Contact not available")}</small></td>
             <td>${escapeHTML(planName)}</td>
             <td>${escapeHTML(booking.address || "—")}</td>
-            <td>${escapeHTML(booking.status || "Pending")}</td>
+            <td>
+              <select data-booking-status="${escapeHTML(booking.id)}" aria-label="Booking status">
+                ${["Pending", "Confirmed", "Completed", "Cancelled"].map((status) =>
+                  `<option value="${status}" ${(booking.status || "Pending") === status ? "selected" : ""}>${status}</option>`
+                ).join("")}
+              </select>
+              <button type="button" class="btn btn-primary" data-save-booking="${escapeHTML(booking.id)}">Save</button>
+            </td>
             <td>${escapeHTML(booking.start_date || "To be confirmed")}</td>
             <td>${money(booking.final_amount)}</td>
           </tr>
         `;
       }).join("");
+  }
+
+  async function saveBookingStatus(id) {
+    if (!db || !isAdmin || !id) return;
+    const field = document.querySelector(`[data-booking-status="${CSS.escape(String(id))}"]`);
+    if (!field) return;
+    const { error } = await db.from("bookings")
+      .update({ status: field.value })
+      .eq("id", id);
+    if (error) {
+      notify("Could not update booking: " + error.message);
+      return;
+    }
+    notify("Booking status updated to " + field.value + ".");
+    await loadAdmin();
   }
 
   async function renderAdminInquiries(rows) {
@@ -870,6 +892,10 @@
   $("adminLogoutBtn")?.addEventListener("click", logout);
   $("settingsForm")?.addEventListener("submit", saveSettings);
   $("staffForm")?.addEventListener("submit", saveStaff);
+  $("adminBookingsList")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-save-booking]");
+    if (button) saveBookingStatus(button.dataset.saveBooking);
+  });
   $("adminTabs")?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-tab]");
     if (button) switchAdminTab(button.dataset.tab);
