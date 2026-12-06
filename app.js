@@ -241,21 +241,42 @@
 
     message("inquiryMsg", "Sending your enquiry...");
 
-    const { error } = await db.from("inquiries").insert({
-      name: v.name || v.inquiryName,
-      phone: v.phone || v.inquiryPhone,
+    const inquiry = {
+      name: v.name || v.inquiryName || "",
+      phone: v.phone || v.inquiryPhone || "",
       email: v.email || v.inquiryEmail || null,
       plan_id: v.plan || v.inquiryPlan || null,
       address: v.address || v.inquiryAddress || null,
       notes: v.notes || v.inquiryNotes || null
-    });
+    };
+
+    const { error } = await db.from("inquiries").insert(inquiry);
 
     if (error) {
       message("inquiryMsg", error.message, true);
       return;
     }
 
-    message("inquiryMsg", "Thank you! Your enquiry has been received.");
+    // Send the notification securely from the Supabase Edge Function.
+    const selectedPlan = plans.find((plan) => String(plan.id) === String(inquiry.plan_id));
+    const { error: notifyError } = await db.functions.invoke("notify-inquiry", {
+      body: {
+        name: inquiry.name,
+        phone: inquiry.phone,
+        email: inquiry.email,
+        plan: selectedPlan?.name || inquiry.plan_id || "",
+        address: inquiry.address,
+        notes: inquiry.notes
+      }
+    });
+
+    if (notifyError) {
+      console.error("Inquiry saved, but email notification failed:", notifyError);
+      message("Your enquiry was received, but the email notification could not be sent. Please contact us directly.", true);
+    } else {
+      message("Thank you! Your enquiry has been received.");
+    }
+
     form.reset();
   }
 
