@@ -23,6 +23,8 @@
   let currentUser = null;
   let isAdmin = false;
   let plans = [];
+  let adminCustomers = [];
+  let adminCoupons = [];
   let settings = {
     business_name: "CleanPulse Housekeeping",
     phone: "+91 7477569655",
@@ -619,13 +621,17 @@
       db.from("inquiries").select("*")
         .order("created_at", { ascending: false }),
       db.from("pricing_plans").select("*")
-        .order("sort_order", { ascending: true })
+        .order("sort_order", { ascending: true }),
+      db.from("welcome_coupons").select("*")
+        .order("created_at", { ascending: false })
     ]);
 
     const bookings = results[0].data || [];
     const customers = results[1].data || [];
     const inquiries = results[2].data || [];
     const allPlans = results[3].data || [];
+    adminCustomers = customers;
+    adminCoupons = results[4].data || [];
 
     if (results.some((result) => result.error)) {
       console.warn("Admin data:", results.map((r) => r.error?.message).filter(Boolean));
@@ -643,6 +649,7 @@
     await renderAdminBookings(bookings, customers, allPlans);
     await renderAdminInquiries(inquiries, allPlans);
     await renderAdminCustomers(customers);
+    await renderAdminCoupons();
     await loadStaff();
     await loadAdminSettings();
   }
@@ -829,6 +836,151 @@
     host.innerHTML = rows.length ? rows.map((x) => `<article class="history-item"><b>${escapeHTML(x.full_name || x.email || "Customer")}</b><p>${escapeHTML(x.phone || "")} · ${escapeHTML(x.email || "")}</p></article>`).join("") : "<p>No customer profiles found.</p>";
   }
 
+
+  /* =========================================
+     ADMIN CUSTOMER COUPONS
+     ========================================= */
+
+  function makeCouponCode() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let code = "CP";
+    for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    const field = $("couponCodeAdmin");
+    if (field) field.value = code;
+  }
+
+  async function renderAdminCoupons() {
+    const customerSelect = $("couponCustomer");
+    const host = $("adminCouponsList");
+    if (customerSelect) {
+      const current = customerSelect.value;
+      customerSelect.innerHTML = '<option value="">Choose a customer</option>' +
+        adminCustomers.map((c) => {
+          const label = c.full_name || c.email || c.id;
+          return `<option value="${escapeHTML(c.id)}">${escapeHTML(label)} — ${escapeHTML(c.email || c.phone || "")}</option>`;
+        }).join("");
+      if (current) customerSelect.value = current;
+    }
+    if (!host) return;
+
+    host.innerHTML = adminCoupons.length ? adminCoupons.map((c) => {
+      const customer = adminCustomers.find((x) => String(x.id) === String(c.user_id));
+      const customerName = customer?.full_name || customer?.email || "Customer";
+      const status = c.active === false ? "Inactive" : (c.used_at ? "Used" : "Active");
+      return `
+        <article class="history-item">
+          <div class="dashboard-heading">
+            <div><b>${escapeHTML(c.code)}</b><p>${escapeHTML(customerName)}</p></div>
+            <span class="badge">${status}</span>
+          </div>
+          <p>${Number(c.percent || 0)}% off · Maximum discount ${money(c.max_discount)}</p>
+          <p>${c.used_at ? "Used on " + escapeHTML(new Date(c.used_at).toLocaleDateString("en-IN")) : "Not used yet"}</p>
+          <div class="auth-actions">
+            <button type="button" class="btn btn-outline btn-small" data-edit-coupon="${escapeHTML(c.user_id)}|${escapeHTML(c.code)}">Edit</button>
+            <button type="button" class="btn btn-outline btn-small" data-toggle-coupon="${escapeHTML(c.user_id)}|${escapeHTML(c.code)}">${c.active === false ? "Activate" : "Deactivate"}</button>
+            <button type="button" class="btn btn-outline btn-small" data-delete-coupon="${escapeHTML(c.user_id)}|${escapeHTML(c.code)}">Delete</button>
+          </div>
+        </article>`;
+    }).join("") : "<p>No coupons created yet.</p>";
+  }
+
+  function resetCouponForm() {
+    $("couponForm")?.reset();
+    if ($("couponCodeAdmin")) $("couponCodeAdmin").value = "";
+    if ($("couponActive")) $("couponActive").checked = true;
+    if ($("couponOriginalCode")) $("couponOriginalCode").value = "";
+    if ($("couponOriginalUser")) $("couponOriginalUser").value = "";
+    message("couponMsg", "");
+  }
+
+  async function saveCoupon(event) {
+    event.preventDefault();
+    if (!db || !isAdmin) return;
+    const form = event.currentTarget;
+    const v = formValues(form);
+    const userId = v.user_id;
+    const code = String(v.code || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    const percent = Number(v.percent);
+    const maxDiscount = Number(v.max_discount);
+    const originalCode = $("couponOriginalCode")?.value || "";
+    const originalUser = $("couponOriginalUser")?.value || "";
+
+    if (!userId || !code || !(percent > 0 && percent <= 100) || !(maxDiscount > 0)) {
+      message("couponMsg", "Choose a customer and enter a valid code, discount (1–100%) and maximum amount.", true);
+      return;
+    }
+
+    message("couponMsg", "Saving coupon...");
+    if (originalCode && originalUser && (originalCode !== code || originalUser !== userId)) {
+      const { error: deleteError } = await db.from("welcome_coupons")
+        .delete().eq("user_id", originalUser).eq("code", originalCode);
+      if (deleteError) { message("couponMsg", deleteError.message, true); return; }
+    }
+
+    const record = {
+      user_id: userId,
+      code,
+      percent,
+      max_discount: maxDiscount,
+      active: $("couponActive")?.checked ?? true
+    };
+    const { error } = await db.from("welcome_coupons").upsert(record, { onConflict: "user_id,code" });
+    if (error) { message("couponMsg", error.message, true); return; }
+
+    message("couponMsg", "Coupon saved successfully.");
+    resetCouponForm();
+    await reloadAdminCoupons();
+  }
+
+  async function reloadAdminCoupons() {
+    const { data, error } = await db.from("welcome_coupons").select("*").order("created_at", { ascending: false });
+    if (error) { notify("Could not load coupons: " + error.message); return; }
+    adminCoupons = data || [];
+    await renderAdminCoupons();
+  }
+
+  async function handleCouponAction(event) {
+    const edit = event.target.closest("[data-edit-coupon]");
+    const toggle = event.target.closest("[data-toggle-coupon]");
+    const remove = event.target.closest("[data-delete-coupon]");
+    const button = edit || toggle || remove;
+    if (!button || !isAdmin) return;
+    const [userId, code] = button.dataset[edit ? "editCoupon" : toggle ? "toggleCoupon" : "deleteCoupon"].split("|");
+    const coupon = adminCoupons.find((c) => String(c.user_id) === userId && c.code === code);
+    if (!coupon) return;
+
+    if (edit) {
+      $("couponCustomer").value = coupon.user_id;
+      $("couponCodeAdmin").value = coupon.code;
+      $("couponPercent").value = coupon.percent;
+      $("couponMaxDiscount").value = coupon.max_discount;
+      $("couponActive").checked = coupon.active !== false;
+      $("couponOriginalCode").value = coupon.code;
+      $("couponOriginalUser").value = coupon.user_id;
+      message("couponMsg", "Edit the coupon details and save.");
+      $("couponForm")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    if (toggle) {
+      const { error } = await db.from("welcome_coupons")
+        .update({ active: coupon.active === false })
+        .eq("user_id", userId).eq("code", code);
+      if (error) { notify("Could not update coupon: " + error.message); return; }
+      notify(coupon.active === false ? "Coupon activated." : "Coupon deactivated.");
+      await reloadAdminCoupons();
+      return;
+    }
+
+    if (remove && window.confirm("Delete coupon " + code + "?")) {
+      const { error } = await db.from("welcome_coupons")
+        .delete().eq("user_id", userId).eq("code", code);
+      if (error) { notify("Could not delete coupon: " + error.message); return; }
+      notify("Coupon deleted.");
+      await reloadAdminCoupons();
+    }
+  }
+
   async function loadStaff() {
     const host = $("adminStaffList");
     if (!db || !host) return;
@@ -892,6 +1044,10 @@
   $("adminLogoutBtn")?.addEventListener("click", logout);
   $("settingsForm")?.addEventListener("submit", saveSettings);
   $("staffForm")?.addEventListener("submit", saveStaff);
+  $("couponForm")?.addEventListener("submit", saveCoupon);
+  $("couponGenerateBtn")?.addEventListener("click", makeCouponCode);
+  $("couponResetBtn")?.addEventListener("click", resetCouponForm);
+  $("adminCouponsList")?.addEventListener("click", handleCouponAction);
   $("adminBookingsList")?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-save-booking]");
     if (button) saveBookingStatus(button.dataset.saveBooking);
