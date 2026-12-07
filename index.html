@@ -163,6 +163,11 @@
         <label for="startDate">Preferred Start Date</label>
         <input id="startDate" name="start_date" type="date" required>
 
+        <label for="bookingPhone">Customer Phone Number</label>
+        <input id="bookingPhone" name="customerPhone" type="tel" inputmode="tel"
+          autocomplete="tel" placeholder="Enter 10-digit mobile number"
+          minlength="10" maxlength="15" required>
+
         <label for="bookingAddress">Full Address</label>
         <textarea id="bookingAddress" name="address" rows="3" required></textarea>
 
@@ -480,7 +485,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="app.js?v=coupons-20261206"></script>
+<script src="app.js?v=login-required-phone-20261207"></script>
 </body>
             </html>
             
