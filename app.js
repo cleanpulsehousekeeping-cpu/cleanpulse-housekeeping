@@ -625,6 +625,15 @@
       return;
     }
 
+    const { error: phoneSaveError } = await db.rpc("save_customer_booking_phone", {
+      p_phone: customerPhone
+    });
+    if (phoneSaveError) {
+      console.error("Booking saved but phone could not be attached:", phoneSaveError.message);
+      message("bookingMsg", "Booking submitted, but phone saving needs setup. Please contact us to confirm your number.", true);
+      return;
+    }
+
     message("bookingMsg", "Your booking request was submitted successfully.");
     form.reset();
     await loadCustomer();
@@ -818,7 +827,7 @@
       ` + rows.map((booking) => {
         const customer = customerById.get(String(booking.customer_id));
         const customerName = customer?.full_name || customer?.name || customer?.email || "Customer";
-        const customerContact = [customer?.phone, customer?.email].filter(Boolean).join(" · ");
+        const customerContact = [booking.customer_phone || customer?.phone, customer?.email].filter(Boolean).join(" · ");
         const planName = booking.pricing_plans?.name ||
           allPlans.find((plan) => String(plan.id) === String(booking.plan_id))?.name ||
           "Housekeeping service";
