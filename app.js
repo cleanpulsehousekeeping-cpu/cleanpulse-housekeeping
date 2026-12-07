@@ -240,6 +240,12 @@
       message("inquiryMsg", "Database connection is not ready.", true);
       return;
     }
+    if (!currentUser || isAdmin) {
+      message("inquiryMsg", "Please log in with your customer account before sending an inquiry.", true);
+      $("customer")?.scrollIntoView({ behavior: "smooth" });
+      $("customerEmail")?.focus();
+      return;
+    }
 
     message("inquiryMsg", "Sending your enquiry...");
 
@@ -444,6 +450,14 @@
       return;
     }
 
+    // Prefill customer contact fields from the signed-in account.
+    const accountName = currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || "";
+    const accountPhone = currentUser.user_metadata?.phone || "";
+    if ($("bookingPhone") && accountPhone) $("bookingPhone").value = accountPhone;
+    if ($("inquiryName") && accountName) $("inquiryName").value = accountName;
+    if ($("inquiryPhone") && accountPhone) $("inquiryPhone").value = accountPhone;
+    if ($("inquiryEmail") && currentUser.email) $("inquiryEmail").value = currentUser.email;
+
     if (isAdmin) {
       hide("customerAuthBox");
       hide("adminLoginBox");
@@ -567,11 +581,33 @@
     const address = v.bookingAddress || v.address || "";
     const notes = v.bookingNotes || v.notes || "";
     const couponCode = v.couponCode || v.coupon_code || "";
+    const customerPhone = String(v.customerPhone || v.bookingPhone || "").trim();
+    const phoneDigits = digits(customerPhone);
 
-    if (!planId || !address) {
-      message("bookingMsg", "Please select a plan and enter your address.", true);
+    if (!currentUser || isAdmin) {
+      message("bookingMsg", "Please log in with your customer account before booking.", true);
+      $("customer")?.scrollIntoView({ behavior: "smooth" });
+      $("customerEmail")?.focus();
       return;
     }
+
+    if (!planId || !address || phoneDigits.length < 10 || phoneDigits.length > 15) {
+      message("bookingMsg", "Select a plan, enter your address and a valid phone number (10–15 digits).", true);
+      return;
+    }
+
+    // Keep the customer's latest contact number in their secure Supabase Auth profile.
+    const { data: updatedUser, error: phoneError } = await db.auth.updateUser({
+      data: {
+        ...(currentUser.user_metadata || {}),
+        phone: customerPhone
+      }
+    });
+    if (phoneError) {
+      message("bookingMsg", "Could not save your phone number: " + phoneError.message, true);
+      return;
+    }
+    currentUser = updatedUser.user || currentUser;
 
     message("bookingMsg", "Submitting your booking...");
 
