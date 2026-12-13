@@ -1034,7 +1034,7 @@ td, th {
 .email-icon,.address-icon{background:#e8f6fb;color:#0b6d9b}
 .contact-note{margin-top:20px;padding:16px 18px;border-radius:14px;background:#e6f8fb;color:#075b82;font-size:14px;font-weight:750;line-height:1.6}
 @media(max-width:760px){
- .hero-photo-card{min-height:0;margin-top:24px;border-radius:22px}
+ .hero-photo-card{order:-1;min-height:0;margin-top:0;margin-bottom:26px;border-radius:22px}
  .hero-photo-card img{height:300px;object-position:60% center}
  .hero-photo-caption{left:12px;right:12px;bottom:12px;padding:13px 14px}
  .hero-photo-caption strong{font-size:15px}
