@@ -996,3 +996,30 @@ td, th {
 #inquiryForm input,
 #inquiryForm textarea,
 #inquiryForm select { font-weight: 600; }
+
+
+/* Official uploaded CleanPulse logo */
+.brand-logo-img {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  display: block;
+  object-fit: contain;
+  border-radius: 13px;
+}
+.contact-brand-mark {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+.contact-brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+}
+@media (max-width:700px) {
+  .brand-logo-img { width: 68px; height: 68px; flex-basis: 68px; }
+}
