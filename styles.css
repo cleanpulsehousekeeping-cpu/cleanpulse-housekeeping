@@ -976,3 +976,23 @@ td, th {
   .contact-copy small { font-size: 9px; }
   .contact-note { font-size: 11px; }
 }
+
+
+/* Stronger readable typography for contact and inquiry area */
+.contact-details,
+.contact-details a,
+.contact-details span,
+.contact-details strong,
+.contact-details small,
+.contact-brand strong,
+.contact-brand div span,
+.contact-note {
+  font-weight: 700;
+}
+.contact-copy small { font-weight: 800; }
+.contact-copy strong { font-weight: 800; }
+#inquiryForm h3 { font-weight: 800; }
+#inquiryForm label { font-weight: 800; color: var(--navy); }
+#inquiryForm input,
+#inquiryForm textarea,
+#inquiryForm select { font-weight: 600; }
