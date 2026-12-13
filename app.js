@@ -80,7 +80,11 @@
     const el = $(id);
     if (!el) return;
     if (url) el.href = url;
-    if (text !== undefined) el.textContent = text;
+    if (text !== undefined) {
+      const valueEl = el.querySelector(".contact-copy strong");
+      if (valueEl) valueEl.textContent = text;
+      else el.textContent = text;
+    }
   }
 
   /* =========================================
