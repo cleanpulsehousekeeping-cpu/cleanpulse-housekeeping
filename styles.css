@@ -1007,3 +1007,42 @@ td, th {
 /* CleanPulse purple shield identity */
 .brand-logo-svg{width:66px;height:66px;display:block;flex:0 0 66px;filter:drop-shadow(0 4px 8px #5429dc26)}.contact-brand-mark .brand-logo-svg{width:84px;height:84px;flex:0 0 84px}.brand{color:#17265f}.brand small{color:#008f9e}.btn-primary{background:linear-gradient(100deg,#7438ed,#4c35db 58%,#075de8)}.hero{background:linear-gradient(125deg,#f5f0ff 0%,#eef1ff 55%,#eafcff 100%)}.hero-symbol{background:linear-gradient(135deg,#8b35f4,#075de8);color:#fff;box-shadow:0 12px 28px #6338e82a}
 @media(max-width:700px){.brand-logo-svg{width:64px;height:64px;flex-basis:64px}}
+
+
+/* CLEANPULSE PHOTO + CONTACT REFINEMENT */
+.hero-photo-card{position:relative;min-height:390px;border-radius:26px;overflow:hidden;background:#dff5fb;box-shadow:0 22px 55px #0b3b6020;border:1px solid #ccebf2}
+.hero-photo-card img{display:block;width:100%;height:390px;object-fit:cover;object-position:58% center}
+.hero-photo-caption{position:absolute;left:16px;right:16px;bottom:16px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);box-shadow:0 8px 24px #0b3b6018}
+.hero-photo-caption strong,.hero-photo-caption span{display:block}
+.hero-photo-caption strong{color:#0b3b60;font-size:17px;font-weight:850}
+.hero-photo-caption span{color:#526b7b;font-size:13px;font-weight:650;margin-top:4px}
+.contact-details{border-radius:24px;padding:28px;box-shadow:0 16px 42px #0b3b6010}
+.contact-brand{display:flex;align-items:center;gap:18px;padding:0 0 22px;border-bottom:1px solid #dcecf1;margin-bottom:4px}
+.contact-brand-mark{width:112px;height:112px;flex:0 0 112px;display:block}
+.contact-brand-mark .brand-logo-svg{width:100%;height:100%}
+.contact-brand>div strong{display:block;color:#0b3b60;font-size:23px;line-height:1.2;font-weight:900}
+.contact-brand>div span{display:block;color:#587080;font-size:14px;font-weight:650;line-height:1.5;margin-top:6px}
+.contact-item{flex-direction:row;align-items:center;gap:14px;padding:18px 0}
+.contact-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:50%;background:#e3f6fb;color:#0b3b60;font-size:23px;font-weight:800}
+.contact-copy{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.contact-copy small{font-size:11px;letter-spacing:1.4px;font-weight:850;color:#6b8491}
+.contact-item strong{font-size:16px;font-weight:850;line-height:1.45;color:#0b3b60}
+.contact-action{text-decoration:none}
+.contact-action:hover .contact-copy strong{color:#008b9a}
+.contact-arrow{font-size:20px;color:#008b9a;font-weight:900}
+.whatsapp-icon{background:#e5f8ed;color:#159b60}
+.email-icon,.address-icon{background:#e8f6fb;color:#0b6d9b}
+.contact-note{margin-top:20px;padding:16px 18px;border-radius:14px;background:#e6f8fb;color:#075b82;font-size:14px;font-weight:750;line-height:1.6}
+@media(max-width:760px){
+ .hero-photo-card{min-height:0;margin-top:24px;border-radius:22px}
+ .hero-photo-card img{height:300px;object-position:60% center}
+ .hero-photo-caption{left:12px;right:12px;bottom:12px;padding:13px 14px}
+ .hero-photo-caption strong{font-size:15px}
+ .hero-photo-caption span{font-size:12px}
+ .contact-details{padding:20px}
+ .contact-brand{gap:13px}
+ .contact-brand-mark{width:84px;height:84px;flex-basis:84px}
+ .contact-brand>div strong{font-size:19px}
+ .contact-brand>div span{font-size:12px}
+ .contact-item strong{font-size:14px}
+}
