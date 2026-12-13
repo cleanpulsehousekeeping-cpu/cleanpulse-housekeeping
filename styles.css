@@ -2,9 +2,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --navy: #0b3b60;
-  --purple: #6845ed;
-  --teal: #008b9a;
+  --navy: #17265f;
+  --purple: #6338e8;
+  --teal: #00b9c8;
   --ink: #183247;
   --muted: #718293;
   --line: #e4eaf0;
@@ -1003,3 +1003,7 @@ td, th {
 @media(max-width:700px){.brand-logo-img{width:64px;height:64px;flex-basis:64px}.brand{gap:9px}.brand-wordmark{font-size:19px}}
 
 .brand-logo-svg{width:66px;height:66px;flex:0 0 66px;display:block;object-fit:contain}.contact-brand-mark .brand-logo-svg{width:84px;height:84px;flex:0 0 84px}@media(max-width:700px){.brand-logo-svg{width:64px;height:64px;flex-basis:64px}}
+
+/* CleanPulse purple shield identity */
+.brand-logo-svg{width:66px;height:66px;display:block;flex:0 0 66px;filter:drop-shadow(0 4px 8px #5429dc26)}.contact-brand-mark .brand-logo-svg{width:84px;height:84px;flex:0 0 84px}.brand{color:#17265f}.brand small{color:#008f9e}.btn-primary{background:linear-gradient(100deg,#7438ed,#4c35db 58%,#075de8)}.hero{background:linear-gradient(125deg,#f5f0ff 0%,#eef1ff 55%,#eafcff 100%)}.hero-symbol{background:linear-gradient(135deg,#8b35f4,#075de8);color:#fff;box-shadow:0 12px 28px #6338e82a}
+@media(max-width:700px){.brand-logo-svg{width:64px;height:64px;flex-basis:64px}}
