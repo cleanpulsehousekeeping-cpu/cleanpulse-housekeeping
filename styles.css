@@ -1001,3 +1001,5 @@ td, th {
 }
 
 @media(max-width:700px){.brand-logo-img{width:64px;height:64px;flex-basis:64px}.brand{gap:9px}.brand-wordmark{font-size:19px}}
+
+.brand-logo-svg{width:66px;height:66px;flex:0 0 66px;display:block;object-fit:contain}.contact-brand-mark .brand-logo-svg{width:84px;height:84px;flex:0 0 84px}@media(max-width:700px){.brand-logo-svg{width:64px;height:64px;flex-basis:64px}}
