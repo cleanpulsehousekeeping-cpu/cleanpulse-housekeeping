@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cleanpulsehousekeeping-cpu.github.io/cleanpulse-housekeeping/sitemap.xml
