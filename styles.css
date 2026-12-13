@@ -1046,3 +1046,13 @@ td, th {
  .contact-brand>div span{font-size:12px}
  .contact-item strong{font-size:14px}
 }
+
+
+/* HERO PHOTO: show the complete two-worker CleanPulse banner */
+.hero-photo-card{min-height:0;aspect-ratio:3/2;display:block;background:#eefaff}
+.hero-photo-card img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.hero-photo-caption{display:none}
+@media(max-width:760px){
+ .hero-photo-card{order:-1;aspect-ratio:3/2;margin:0 0 22px;border-radius:18px}
+ .hero-photo-card img{height:100%;object-fit:contain}
+}
