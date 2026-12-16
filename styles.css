@@ -1782,3 +1782,32 @@ body[data-site-theme] .btn.btn-primary {
 body[data-site-theme] .btn-outline { color:var(--cp-accent-2) !important; border-color:var(--cp-accent-2) !important; }
 .theme-settings-title { margin-top:28px; color:var(--cp-accent) !important; border-top:1px solid rgba(120,190,190,.22); padding-top:22px; }
 #themeBeforeLogin, #themeAfterLogin { width:100%; min-height:48px; margin:8px 0 18px; }
+
+
+/* Customer dashboard: replace the empty area with brand information and the live touch lamp. */
+#customerDash { width:100%; }
+#customerDash .dashboard-heading { margin-bottom:24px; }
+#customerDash > h3 { margin-top:26px; }
+.member-welcome-content {
+  display:grid; grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr);
+  align-items:center; gap:22px; margin-top:34px; padding:26px;
+  border:1px solid color-mix(in srgb,var(--cp-accent-2) 38%,transparent);
+  border-radius:22px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--cp-panel) 92%,#07131b),color-mix(in srgb,var(--cp-bg) 78%,#092a38));
+  box-shadow:0 18px 48px rgba(0,0,0,.2);
+}
+.member-about-copy h3 { color:var(--cp-heading) !important; font-size:clamp(23px,3vw,32px); line-height:1.22; margin:12px 0; }
+.member-about-copy > p { color:var(--cp-body) !important; line-height:1.75; }
+.member-about-points { display:grid; gap:12px; margin-top:18px; }
+.member-about-points article { display:grid; gap:4px; padding:12px 14px; border-left:3px solid var(--cp-accent); border-radius:8px; background:color-mix(in srgb,var(--cp-panel) 85%,transparent); }
+.member-about-points strong { color:var(--cp-accent-2); }
+.member-about-points span { color:var(--cp-body); font-size:14px; line-height:1.5; }
+.member-about-copy .member-about-note { margin-top:18px; color:var(--cp-accent) !important; font-weight:750; }
+.member-lamp-art { min-height:300px; width:100%; }
+.member-lamp-art svg { width:min(100%,270px); max-height:360px; }
+.member-lamp-art .lamp-touch-hint { display:inline-flex !important; }
+@media(max-width:700px) {
+  .member-welcome-content { grid-template-columns:1fr; padding:20px 16px; gap:8px; margin-top:26px; }
+  .member-lamp-art { min-height:250px; }
+  .member-lamp-art svg { width:205px; max-height:300px; }
+}
