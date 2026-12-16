@@ -1616,3 +1616,39 @@ body[data-lamp-theme] .brand-wordmark small {
 }
 /* Admin access stays at the bottom as the final main-page section. */
 #admin { scroll-margin-top:20px; }
+
+
+/* ===== FINAL BEHAVIOUR: fixed website colours; only the lamp light cycles ===== */
+.login-art { --beam-color:#18d7d0; --beam-glow:rgba(24,215,208,.30); }
+.login-art[data-light-theme="teal"] { --beam-color:#18d7d0; --beam-glow:rgba(24,215,208,.34); }
+.login-art[data-light-theme="blue"] { --beam-color:#4388ff; --beam-glow:rgba(67,136,255,.36); }
+.login-art[data-light-theme="violet"] { --beam-color:#a66cff; --beam-glow:rgba(166,108,255,.36); }
+.login-art .lamp-beam {
+  fill:var(--beam-color) !important; opacity:.36;
+  filter:drop-shadow(0 0 18px var(--beam-glow));
+  transition:fill .35s,filter .35s,opacity .35s;
+}
+.login-art .lamp-glow {
+  background:radial-gradient(ellipse,var(--beam-glow),transparent 70%) !important;
+  opacity:.9; transition:background .35s,opacity .35s;
+}
+.login-art.lamp-off .lamp-beam { opacity:0 !important; }
+.login-art.lamp-off .lamp-glow { opacity:0 !important; }
+.login-art .lamp-touch-hint {
+  display:inline-flex !important; align-items:center; justify-content:center;
+  margin:8px auto 4px; padding:8px 22px; border-radius:999px;
+  color:#8cfaff !important; background:#0c2631 !important;
+  border:1px solid rgba(66,226,223,.75);
+  box-shadow:0 0 16px rgba(22,215,208,.18);
+  font-size:12px; font-weight:800; letter-spacing:2.6px;
+}
+.login-art .lamp-touch-label { display:none !important; }
+/* Customer Login / Sign Up appears before the decorative lamp. */
+.login-layout { display:flex !important; flex-direction:column !important; gap:24px !important; }
+.login-panel { order:0 !important; width:100%; max-width:620px; margin-inline:auto; }
+.login-art { order:1 !important; width:100%; min-height:260px; }
+@media (max-width:640px) {
+  .login-panel { max-width:100%; }
+  .login-art { min-height:220px; }
+  .login-art svg { width:185px; max-height:245px; }
+}
