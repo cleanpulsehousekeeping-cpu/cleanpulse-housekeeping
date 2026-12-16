@@ -1154,7 +1154,7 @@
 
 
   /* Interactive lamp pull-cord: each pull toggles the lamp and cycles the site accent. */
-  const lampThemes = ["gold", "teal", "violet", "rose"];
+  const lampThemes = ["teal", "blue", "violet"];
   let lampThemeIndex = 0;
   let lampIsOn = true;
   function applyLampSettings() {
