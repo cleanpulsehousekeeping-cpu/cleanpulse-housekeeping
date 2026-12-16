@@ -1121,3 +1121,8 @@ td, th {
   .login-art p { font-size:9px; margin-top:0; }
   #customerAuthBox, #customerDash { padding:22px 18px; }
 }
+
+.auth-tabs { display:flex; gap:22px; border-bottom:1px solid #29343a; margin-bottom:22px; }
+.auth-tab { border:0; background:transparent; color:#89959a; padding:0 0 12px; font-weight:700; border-bottom:2px solid transparent; }
+.auth-tab.active { color:#f0c65e; border-color:#f0c65e; }
+#customerAuthBox .auth-actions { margin-top:8px; }
