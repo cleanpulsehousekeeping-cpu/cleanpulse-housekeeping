@@ -1219,3 +1219,46 @@ hr, .divider { border-color:#34332d !important; }
   .main-nav { background:#091218 !important; border:1px solid #3b3221 !important; }
   .main-nav a { color:#e6dfcf !important; }
 }
+
+
+/* ===== Pull-cord lamp interaction and switchable site colour palettes ===== */
+:root { --lamp-accent:#d6a943; --lamp-accent-light:#f0d17d; --lamp-accent-deep:#9b6d20; --lamp-glow:rgba(220,169,67,.26); }
+body[data-lamp-theme="teal"] { --lamp-accent:#12b8b0; --lamp-accent-light:#72e2d8; --lamp-accent-deep:#087b83; --lamp-glow:rgba(18,184,176,.25); }
+body[data-lamp-theme="violet"] { --lamp-accent:#a78bfa; --lamp-accent-light:#d0c2ff; --lamp-accent-deep:#6844c7; --lamp-glow:rgba(167,139,250,.25); }
+body[data-lamp-theme="rose"] { --lamp-accent:#ed8aa8; --lamp-accent-light:#ffc0d1; --lamp-accent-deep:#b94e76; --lamp-glow:rgba(237,138,168,.24); }
+body[data-lamp-theme] .btn-primary, body[data-lamp-theme] .hero .btn-primary, body[data-lamp-theme] .btn.btn-primary {
+  background:linear-gradient(110deg,var(--lamp-accent-light),var(--lamp-accent) 65%,var(--lamp-accent-deep)) !important;
+  border-color:var(--lamp-accent-light) !important; box-shadow:0 8px 24px var(--lamp-glow) !important;
+}
+body[data-lamp-theme] .eyebrow, body[data-lamp-theme] .brand, body[data-lamp-theme] .brand-wordmark,
+body[data-lamp-theme] .brand small, body[data-lamp-theme] .section-heading h2,
+body[data-lamp-theme] .service-card h3, body[data-lamp-theme] .step-card h3,
+body[data-lamp-theme] .pricing-card h3, body[data-lamp-theme] .plan-card h3,
+body[data-lamp-theme] .contact-brand>div strong, body[data-lamp-theme] .contact-item strong,
+body[data-lamp-theme] .dashboard-heading h3, body[data-lamp-theme] .price,
+body[data-lamp-theme] .pricing-price, body[data-lamp-theme] .rate,
+body[data-lamp-theme] #customerAuthBox .auth-tab.active { color:var(--lamp-accent-light) !important; }
+body[data-lamp-theme] .btn-outline { border-color:var(--lamp-accent) !important; color:var(--lamp-accent-light) !important; }
+body[data-lamp-theme] .admin-tab.active { border-color:var(--lamp-accent) !important; background:var(--lamp-accent) !important; color:#101316 !important; }
+body[data-lamp-theme] .service-card, body[data-lamp-theme] .step-card, body[data-lamp-theme] .pricing-card,
+body[data-lamp-theme] .plan-card, body[data-lamp-theme] .form-card, body[data-lamp-theme] .contact-details,
+body[data-lamp-theme] .admin-panel, body[data-lamp-theme] .admin-card {
+  border-color:color-mix(in srgb,var(--lamp-accent) 28%,#34332d) !important;
+}
+body[data-lamp-theme] input:focus, body[data-lamp-theme] textarea:focus, body[data-lamp-theme] select:focus {
+  outline-color:var(--lamp-accent) !important; border-color:var(--lamp-accent) !important;
+}
+body[data-lamp-theme] .lamp-glow { background:var(--lamp-glow); transition:opacity .35s,background .35s; }
+.login-art svg .lamp-beam { fill:var(--lamp-accent-light); opacity:.78; transition:opacity .35s,fill .35s; }
+.login-art svg .cord-line { fill:none; stroke:var(--lamp-accent-light); stroke-width:3; stroke-linecap:round; }
+.login-art svg .cord-knob { fill:#0c1820; stroke:var(--lamp-accent-light); stroke-width:5; }
+.login-art svg .cord-center { fill:var(--lamp-accent-light); }
+.lamp-pull-cord { cursor:grab; transform-origin:247px 130px; outline:none; }
+.lamp-pull-cord:focus-visible .cord-knob { stroke-width:8; }
+.lamp-pull-cord.pulling { animation:lampPull .36s ease; }
+@keyframes lampPull { 0%,100%{transform:translateY(0)} 35%{transform:translateY(24px)} 65%{transform:translateY(8px)} }
+body.lamp-off .login-art svg .lamp-beam { opacity:0 !important; }
+body.lamp-off .lamp-glow { opacity:0 !important; }
+body.lamp-off .login-art svg .cord-center { fill:#64717a; }
+.login-art svg .lamp-pull-cord { pointer-events:all; }
+@media (prefers-reduced-motion:reduce) { .lamp-pull-cord.pulling { animation:none; } }
