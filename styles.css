@@ -1262,3 +1262,115 @@ body.lamp-off .lamp-glow { opacity:0 !important; }
 body.lamp-off .login-art svg .cord-center { fill:#64717a; }
 .login-art svg .lamp-pull-cord { pointer-events:all; }
 @media (prefers-reduced-motion:reduce) { .lamp-pull-cord.pulling { animation:none; } }
+
+
+/* Apply the selected lamp colour to ALL major website areas, not only buttons. */
+:root {
+  --lamp-surface:#10191f;
+  --lamp-surface-2:#172129;
+  --lamp-border:rgba(214,169,67,.32);
+  --lamp-wash:rgba(214,169,67,.10);
+}
+body[data-lamp-theme="teal"] {
+  --lamp-surface:#0d2022; --lamp-surface-2:#123034;
+  --lamp-border:rgba(18,184,176,.38); --lamp-wash:rgba(18,184,176,.12);
+}
+body[data-lamp-theme="violet"] {
+  --lamp-surface:#19162a; --lamp-surface-2:#25203a;
+  --lamp-border:rgba(167,139,250,.38); --lamp-wash:rgba(167,139,250,.12);
+}
+body[data-lamp-theme="rose"] {
+  --lamp-surface:#241720; --lamp-surface-2:#30202a;
+  --lamp-border:rgba(237,138,168,.38); --lamp-wash:rgba(237,138,168,.12);
+}
+body[data-lamp-theme] .site-header,
+body[data-lamp-theme] .main-nav,
+body[data-lamp-theme] .service-card,
+body[data-lamp-theme] .step-card,
+body[data-lamp-theme] .pricing-card,
+body[data-lamp-theme] .plan-card,
+body[data-lamp-theme] .form-card,
+body[data-lamp-theme] .contact-details,
+body[data-lamp-theme] .contact-card,
+body[data-lamp-theme] .dashboard-card,
+body[data-lamp-theme] .admin-panel,
+body[data-lamp-theme] .admin-card,
+body[data-lamp-theme] .booking-card,
+body[data-lamp-theme] .inquiry-card,
+body[data-lamp-theme] #customerAuthBox,
+body[data-lamp-theme] #customerDash {
+  background-color:var(--lamp-surface) !important;
+  border-color:var(--lamp-border) !important;
+}
+body[data-lamp-theme] .hero,
+body[data-lamp-theme] .hero-photo-card,
+body[data-lamp-theme] .trust-strip,
+body[data-lamp-theme] .section,
+body[data-lamp-theme] .section-soft,
+body[data-lamp-theme] #services,
+body[data-lamp-theme] #how,
+body[data-lamp-theme] #pricing,
+body[data-lamp-theme] #booking,
+body[data-lamp-theme] #customer,
+body[data-lamp-theme] #admin,
+body[data-lamp-theme] #contact,
+body[data-lamp-theme] footer,
+body[data-lamp-theme] .site-footer {
+  background-color:var(--lamp-surface-2) !important;
+  background-image:linear-gradient(135deg,var(--lamp-wash),transparent 58%) !important;
+}
+body[data-lamp-theme] .hero-photo-caption,
+body[data-lamp-theme] .plans-locked,
+body[data-lamp-theme] .contact-note,
+body[data-lamp-theme] .service-icon,
+body[data-lamp-theme] .contact-icon,
+body[data-lamp-theme] .contact-brand-mark,
+body[data-lamp-theme] .admin-tab,
+body[data-lamp-theme] .auth-tabs {
+  background-color:var(--lamp-surface) !important;
+  border-color:var(--lamp-border) !important;
+}
+body[data-lamp-theme] h1,
+body[data-lamp-theme] h2,
+body[data-lamp-theme] h3,
+body[data-lamp-theme] h4,
+body[data-lamp-theme] .brand,
+body[data-lamp-theme] .brand-wordmark,
+body[data-lamp-theme] .main-nav a:hover,
+body[data-lamp-theme] .main-nav a.active,
+body[data-lamp-theme] .contact-action:hover .contact-copy strong,
+body[data-lamp-theme] .price,
+body[data-lamp-theme] .pricing-price,
+body[data-lamp-theme] .rate,
+body[data-lamp-theme] .section-heading .eyebrow,
+body[data-lamp-theme] .hero .eyebrow,
+body[data-lamp-theme] footer strong,
+body[data-lamp-theme] .site-footer strong {
+  color:var(--lamp-accent-light) !important;
+}
+body[data-lamp-theme] a:not(.btn):not(.brand),
+body[data-lamp-theme] .contact-arrow,
+body[data-lamp-theme] .whatsapp-icon,
+body[data-lamp-theme] .email-icon,
+body[data-lamp-theme] .address-icon {
+  color:var(--lamp-accent-light);
+}
+body[data-lamp-theme] .service-card,
+body[data-lamp-theme] .step-card,
+body[data-lamp-theme] .pricing-card,
+body[data-lamp-theme] .plan-card,
+body[data-lamp-theme] .form-card,
+body[data-lamp-theme] .contact-details,
+body[data-lamp-theme] .contact-card,
+body[data-lamp-theme] .dashboard-card,
+body[data-lamp-theme] .admin-panel,
+body[data-lamp-theme] .admin-card,
+body[data-lamp-theme] .booking-card,
+body[data-lamp-theme] .inquiry-card,
+body[data-lamp-theme] .contact-action {
+  box-shadow:0 12px 32px rgba(0,0,0,.28), inset 0 0 0 1px var(--lamp-wash) !important;
+}
+body[data-lamp-theme] .site-header { border-bottom:1px solid var(--lamp-border) !important; }
+body[data-lamp-theme] footer, body[data-lamp-theme] .site-footer { border-top:1px solid var(--lamp-border) !important; }
+body[data-lamp-theme] .whatsapp-float { background:var(--lamp-accent) !important; color:#101316 !important; }
+body[data-lamp-theme] .cord-knob { filter:drop-shadow(0 0 7px var(--lamp-glow)); }
