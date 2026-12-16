@@ -1197,7 +1197,6 @@
     lampDragStartY = null;
   });
   $("lampPullCord")?.addEventListener("pointercancel", () => { lampDragStartY = null; });
-  $("lampPullCord")?.addEventListener("click", () => { if (lampDragStartY === null) pullLampCord(); });
   $("lampPullCord")?.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pullLampCord(); }
   });
