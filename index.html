@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#07131b">
   <meta name="description" content="CleanPulse Housekeeping provides daily and monthly housekeeping staff in Cooch Behar, West Bengal.">
   <title>CleanPulse Housekeeping | Professional Staff Services</title>
-  <link rel="stylesheet" href="styles.css?v=auth-hide-lamp-touch-text-polish-20261216">
+  <link rel="stylesheet" href="styles.css?v=dual-theme-customer-login-price-fix-20261216">
 </head>
 <body>
 
@@ -456,6 +456,25 @@
             <label for="settingAddress">Office Address</label>
             <textarea id="settingAddress" name="address" rows="2" required></textarea>
 
+            <h4 class="theme-settings-title">Website Appearance</h4>
+            <p>Choose separate colour themes for visitors before login and customers after login. This changes headings, body text, logo text, buttons, cards and prices.</p>
+            <label for="themeBeforeLogin">Theme before customer login</label>
+            <select id="themeBeforeLogin" name="theme_before_login">
+              <option value="midnight-gold">Midnight Gold</option>
+              <option value="ocean-teal">Ocean Teal</option>
+              <option value="royal-violet">Royal Violet</option>
+              <option value="emerald">Emerald Green</option>
+              <option value="rose">Rose Champagne</option>
+            </select>
+            <label for="themeAfterLogin">Theme after customer login</label>
+            <select id="themeAfterLogin" name="theme_after_login">
+              <option value="midnight-gold">Midnight Gold</option>
+              <option value="ocean-teal">Ocean Teal</option>
+              <option value="royal-violet">Royal Violet</option>
+              <option value="emerald">Emerald Green</option>
+              <option value="rose">Rose Champagne</option>
+            </select>
+
             <button class="btn btn-primary" type="submit">Save Website Settings</button>
             <p class="form-message" id="settingsMsg" aria-live="polite"></p>
           </form>
@@ -477,7 +496,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="app.js?v=auth-hide-lamp-touch-text-polish-20261216"></script>
+<script src="app.js?v=dual-theme-customer-login-price-fix-20261216"></script>
 </body>
             </html>
             
