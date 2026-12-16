@@ -151,7 +151,7 @@
      ========================================= */
 
   async function loadPlans() {
-    if (!db) {
+    if (!db || !currentUser) {
       renderPlans();
       return;
     }
