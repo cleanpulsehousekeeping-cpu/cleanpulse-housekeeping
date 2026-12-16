@@ -30,7 +30,9 @@
     phone: "+91 7477569655",
     whatsapp: "+917477569655",
     email: "cleanpulsehousekeeping@gmail.com",
-    address: "2 No Kalighat Road, Cooch Behar, West Bengal"
+    address: "2 No Kalighat Road, Cooch Behar, West Bengal",
+    theme_before_login: "midnight-gold",
+    theme_after_login: "ocean-teal"
   };
 
   const $ = (id) => document.getElementById(id);
@@ -123,6 +125,31 @@
     });
   }
 
+  const SITE_THEMES = {
+    "midnight-gold": { bg:"#08131b", panel:"#111f27", heading:"#fff3d6", body:"#c2cbd0", accent:"#edc66d", accent2:"#67e5df", priceBg:"#f5d98f", priceText:"#10212a", logoStart:"#fff1ca", logoEnd:"#67e5df" },
+    "ocean-teal": { bg:"#06191d", panel:"#10282c", heading:"#e4fffb", body:"#b9d9d5", accent:"#58dfd1", accent2:"#9cece4", priceBg:"#c5f6ee", priceText:"#092b2d", logoStart:"#e4fffb", logoEnd:"#58dfd1" },
+    "royal-violet": { bg:"#100d20", panel:"#201a34", heading:"#f5edff", body:"#cec4e1", accent:"#c8a6ff", accent2:"#8ecbff", priceBg:"#eadfff", priceText:"#28183d", logoStart:"#f5edff", logoEnd:"#c8a6ff" },
+    emerald: { bg:"#081a15", panel:"#122b21", heading:"#eaffef", body:"#c1d9c8", accent:"#8de0aa", accent2:"#b4ebc7", priceBg:"#d8f8e1", priceText:"#103724", logoStart:"#eaffef", logoEnd:"#8de0aa" },
+    rose: { bg:"#1b1018", panel:"#2a1b25", heading:"#fff0f5", body:"#ddc6d0", accent:"#f0a9c4", accent2:"#ffd3a8", priceBg:"#ffe2ec", priceText:"#421d30", logoStart:"#fff0f5", logoEnd:"#f0a9c4" }
+  };
+
+  function applySiteTheme() {
+    const key = currentUser ? (settings.theme_after_login || "ocean-teal") : (settings.theme_before_login || "midnight-gold");
+    const theme = SITE_THEMES[key] || SITE_THEMES["midnight-gold"];
+    document.body.dataset.siteTheme = key;
+    Object.entries({
+      "--cp-bg":theme.bg, "--cp-panel":theme.panel, "--cp-heading":theme.heading,
+      "--cp-body":theme.body, "--cp-accent":theme.accent, "--cp-accent-2":theme.accent2,
+      "--cp-price-bg":theme.priceBg, "--cp-price-text":theme.priceText,
+      "--cp-logo-start":theme.logoStart, "--cp-logo-end":theme.logoEnd
+    }).forEach(([name,value]) => document.body.style.setProperty(name,value));
+  }
+
+  function setCustomerLoginDecoration(visible) {
+    document.querySelector(".login-heading")?.classList.toggle("hidden", !visible);
+    document.querySelector(".login-art")?.classList.toggle("hidden", !visible);
+  }
+
   async function loadSettings() {
     if (!db) {
       applySettings();
@@ -144,6 +171,7 @@
     });
 
     applySettings();
+    applySiteTheme();
   }
 
   /* =========================================
@@ -443,8 +471,10 @@
     hide("booking");
     hide("adminDashboard");
     show("customer");
+    setCustomerLoginDecoration(true);
     show("customerAuthBox");
     show("adminLoginBox");
+    applySiteTheme();
     const plansLink = $("heroPlansLink");
     if (plansLink) { plansLink.textContent = "Login to View Plans"; plansLink.href = "#customer"; }
     renderPlans();
@@ -468,6 +498,7 @@
 
     currentUser = data.user || null;
     isAdmin = currentUser?.app_metadata?.role === "admin";
+    applySiteTheme();
 
     // Admin panel remains hidden unless role is verified.
     hide("adminDashboard");
@@ -476,6 +507,7 @@
 
     if (!currentUser) {
       show("customer");
+      setCustomerLoginDecoration(true);
       show("customerAuthBox");
       show("adminLoginBox");
       const plansLink = $("heroPlansLink");
@@ -484,8 +516,7 @@
       return;
     }
 
-    // Once signed in, remove the entire login-and-lamp section from view.
-    hide("customer");
+    // Keep the customer area available for its dashboard; hide only the login artwork.
     const plansLink = $("heroPlansLink");
     if (plansLink) { plansLink.textContent = "View Service Plans"; plansLink.href = "#pricing"; }
 
@@ -498,12 +529,15 @@
     if ($("inquiryEmail") && currentUser.email) $("inquiryEmail").value = currentUser.email;
 
     if (isAdmin) {
+      hide("customer");
       hide("customerAuthBox");
       hide("adminLoginBox");
       hide("customerDash");
       show("adminDashboard");
       await loadAdmin();
     } else {
+      show("customer");
+      setCustomerLoginDecoration(false);
       hide("adminDashboard");
       hide("adminLoginBox");
       hide("customerAuthBox");
@@ -1081,7 +1115,7 @@
     if (error) { console.warn("Admin settings:", error.message); return; }
     (data || []).forEach((x) => { if (x.key) settings[x.key] = x.value; });
     const form = $("settingsForm");
-    if (form) ["business_name","phone","whatsapp","email","address"].forEach((key) => {
+    if (form) ["business_name","phone","whatsapp","email","address","theme_before_login","theme_after_login"].forEach((key) => {
       const field = form.elements.namedItem(key);
       if (field) field.value = settings[key] || "";
     });
@@ -1098,6 +1132,7 @@
       settings[key] = value;
     }
     applySettings();
+    applySiteTheme();
     message("settingsMsg", "Website settings saved.");
   }
 
