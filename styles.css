@@ -1811,3 +1811,24 @@ body[data-site-theme] .btn-outline { color:var(--cp-accent-2) !important; border
   .member-lamp-art { min-height:250px; }
   .member-lamp-art svg { width:205px; max-height:300px; }
 }
+
+/* Make the TOUCH IT text an obvious tappable lamp control. */
+.login-art .lamp-touch-label,
+.login-art .lamp-touch-hint {
+  display:inline-flex !important;
+  cursor:pointer !important;
+  pointer-events:auto !important;
+  color:var(--lamp-accent-light,#55e5dc) !important;
+  font-weight:800 !important;
+  letter-spacing:.18em !important;
+  text-shadow:0 0 12px currentColor;
+  transition:color .25s, text-shadow .25s, transform .2s;
+}
+.login-art .lamp-touch-label:active,
+.login-art .lamp-touch-hint:active { transform:scale(1.08); }
+.login-art[data-light-theme="blue"] .lamp-touch-label,
+.login-art[data-light-theme="blue"] .lamp-touch-hint { color:#83aaff !important; }
+.login-art[data-light-theme="violet"] .lamp-touch-label,
+.login-art[data-light-theme="violet"] .lamp-touch-hint { color:#d0a0ff !important; }
+.login-art[data-light-theme="teal"] .lamp-touch-label,
+.login-art[data-light-theme="teal"] .lamp-touch-hint { color:#55e5dc !important; }
