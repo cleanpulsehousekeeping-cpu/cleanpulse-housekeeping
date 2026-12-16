@@ -1126,3 +1126,96 @@ td, th {
 .auth-tab { border:0; background:transparent; color:#89959a; padding:0 0 12px; font-weight:700; border-bottom:2px solid transparent; }
 .auth-tab.active { color:#f0c65e; border-color:#f0c65e; }
 #customerAuthBox .auth-actions { margin-top:8px; }
+
+
+/* ===== SITE-WIDE PREMIUM BLACK / NAVY / GOLD THEME ===== */
+:root {
+  --navy:#09151d;
+  --purple:#d6a943;
+  --teal:#b68a35;
+  --ink:#eee9dc;
+  --muted:#a7a397;
+  --line:#30302b;
+  --soft:#10191f;
+  --white:#f5f0e5;
+  --radius:18px;
+}
+html, body { background:#070d12 !important; color:#eee9dc; }
+body { color:#eee9dc; }
+.site-header { background:rgba(6,12,17,.97) !important; border-bottom:1px solid #302719 !important; box-shadow:0 8px 30px #0005; }
+.brand, .brand-wordmark, .brand small { color:#e3bd62 !important; }
+.brand-logo-svg { filter:drop-shadow(0 4px 12px #d6a94335) !important; }
+.main-nav a { color:#d5d0c4 !important; }
+.main-nav a:hover, .main-nav a.active { color:#f0c96d !important; }
+.menu-toggle { color:#f0c96d !important; background:#151b1e !important; border:1px solid #514329 !important; }
+.hero, .hero-photo-card {
+  background:radial-gradient(ellipse at 75% 40%,#4a3518 0%,#182027 40%,#070d12 82%) !important;
+  color:#f3eee4 !important; border-color:#4a3a20 !important;
+}
+.hero h1, .hero h2, .hero-content h1 { color:#f5eddb !important; }
+.hero p, .hero-points, .hero-content p { color:#c3bdaf !important; }
+.hero .eyebrow, .section .eyebrow, .trust-strip strong { color:#e0b958 !important; }
+.hero-symbol { background:linear-gradient(135deg,#f2d17b,#a87925) !important; color:#101316 !important; box-shadow:0 12px 28px #d6a94335 !important; }
+.hero-photo-caption { background:rgba(10,16,20,.92) !important; border:1px solid #5a4828; }
+.hero-photo-caption strong { color:#f0cf7b !important; }
+.hero-photo-caption span { color:#c1b9a8 !important; }
+.btn-primary, .hero .btn-primary, .btn.btn-primary {
+  background:linear-gradient(110deg,#f0d17d,#c3912f 65%,#9b6d20) !important;
+  color:#17140e !important; border:1px solid #e3bd62 !important;
+  box-shadow:0 8px 24px #d6a94326 !important; font-weight:800;
+}
+.btn-outline { background:transparent !important; color:#e5c574 !important; border:1px solid #806632 !important; }
+.btn-outline:hover { background:#292114 !important; }
+.trust-strip { background:#10191f !important; border-top:1px solid #302719 !important; border-bottom:1px solid #302719 !important; }
+.trust-strip span { color:#b8b2a5 !important; }
+.section, section.section, .section-soft { background:#080f14 !important; color:#eee9dc !important; }
+.section:nth-of-type(even), .section-soft { background:#0d171d !important; }
+.section-heading h2, .section-heading h3 { color:#f2ead9 !important; }
+.section-heading p { color:#aaa699 !important; }
+.service-card, .step-card, .pricing-card, .plan-card,
+.form-card, .contact-details, .contact-card, .dashboard-card,
+.admin-panel, .admin-card, .booking-card, .inquiry-card {
+  background:#111b21 !important; color:#eee9dc !important;
+  border:1px solid #34332d !important; box-shadow:0 14px 36px #0004 !important;
+}
+.service-card h3, .step-card h3, .pricing-card h3, .plan-card h3,
+.contact-brand>div strong, .contact-item strong, .dashboard-heading h3,
+.admin-panel h3, .form-card h3 { color:#ebc76e !important; }
+.service-card p, .step-card p, .pricing-card p, .plan-card p,
+.contact-brand>div span, .contact-copy small, .contact-note,
+.form-card p, .muted, .loading-text { color:#b5b0a4 !important; }
+.service-icon, .contact-icon, .contact-brand-mark {
+  background:#272319 !important; color:#e3bd62 !important; border-color:#54452a !important;
+}
+.price, .pricing-price, .rate { color:#f0c96d !important; }
+input, textarea, select, .form-card input, .form-card textarea, .form-card select,
+.admin-form input, .admin-form textarea, .admin-form select {
+  background:#081116 !important; color:#f3eee5 !important;
+  border:1px solid #3b3a32 !important; border-radius:10px;
+}
+input::placeholder, textarea::placeholder { color:#77786f !important; }
+input:focus, textarea:focus, select:focus { outline:1px solid #d6a943 !important; border-color:#d6a943 !important; }
+label, .form-card label, .admin-form label { color:#d6d0c3 !important; }
+.auth-actions, .form-actions { color:#eee9dc; }
+.contact-action { background:#111b21 !important; border-color:#34332d !important; }
+.contact-action:hover { border-color:#b68a35 !important; }
+.contact-arrow, .contact-action:hover .contact-copy strong { color:#e3bd62 !important; }
+.whatsapp-icon, .email-icon, .address-icon { background:#29251b !important; color:#e3bd62 !important; }
+.contact-note { background:#1a211f !important; color:#d8c58e !important; border:1px solid #4a4029; }
+footer, .site-footer { background:#050a0e !important; color:#b9b2a3 !important; border-top:1px solid #302719 !important; }
+footer strong, .site-footer strong { color:#e3bd62 !important; }
+footer p, .site-footer p { color:#a9a396 !important; }
+.whatsapp-float { background:#c59a43 !important; color:#111 !important; box-shadow:0 8px 24px #0007; }
+#booking, #contact, #how, #services { color:#eee9dc !important; }
+#booking .form-card, #inquiryForm { background:#111b21 !important; }
+#admin, #customer { background:#070d12 !important; }
+#admin .section-heading h2 { color:#f0e8d7 !important; }
+.admin-tab { background:#151d21 !important; color:#d7cba9 !important; border-color:#45402f !important; }
+.admin-tab.active { background:#d6a943 !important; color:#14120d !important; }
+.customer-dashboard, #customerDash { color:#eee9dc !important; }
+.customer-dashboard h3 { color:#edc96f !important; }
+hr, .divider { border-color:#34332d !important; }
+@media (max-width:760px) {
+  .main-nav { background:#091218 !important; border:1px solid #3b3221 !important; }
+  .main-nav a { color:#e6dfcf !important; }
+}
