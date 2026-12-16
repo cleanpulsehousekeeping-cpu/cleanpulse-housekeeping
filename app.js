@@ -1158,14 +1158,17 @@
   let lampThemeIndex = 0;
   let lampIsOn = true;
   function applyLampSettings() {
-    document.body.dataset.lampTheme = lampThemes[lampThemeIndex];
-    document.body.classList.toggle("lamp-off", !lampIsOn);
+    const lampArt = document.querySelector(".login-art");
+    if (lampArt) {
+      lampArt.dataset.lightTheme = lampThemes[lampThemeIndex];
+      lampArt.classList.toggle("lamp-off", !lampIsOn);
+    }
     try {
       localStorage.setItem("cleanpulse-lamp-theme", lampThemes[lampThemeIndex]);
       localStorage.setItem("cleanpulse-lamp-on", String(lampIsOn));
     } catch (_) {}
     const cord = $("lampPullCord");
-    if (cord) cord.setAttribute("aria-label", "Pull cord. Lamp is " + (lampIsOn ? "on" : "off") + ". Website colour: " + lampThemes[lampThemeIndex] + ".");
+    if (cord) cord.setAttribute("aria-label", "Touch cord. Lamp is " + (lampIsOn ? "on" : "off") + ". Only the lamp light colour changes.");
   }
   function pullLampCord() {
     lampIsOn = !lampIsOn;
