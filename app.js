@@ -1207,29 +1207,28 @@
   let lampThemeIndex = 0;
   let lampIsOn = true;
   function applyLampSettings() {
-    const lampArt = document.querySelector(".login-art");
-    if (lampArt) {
+    document.querySelectorAll(".login-art").forEach((lampArt) => {
       lampArt.dataset.lightTheme = lampThemes[lampThemeIndex];
       lampArt.classList.toggle("lamp-off", !lampIsOn);
-    }
+    });
     try {
       localStorage.setItem("cleanpulse-lamp-theme", lampThemes[lampThemeIndex]);
       localStorage.setItem("cleanpulse-lamp-on", String(lampIsOn));
     } catch (_) {}
-    const cord = $("lampPullCord");
-    if (cord) cord.setAttribute("aria-label", "Touch cord. Lamp is " + (lampIsOn ? "on" : "off") + ". Only the lamp light colour changes.");
+    document.querySelectorAll("#lampPullCord, #memberLampPullCord").forEach((cord) => {
+      cord.setAttribute("aria-label", "Touch cord. Lamp is " + (lampIsOn ? "on" : "off") + ". Touch to switch the light and change its colour.");
+    });
   }
   function pullLampCord() {
     // Each touch toggles the lamp on/off and advances its next light colour.
     lampIsOn = !lampIsOn;
     lampThemeIndex = (lampThemeIndex + 1) % lampThemes.length;
-    const cord = $("lampPullCord");
-    if (cord) {
+    document.querySelectorAll("#lampPullCord, #memberLampPullCord").forEach((cord) => {
       cord.classList.remove("pulling");
       void cord.getBoundingClientRect();
       cord.classList.add("pulling");
       window.setTimeout(() => cord.classList.remove("pulling"), 380);
-    }
+    });
     applyLampSettings();
   }
   try {
@@ -1241,8 +1240,7 @@
   } catch (_) {}
   applyLampSettings();
   // A normal click is the mobile tap: no dragging is required.
-  const lampCord = $("lampPullCord");
-  if (lampCord) {
+  document.querySelectorAll("#lampPullCord, #memberLampPullCord").forEach((lampCord) => {
     lampCord.addEventListener("click", (event) => {
       event.preventDefault();
       pullLampCord();
@@ -1253,7 +1251,7 @@
         pullLampCord();
       }
     });
-  }
+  });
 
   async function initialize() {
     setAuthMode("login");
