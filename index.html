@@ -178,11 +178,12 @@
       <div class="login-panel">
       <div class="form-card" id="customerAuthBox">
         <form id="authForm">
-          <label for="customerName">Full Name</label>
-          <input id="customerName" name="full_name" type="text" placeholder="Your full name" required>
+          <div class="auth-tabs"><button type="button" id="showLoginTab" class="auth-tab active">Login</button><button type="button" id="showSignupTab" class="auth-tab">Sign Up</button></div>
+          <label class="signup-only" for="customerName">Full Name</label>
+          <input class="signup-only" id="customerName" name="full_name" type="text" placeholder="Your full name" required>
 
-          <label for="customerPhone">Phone Number</label>
-          <input id="customerPhone" name="phone" type="tel" placeholder="10-digit mobile number" required>
+          <label class="signup-only" for="customerPhone">Phone Number</label>
+          <input class="signup-only" id="customerPhone" name="phone" type="tel" placeholder="10-digit mobile number" required>
 
           <label for="customerEmail">Email Address</label>
           <input id="customerEmail" name="email" type="email" placeholder="Your email" required>
@@ -191,8 +192,8 @@
           <input id="customerPassword" name="password" type="password" minlength="6" placeholder="At least 6 characters" required>
 
           <div class="auth-actions">
-            <button class="btn btn-primary" type="submit">Create Account</button>
-            <button class="btn btn-outline" id="loginBtn" type="button">Login</button>
+            <button class="btn btn-primary" id="createAccountBtn" type="submit">Create Account</button>
+            <button class="btn btn-outline" id="loginBtn" type="button">Log In</button>
           </div>
 
           <button class="btn btn-google btn-full" id="googleLoginBtn" type="button">
