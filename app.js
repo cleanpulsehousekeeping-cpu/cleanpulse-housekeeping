@@ -440,6 +440,7 @@
     currentUser = null;
     isAdmin = false;
     hide("customerDash");
+    hide("booking");
     hide("adminDashboard");
     show("customerAuthBox");
     show("adminLoginBox");
@@ -468,6 +469,7 @@
     // Admin panel remains hidden unless role is verified.
     hide("adminDashboard");
     hide("customerDash");
+    hide("booking");
 
     if (!currentUser) {
       show("customerAuthBox");
@@ -496,6 +498,7 @@
       hide("customerAuthBox");
       show("customerDash");
       await loadPlans();
+      show("booking");
       await loadCustomer();
     }
   }
