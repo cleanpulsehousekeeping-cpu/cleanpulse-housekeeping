@@ -1240,12 +1240,18 @@
   } catch (_) {}
   applyLampSettings();
   // A normal click is the mobile tap: no dragging is required.
-  document.querySelectorAll("#lampPullCord, #memberLampPullCord").forEach((lampCord) => {
-    lampCord.addEventListener("click", (event) => {
+  // The cord AND the visible "TOUCH IT" labels trigger the same lamp action.
+  document.querySelectorAll("#lampPullCord, #memberLampPullCord, .lamp-touch-label, .lamp-touch-hint").forEach((lampControl) => {
+    if (lampControl.matches(".lamp-touch-label, .lamp-touch-hint")) {
+      lampControl.setAttribute("role", "button");
+      lampControl.setAttribute("tabindex", "0");
+      lampControl.setAttribute("aria-label", "Touch it to change the lamp light colour and switch it on or off");
+    }
+    lampControl.addEventListener("click", (event) => {
       event.preventDefault();
       pullLampCord();
     });
-    lampCord.addEventListener("keydown", (event) => {
+    lampControl.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         pullLampCord();
