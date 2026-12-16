@@ -304,6 +304,18 @@
      CUSTOMER AUTHENTICATION
      ========================================= */
 
+  function setAuthMode(mode) {
+    const signup = mode === "signup";
+    document.querySelectorAll(".signup-only").forEach((field) => { field.style.display = signup ? "" : "none"; });
+    const create = $("createAccountBtn");
+    const login = $("loginBtn");
+    if (create) create.style.display = signup ? "" : "none";
+    if (login) login.style.display = signup ? "none" : "";
+    $("showLoginTab")?.classList.toggle("active", !signup);
+    $("showSignupTab")?.classList.toggle("active", signup);
+    message("authMsg", "");
+  }
+
   async function customerSignup(event) {
     event.preventDefault();
 
@@ -1096,6 +1108,8 @@
 
   $("inquiryForm")?.addEventListener("submit", submitInquiry);
   $("authForm")?.addEventListener("submit", customerSignup);
+  $("showLoginTab")?.addEventListener("click", () => setAuthMode("login"));
+  $("showSignupTab")?.addEventListener("click", () => setAuthMode("signup"));
   $("loginBtn")?.addEventListener("click", customerLogin);
   $("googleLoginBtn")?.addEventListener("click", googleLogin);
   $("adminLoginForm")?.addEventListener("submit", adminLogin);
@@ -1136,6 +1150,7 @@
   if ($("year")) $("year").textContent = new Date().getFullYear();
 
   async function initialize() {
+    setAuthMode("login");
     if (!db) {
       message("authMsg", "Database connection is not ready. Check config.js and Supabase.", true);
       message("adminMsg", "Database connection is not ready. Check config.js and Supabase.", true);
