@@ -1729,7 +1729,9 @@ body[data-lamp-theme] .brand-wordmark small {
 
 
 /* Admin-selectable independent palettes for signed-out and signed-in experiences. */
-body[data-site-theme] { background-color:var(--cp-bg) !important; color:var(--cp-body) !important; }
+body[data-site-theme] { background:var(--cp-bg) !important; color:var(--cp-body) !important; }
+body[data-site-theme] .section-soft { background:color-mix(in srgb,var(--cp-panel) 58%,var(--cp-bg)) !important; }
+body[data-site-theme] .section { color:var(--cp-body); }
 body[data-site-theme] .site-header { background:rgba(6,16,23,.96) !important; }
 body[data-site-theme] .hero h1,
 body[data-site-theme] .section-heading h2,
