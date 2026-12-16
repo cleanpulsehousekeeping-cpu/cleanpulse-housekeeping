@@ -153,6 +153,7 @@
   async function loadSettings() {
     if (!db) {
       applySettings();
+      applySiteTheme();
       return;
     }
 
@@ -163,6 +164,7 @@
     if (error) {
       console.warn("Settings:", error.message);
       applySettings();
+      applySiteTheme();
       return;
     }
 
@@ -1217,8 +1219,8 @@
     if (cord) cord.setAttribute("aria-label", "Touch cord. Lamp is " + (lampIsOn ? "on" : "off") + ". Only the lamp light colour changes.");
   }
   function pullLampCord() {
-    // Every tap cycles the lamp colour and keeps the light visible.
-    lampIsOn = true;
+    // Each touch toggles the lamp on/off and advances its next light colour.
+    lampIsOn = !lampIsOn;
     lampThemeIndex = (lampThemeIndex + 1) % lampThemes.length;
     const cord = $("lampPullCord");
     if (cord) {
@@ -1249,11 +1251,6 @@
         event.preventDefault();
         pullLampCord();
       }
-    });
-    lampCord.addEventListener("dblclick", (event) => {
-      event.preventDefault();
-      lampIsOn = !lampIsOn;
-      applyLampSettings();
     });
   }
 
