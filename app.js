@@ -146,8 +146,9 @@
   }
 
   function setCustomerLoginDecoration(visible) {
+    // Keep the interactive lamp visible for customers even after login.
     document.querySelector(".login-heading")?.classList.toggle("hidden", !visible);
-    document.querySelector(".login-art")?.classList.toggle("hidden", !visible);
+    document.querySelector(".login-art")?.classList.remove("hidden");
   }
 
   async function loadSettings() {
