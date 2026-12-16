@@ -431,6 +431,7 @@
     hide("adminDashboard");
     show("customerAuthBox");
     show("adminLoginBox");
+    renderPlans();
 
     notify("Logged out successfully.");
   }
