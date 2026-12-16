@@ -1188,15 +1188,25 @@
   } catch (_) {}
   applyLampSettings();
   let lampDragStartY = null;
+  let lampSuppressClick = false;
   $("lampPullCord")?.addEventListener("pointerdown", (event) => {
     lampDragStartY = event.clientY;
+    lampSuppressClick = false;
     event.currentTarget.setPointerCapture?.(event.pointerId);
   });
   $("lampPullCord")?.addEventListener("pointerup", (event) => {
-    if (lampDragStartY !== null && event.clientY - lampDragStartY > 8) pullLampCord();
+    if (lampDragStartY !== null && event.clientY - lampDragStartY > 8) {
+      lampSuppressClick = true;
+      pullLampCord();
+      window.setTimeout(() => { lampSuppressClick = false; }, 450);
+    }
     lampDragStartY = null;
   });
   $("lampPullCord")?.addEventListener("pointercancel", () => { lampDragStartY = null; });
+  $("lampPullCord")?.addEventListener("click", () => {
+    if (lampSuppressClick) { lampSuppressClick = false; return; }
+    pullLampCord();
+  });
   $("lampPullCord")?.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pullLampCord(); }
   });
