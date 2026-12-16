@@ -442,8 +442,11 @@
     hide("customerDash");
     hide("booking");
     hide("adminDashboard");
+    show("customer");
     show("customerAuthBox");
     show("adminLoginBox");
+    const plansLink = $("heroPlansLink");
+    if (plansLink) { plansLink.textContent = "Login to View Plans"; plansLink.href = "#customer"; }
     renderPlans();
 
     notify("Logged out successfully.");
@@ -472,11 +475,19 @@
     hide("booking");
 
     if (!currentUser) {
+      show("customer");
       show("customerAuthBox");
       show("adminLoginBox");
+      const plansLink = $("heroPlansLink");
+      if (plansLink) { plansLink.textContent = "Login to View Plans"; plansLink.href = "#customer"; }
       renderPlans();
       return;
     }
+
+    // Once signed in, remove the entire login-and-lamp section from view.
+    hide("customer");
+    const plansLink = $("heroPlansLink");
+    if (plansLink) { plansLink.textContent = "View Service Plans"; plansLink.href = "#pricing"; }
 
     // Prefill customer contact fields from the signed-in account.
     const accountName = currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || "";
@@ -1171,7 +1182,8 @@
     if (cord) cord.setAttribute("aria-label", "Touch cord. Lamp is " + (lampIsOn ? "on" : "off") + ". Only the lamp light colour changes.");
   }
   function pullLampCord() {
-    lampIsOn = !lampIsOn;
+    // Every tap cycles the lamp colour and keeps the light visible.
+    lampIsOn = true;
     lampThemeIndex = (lampThemeIndex + 1) % lampThemes.length;
     const cord = $("lampPullCord");
     if (cord) {
@@ -1202,6 +1214,11 @@
         event.preventDefault();
         pullLampCord();
       }
+    });
+    lampCord.addEventListener("dblclick", (event) => {
+      event.preventDefault();
+      lampIsOn = !lampIsOn;
+      applyLampSettings();
     });
   }
 
