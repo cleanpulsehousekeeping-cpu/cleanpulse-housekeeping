@@ -1569,3 +1569,18 @@ body[data-lamp-theme] .hero .eyebrow {
 body.lamp-off .login-art svg .lamp-beam { opacity:0 !important; filter:none !important; }
 body.lamp-off .login-art .lamp-glow { opacity:0 !important; }
 body.lamp-off .login-art svg .cord-center { fill:#66717a !important; }
+
+
+/* Logo itself: navy-to-teal, matching CleanPulse shield and pulse mark. */
+body[data-lamp-theme] .brand-logo-svg,
+body[data-lamp-theme] .contact-brand-mark .brand-logo-svg {
+  filter:drop-shadow(0 4px 14px rgba(18,211,205,.28)) !important;
+}
+body[data-lamp-theme] .brand-wordmark {
+  background:linear-gradient(100deg,#f7ffff 0%,#58e6df 52%,#8fb8ff 100%) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;color:transparent !important;
+}
+body[data-lamp-theme] .brand-wordmark small {
+  color:#42dcd6 !important;-webkit-text-fill-color:#42dcd6 !important;
+}
