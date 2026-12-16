@@ -1652,3 +1652,77 @@ body[data-lamp-theme] .brand-wordmark small {
   .login-art { min-height:220px; }
   .login-art svg { width:185px; max-height:245px; }
 }
+
+
+/* Premium CleanPulse typography: fixed navy background, ivory + champagne + cyan text. */
+:root {
+  --cp-ivory:#f4f1e8;
+  --cp-gold:#f0cc78;
+  --cp-gold-bright:#ffe3a0;
+  --cp-cyan:#65e8e0;
+  --cp-muted:#b7c4cc;
+}
+.hero h1, .section-heading h2, .service-card h3, .pricing-card h3,
+.step-card h3, .form-card h3, #customer h2, #admin h2 {
+  color:var(--cp-ivory) !important;
+}
+.hero h1 {
+  background:linear-gradient(100deg,#fff9eb 0%,#f3d68d 48%,#fff2cf 100%);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 5px 26px rgba(230,188,93,.10);
+}
+.brand-wordmark {
+  background:linear-gradient(100deg,#fff7df 0%,#68e8df 52%,#c2f5ef 100%) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important; color:transparent !important;
+}
+.brand-wordmark small, .eyebrow, .section-heading .eyebrow {
+  color:var(--cp-gold) !important;
+  -webkit-text-fill-color:var(--cp-gold) !important;
+}
+.hero-content > p, .section-heading p, .service-card p, .pricing-card p,
+.step-card p, .hero-points, .trust-inner span, .form-card label {
+  color:var(--cp-muted) !important;
+}
+.trust-inner strong, .pricing-price, .step-card > span {
+  color:var(--cp-gold-bright) !important;
+}
+.main-nav a, .site-footer, .contact-card, .dashboard-card {
+  color:var(--cp-ivory);
+}
+.btn-primary, .btn.btn-primary {
+  color:#08131b !important;
+  background:linear-gradient(110deg,#ffe29a 0%,#e6b84f 55%,#c58a2d 100%) !important;
+  border:1px solid #ffdf8b !important;
+  box-shadow:0 8px 24px rgba(224,174,73,.20) !important;
+}
+.btn-outline {
+  color:var(--cp-cyan) !important;
+  border-color:rgba(101,232,224,.65) !important;
+  background:rgba(8,22,30,.75) !important;
+}
+.btn-google { color:#f4f1e8 !important; background:#17232b !important; border-color:#465761 !important; }
+
+/* Correct SVG specificity: tap cycles only the lamp beam, not site-wide colours. */
+.login-art svg .lamp-beam {
+  fill:var(--beam-color) !important;
+  opacity:.82 !important;
+  filter:drop-shadow(0 0 22px var(--beam-glow)) !important;
+  transition:fill .35s,filter .35s,opacity .35s;
+}
+.login-art[data-light-theme="teal"] svg .lamp-beam { fill:#18d7d0 !important; }
+.login-art[data-light-theme="blue"] svg .lamp-beam { fill:#4388ff !important; }
+.login-art[data-light-theme="violet"] svg .lamp-beam { fill:#b477ff !important; }
+.login-art[data-light-theme="teal"] .lamp-glow { background:radial-gradient(ellipse,rgba(24,215,208,.48),transparent 72%) !important; }
+.login-art[data-light-theme="blue"] .lamp-glow { background:radial-gradient(ellipse,rgba(67,136,255,.50),transparent 72%) !important; }
+.login-art[data-light-theme="violet"] .lamp-glow { background:radial-gradient(ellipse,rgba(180,119,255,.50),transparent 72%) !important; }
+.login-art .cord-line { stroke:var(--beam-color) !important; }
+.login-art .cord-knob { stroke:var(--beam-color) !important; }
+.login-art .cord-center { fill:#f8ffff !important; }
+.login-art .lamp-touch-hint {
+  color:#07151c !important;
+  background:linear-gradient(100deg,#75f4e8,#b4fff3) !important;
+  border:1px solid #d2fff8 !important;
+  box-shadow:0 0 18px var(--beam-glow) !important;
+}
