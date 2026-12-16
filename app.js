@@ -1187,7 +1187,17 @@
     if (savedLamp !== null) lampIsOn = savedLamp === "true";
   } catch (_) {}
   applyLampSettings();
-  $("lampPullCord")?.addEventListener("click", pullLampCord);
+  let lampDragStartY = null;
+  $("lampPullCord")?.addEventListener("pointerdown", (event) => {
+    lampDragStartY = event.clientY;
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  });
+  $("lampPullCord")?.addEventListener("pointerup", (event) => {
+    if (lampDragStartY !== null && event.clientY - lampDragStartY > 8) pullLampCord();
+    lampDragStartY = null;
+  });
+  $("lampPullCord")?.addEventListener("pointercancel", () => { lampDragStartY = null; });
+  $("lampPullCord")?.addEventListener("click", () => { if (lampDragStartY === null) pullLampCord(); });
   $("lampPullCord")?.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pullLampCord(); }
   });
