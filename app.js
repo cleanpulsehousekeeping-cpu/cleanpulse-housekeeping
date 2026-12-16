@@ -1152,6 +1152,46 @@
   $("menuToggle")?.addEventListener("click", () => $("mainNav")?.classList.toggle("open"));
   if ($("year")) $("year").textContent = new Date().getFullYear();
 
+
+  /* Interactive lamp pull-cord: each pull toggles the lamp and cycles the site accent. */
+  const lampThemes = ["gold", "teal", "violet", "rose"];
+  let lampThemeIndex = 0;
+  let lampIsOn = true;
+  function applyLampSettings() {
+    document.body.dataset.lampTheme = lampThemes[lampThemeIndex];
+    document.body.classList.toggle("lamp-off", !lampIsOn);
+    try {
+      localStorage.setItem("cleanpulse-lamp-theme", lampThemes[lampThemeIndex]);
+      localStorage.setItem("cleanpulse-lamp-on", String(lampIsOn));
+    } catch (_) {}
+    const cord = $("lampPullCord");
+    if (cord) cord.setAttribute("aria-label", "Pull cord. Lamp is " + (lampIsOn ? "on" : "off") + ". Website colour: " + lampThemes[lampThemeIndex] + ".");
+  }
+  function pullLampCord() {
+    lampIsOn = !lampIsOn;
+    lampThemeIndex = (lampThemeIndex + 1) % lampThemes.length;
+    const cord = $("lampPullCord");
+    if (cord) {
+      cord.classList.remove("pulling");
+      void cord.getBoundingClientRect();
+      cord.classList.add("pulling");
+      window.setTimeout(() => cord.classList.remove("pulling"), 380);
+    }
+    applyLampSettings();
+  }
+  try {
+    const savedTheme = localStorage.getItem("cleanpulse-lamp-theme");
+    const savedIndex = lampThemes.indexOf(savedTheme);
+    if (savedIndex >= 0) lampThemeIndex = savedIndex;
+    const savedLamp = localStorage.getItem("cleanpulse-lamp-on");
+    if (savedLamp !== null) lampIsOn = savedLamp === "true";
+  } catch (_) {}
+  applyLampSettings();
+  $("lampPullCord")?.addEventListener("click", pullLampCord);
+  $("lampPullCord")?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pullLampCord(); }
+  });
+
   async function initialize() {
     setAuthMode("login");
     if (!db) {
