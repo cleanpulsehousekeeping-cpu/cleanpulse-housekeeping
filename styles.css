@@ -1584,3 +1584,35 @@ body[data-lamp-theme] .brand-wordmark {
 body[data-lamp-theme] .brand-wordmark small {
   color:#42dcd6 !important;-webkit-text-fill-color:#42dcd6 !important;
 }
+
+
+/* Login-first page layout and visible lamp touch instruction */
+#customer { scroll-margin-top: 18px; }
+#customer .login-heading { margin-bottom:26px; }
+.login-art { gap:8px; }
+.login-art .lamp-touch-hint {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 5px;
+  padding:9px 22px;
+  min-width:112px;
+  border:1px solid rgba(66,226,223,.8);
+  border-radius:999px;
+  color:#8cfaff !important;
+  background:linear-gradient(135deg,rgba(10,46,78,.94),rgba(8,119,145,.78)) !important;
+  box-shadow:0 0 18px rgba(22,215,208,.22),inset 0 0 12px rgba(22,215,208,.10);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2.8px;
+  line-height:1.2;
+  text-align:center;
+  text-shadow:0 0 9px rgba(22,215,208,.55);
+}
+@media (max-width:640px) {
+  #customer { padding-top:34px; padding-bottom:42px; }
+  #customer .login-layout { gap:12px; }
+  #customer .lamp-touch-hint { margin-top:0; }
+}
+/* Admin access stays at the bottom as the final main-page section. */
+#admin { scroll-margin-top:20px; }
