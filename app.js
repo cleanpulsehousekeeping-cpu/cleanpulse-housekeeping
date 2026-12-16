@@ -175,6 +175,14 @@
     const host = $("plans");
     if (!host) return;
 
+    // Never expose service names, prices or booking options to signed-out visitors.
+    if (!currentUser) {
+      host.innerHTML = `<div class="plans-locked"><span class="lock-mark">⌑</span><strong>Members-only pricing</strong><p>Log in or create a CleanPulse account to unlock all service plans and prices.</p><a class="btn btn-primary" href="#customer">Login / Sign Up</a></div>`;
+      const bookingSelect = $("bookingPlan");
+      if (bookingSelect) bookingSelect.innerHTML = '<option value="">Log in to view plans</option>';
+      return;
+    }
+
     if (!plans.length) {
       host.innerHTML =
         '<p class="muted">No active plans are available right now. Please contact us.</p>';
@@ -451,6 +459,7 @@
     if (!currentUser) {
       show("customerAuthBox");
       show("adminLoginBox");
+      renderPlans();
       return;
     }
 
@@ -473,6 +482,7 @@
       hide("adminLoginBox");
       hide("customerAuthBox");
       show("customerDash");
+      await loadPlans();
       await loadCustomer();
     }
   }
