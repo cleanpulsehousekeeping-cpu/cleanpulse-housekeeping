@@ -1726,3 +1726,57 @@ body[data-lamp-theme] .brand-wordmark small {
   border:1px solid #d2fff8 !important;
   box-shadow:0 0 18px var(--beam-glow) !important;
 }
+
+
+/* Admin-selectable independent palettes for signed-out and signed-in experiences. */
+body[data-site-theme] { background-color:var(--cp-bg) !important; color:var(--cp-body) !important; }
+body[data-site-theme] .site-header { background:rgba(6,16,23,.96) !important; }
+body[data-site-theme] .hero h1,
+body[data-site-theme] .section-heading h2,
+body[data-site-theme] .plan-card h3,
+body[data-site-theme] .service-card h3,
+body[data-site-theme] .step-card h3,
+body[data-site-theme] .dashboard-heading h3 { color:var(--cp-heading) !important; }
+body[data-site-theme] .eyebrow,
+body[data-site-theme] .section-heading .eyebrow,
+body[data-site-theme] .plan-card .eyebrow { color:var(--cp-accent) !important; -webkit-text-fill-color:var(--cp-accent) !important; }
+body[data-site-theme] .hero-content > p,
+body[data-site-theme] .section-heading p,
+body[data-site-theme] .plan-card p,
+body[data-site-theme] .service-card p,
+body[data-site-theme] .step-card p,
+body[data-site-theme] .form-card label,
+body[data-site-theme] .rate,
+body[data-site-theme] .muted { color:var(--cp-body) !important; }
+body[data-site-theme] .brand-wordmark {
+  background:linear-gradient(100deg,var(--cp-logo-start),var(--cp-logo-end)) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important; color:transparent !important;
+}
+body[data-site-theme] .brand-wordmark small { color:var(--cp-accent-2) !important; -webkit-text-fill-color:var(--cp-accent-2) !important; }
+body[data-site-theme] .plan-card,
+body[data-site-theme] .service-card,
+body[data-site-theme] .step-card,
+body[data-site-theme] .form-card,
+body[data-site-theme] .dashboard-card {
+  background:var(--cp-panel) !important;
+  border-color:color-mix(in srgb,var(--cp-accent-2) 28%,transparent) !important;
+}
+body[data-site-theme] .plan-card .price {
+  display:inline-flex !important; align-items:center; justify-content:center;
+  min-width:132px; padding:14px 22px !important; border-radius:16px !important;
+  background:var(--cp-price-bg) !important; color:var(--cp-price-text) !important;
+  border:1px solid color-mix(in srgb,var(--cp-accent) 70%,white) !important;
+  box-shadow:0 8px 22px color-mix(in srgb,var(--cp-accent) 18%,transparent) !important;
+  font-weight:900 !important; letter-spacing:.2px;
+}
+body[data-site-theme] .plan-card .rate { color:var(--cp-accent) !important; font-weight:700; }
+body[data-site-theme] .btn-primary,
+body[data-site-theme] .btn.btn-primary {
+  color:var(--cp-price-text) !important;
+  background:linear-gradient(110deg,var(--cp-price-bg),var(--cp-accent)) !important;
+  border-color:var(--cp-accent) !important;
+}
+body[data-site-theme] .btn-outline { color:var(--cp-accent-2) !important; border-color:var(--cp-accent-2) !important; }
+.theme-settings-title { margin-top:28px; color:var(--cp-accent) !important; border-top:1px solid rgba(120,190,190,.22); padding-top:22px; }
+#themeBeforeLogin, #themeAfterLogin { width:100%; min-height:48px; margin:8px 0 18px; }
