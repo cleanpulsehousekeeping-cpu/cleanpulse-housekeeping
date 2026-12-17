@@ -96,17 +96,19 @@
             </div>
             <p class="member-about-note">Clean spaces. Trusted staff. Care you can count on.</p>
           </div>
-          <div class="member-mini-game" id="memberMiniGame" aria-label="CleanPulse mini game">
-            <div class="mini-game-top"><span class="eyebrow">CLEANPULSE MINI GAME</span><span class="mini-game-spark">✦</span></div>
-            <h3>Catch the CleanPulse Spark!</h3>
-            <p>Tap the glowing spark as many times as you can before the timer ends.</p>
-            <div class="mini-game-stats"><span>Score <strong id="sparkScore">0</strong></span><span>Time <strong id="sparkTime">15</strong>s</span></div>
-            <div class="spark-play-area" id="sparkPlayArea">
-              <button class="spark-target" id="sparkTarget" type="button" aria-label="Catch the glowing spark" disabled>✦</button>
-              <span class="spark-game-hint" id="sparkGameHint">Press Start to play</span>
+          <div class="member-mini-game" id="memberMiniGame" aria-label="CleanPulse game arcade">
+            <div class="mini-game-top"><span class="eyebrow">CLEANPULSE GAME ARCADE</span><span class="mini-game-spark">✦</span></div>
+            <h3>Choose Your Game</h3>
+            <p>Five quick games. Play, beat your best score and have fun!</p>
+            <div class="arcade-game-picker" role="group" aria-label="Choose a game">
+              <button type="button" class="arcade-game-choice active" data-game="bubble">🫧 Bubble Pop</button>
+              <button type="button" class="arcade-game-choice" data-game="clean">🧹 Cleaning Rush</button>
+              <button type="button" class="arcade-game-choice" data-game="memory">🧠 Memory Match</button>
+              <button type="button" class="arcade-game-choice" data-game="runner">⚡ Neon Runner</button>
+              <button type="button" class="arcade-game-choice" data-game="match">💎 Match 3</button>
             </div>
-            <button class="btn btn-primary mini-game-start" id="sparkStartBtn" type="button">Start Game</button>
-            <p class="mini-game-result" id="sparkGameResult" aria-live="polite">A little game while you explore CleanPulse.</p>
+            <div class="arcade-game-stage" id="arcadeGameStage" aria-live="polite"></div>
+            <p class="arcade-game-record" id="arcadeGameRecord">Your best scores stay on this device.</p>
           </div>
         </section>
       </div>
