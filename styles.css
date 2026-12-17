@@ -1925,3 +1925,19 @@ body[data-site-theme] .btn-outline { color:var(--cp-accent-2) !important; border
 .race-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .race-controls .btn{min-height:48px;touch-action:manipulation}
 @media(max-width:640px){.race-track{height:270px}.race-player,.race-obstacle{font-size:32px}.race-player{font-size:38px}}
+
+
+/* Referral sharing and top-down straight-ahead racing cars */
+.referral-panel{margin:16px 0;padding:15px;border:1px solid rgba(94,220,212,.32);border-radius:14px;background:rgba(9,28,38,.72);color:#e7f8f5}
+.referral-panel h4{margin:0 0 6px;color:#9df0e5}.referral-panel p{font-size:13px;line-height:1.5;color:#bad3d3}
+.referral-code-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.referral-code-row strong{font-size:21px;letter-spacing:3px;color:#ffe19a}
+.referral-status{margin-bottom:0}
+.race-car{position:absolute;z-index:2;width:34px;height:54px;transform:translateX(-50%);border-radius:11px 11px 8px 8px;background:linear-gradient(90deg,#b20f16,#fa4147 28%,#db2028 72%,#8c1016);border:2px solid #ffb3b3;box-shadow:0 4px 9px #0009}
+.race-car:before{content:"";position:absolute;left:5px;right:5px;top:9px;height:14px;border-radius:5px 5px 3px 3px;background:linear-gradient(#bfeeff,#467f9c);border:1px solid #d8f7ff}
+.race-car:after{content:"";position:absolute;left:4px;right:4px;bottom:5px;height:6px;border-radius:3px;background:#293944;box-shadow:-7px -30px 0 -1px #ffe99c,7px -30px 0 -1px #ffe99c}
+.race-player{bottom:16px;left:50%;top:auto}
+.race-obstacle{top:-55px;left:18%;background:linear-gradient(90deg,#9a7413,#f6c84d 28%,#df9f20 72%,#8b6410);border-color:#fff0ae}
+.race-obstacle:before{background:linear-gradient(#e2f8ff,#57849a)}
+.race-obstacle-two{left:82%;top:-180px;background:linear-gradient(90deg,#116d51,#28c48b 28%,#129b70 72%,#07543f);border-color:#a8ffe0}
+.race-obstacle-two:before{background:linear-gradient(#e2f8ff,#57849a)}
