@@ -148,7 +148,7 @@
   function setCustomerLoginDecoration(visible) {
     // The lamp belongs only to the login screen; the signed-in dashboard gets the mini game.
     document.querySelector(".login-heading")?.classList.toggle("hidden", !visible);
-    const loginLamp = document.querySelector("#customer > .container > .login-art");
+    const loginLamp = document.querySelector("#customer .login-layout > .login-art");
     loginLamp?.classList.toggle("hidden", !visible);
     $("memberMiniGame")?.classList.toggle("hidden", visible);
   }
