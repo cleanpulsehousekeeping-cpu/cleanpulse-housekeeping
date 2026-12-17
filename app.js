@@ -23,6 +23,8 @@
   let currentUser = null;
   let customerRewardWallet = { points_balance: 0, total_earned: 0 };
   let customerRewardDiscountCap = 10;
+  let customerWelcomeCoupon = null;
+  let customerHasBookings = false;
   let isAdmin = false;
   let plans = [];
   let adminCustomers = [];
@@ -640,6 +642,21 @@
     if (!host) return;
     if (error) { host.textContent = "Could not load bookings: " + error.message; return; }
     const rows = data || [];
+    customerHasBookings = rows.length > 0;
+    customerWelcomeCoupon = null;
+    if (!customerHasBookings) {
+      const { data: welcomeCoupon, error: welcomeCouponError } = await db.from("welcome_coupons")
+        .select("code, percent, max_discount, used_at, active, expires_at")
+        .eq("user_id", currentUser.id)
+        .like("code", "CP20-%")
+        .maybeSingle();
+      if (welcomeCouponError) console.warn("Welcome offer:", welcomeCouponError.message);
+      if (welcomeCoupon?.active && !welcomeCoupon.used_at &&
+          welcomeCoupon.expires_at && new Date(welcomeCoupon.expires_at).getTime() > Date.now()) {
+        customerWelcomeCoupon = welcomeCoupon;
+        if ($("couponCode")) $("couponCode").value = welcomeCoupon.code;
+      }
+    }
     host.innerHTML = rows.length ? rows.map((booking) => {
       const base = Number(booking.pricing_plans?.price || 0);
       const couponDiscount = Number(booking.discount_amount || 0);
@@ -702,14 +719,25 @@
     const usePoints = $("useRewardPoints")?.checked && eligiblePoints >= 500;
     const pointsToUse = usePoints ? eligiblePoints : 0;
     const rewardDiscount = pointsToUse / 100;
-    const finalAmount = Math.max(0, base - rewardDiscount);
+    const couponCode = $("couponCode")?.value.trim().toUpperCase() || "";
+    const offer = customerWelcomeCoupon &&
+      couponCode === String(customerWelcomeCoupon.code).toUpperCase() &&
+      !customerHasBookings &&
+      new Date(customerWelcomeCoupon.expires_at).getTime() > Date.now()
+        ? customerWelcomeCoupon : null;
+    const welcomeDiscount = offer
+      ? Math.min(base * Number(offer.percent || 20) / 100, Number(offer.max_discount || 100), base)
+      : 0;
+    const finalAmount = Math.max(0, base - rewardDiscount - welcomeDiscount);
     if ($("previewBase")) $("previewBase").textContent = plan ? money(base) : "Select a plan";
     if ($("previewReward")) $("previewReward").textContent = "−" + money(rewardDiscount);
     if ($("previewFinal")) $("previewFinal").textContent = plan ? money(finalAmount) : "—";
     const note = $("previewCouponNote");
-    if (note) note.textContent = $("couponCode")?.value.trim()
-      ? "Coupon code entered: its discount will be confirmed after validation when you submit. The estimate above does not include coupon savings."
-      : "Any coupon discount will be validated when you submit the booking. The estimate above includes service price and game points only.";
+    if (note) note.textContent = offer
+      ? "New account offer: 20% off (maximum ₹100). Valid until " + new Date(offer.expires_at).toLocaleDateString("en-IN") + ". Estimated offer saving: " + money(welcomeDiscount) + "."
+      : (couponCode
+        ? "This coupon is not currently eligible or could not be verified. Its discount is not included."
+        : "Your new-account 20% offer (maximum ₹100) will appear here when available. Game points are shown separately.");
     const hint = $("rewardUseHint");
     if (hint && $("useRewardPoints")?.checked && pointsBalance > 0 && eligiblePoints < 500) {
       hint.textContent = "At least 500 points (₹5) are required before you can redeem game points.";
