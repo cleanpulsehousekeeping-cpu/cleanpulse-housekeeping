@@ -625,6 +625,7 @@
     if ($("rewardRupeeBalance")) $("rewardRupeeBalance").textContent = "Worth " + money(points / 100);
     if ($("rewardTotalEarned")) $("rewardTotalEarned").textContent = Number(customerRewardWallet.total_earned || 0).toLocaleString("en-IN") + " total earned";
     if ($("rewardUseHint")) $("rewardUseHint").textContent = "Available discount: up to " + money(Math.min(discountCap, points / 100)) + " on this booking. Current limit: " + money(discountCap) + ". Each referred customer’s completed booking adds ₹10, up to ₹100.";
+    updateBookingBillPreview();
   }
 
   async function loadCustomer() {
@@ -795,6 +796,7 @@
 
     message("bookingMsg", "Your booking request was submitted successfully. " + (rewardPoints > 0 ? (rewardPoints + " game points used for " + money(rewardPoints / 100) + " off.") : ""));
     form.reset();
+    updateBookingBillPreview();
     await loadCustomer();
   }
 
