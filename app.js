@@ -615,10 +615,12 @@
     if (error) { console.warn("Reward wallet is not ready:", error.message); return; }
     customerRewardWallet = data || { points_balance: 0, total_earned: 0 };
     const points = Number(customerRewardWallet.points_balance || 0);
+    const { data: capData, error: capError } = await db.rpc("cp_get_my_reward_discount_cap");
+    const discountCap = capError ? 10 : Math.max(10, Math.min(100, Number(capData || 10)));
     if ($("rewardPointsBalance")) $("rewardPointsBalance").textContent = points.toLocaleString("en-IN") + " Points";
     if ($("rewardRupeeBalance")) $("rewardRupeeBalance").textContent = "Worth " + money(points / 100);
     if ($("rewardTotalEarned")) $("rewardTotalEarned").textContent = Number(customerRewardWallet.total_earned || 0).toLocaleString("en-IN") + " total earned";
-    if ($("rewardUseHint")) $("rewardUseHint").textContent = "Available discount: up to " + money(Math.min(100, points / 100)) + " on this booking.";
+    if ($("rewardUseHint")) $("rewardUseHint").textContent = "Available discount: up to " + money(Math.min(discountCap, points / 100)) + " on this booking. Current limit: " + money(discountCap) + ". Each referred customer’s completed booking adds ₹10, up to ₹100.";
   }
 
   async function loadCustomer() {
@@ -672,7 +674,7 @@
         }
       });
     }
-    if ($("referralStatus")) $("referralStatus").textContent = "Friend signs up using this link and logs in = you earn ₹10 once.";
+    if ($("referralStatus")) $("referralStatus").textContent = "You earn +₹10 discount limit only after your referred friend completes a booking. Starts at ₹10; maximum ₹100.";
   }
 
   async function submitBooking(event) {
@@ -722,8 +724,11 @@
 
     message("bookingMsg", "Submitting your booking...");
 
+    const { data: capData, error: capError } = await db.rpc("cp_get_my_reward_discount_cap");
+    if (capError) { message("bookingMsg", "Could not check your reward discount limit: " + capError.message, true); return; }
+    const currentCap = Math.max(10, Math.min(100, Number(capData || 10)));
     const rewardPoints = $("useRewardPoints")?.checked
-      ? Math.min(10000, Number(customerRewardWallet.points_balance || 0))
+      ? Math.min(currentCap * 100, Number(customerRewardWallet.points_balance || 0))
       : 0;
     const { error } = await db.rpc("cp_create_booking_with_rewards", {
       p_plan_id: planId,
@@ -937,7 +942,7 @@
         <th>Address</th>
         <th>Status</th>
         <th>Date</th>
-        <th>Amount</th>
+        <th>Discount</th><th>Final Bill</th>
       </tr>
       ` + rows.map((booking) => {
         const customer = customerById.get(String(booking.customer_id));
@@ -963,7 +968,7 @@
               <button type="button" class="btn btn-primary" data-save-booking="${escapeHTML(booking.id)}">Save</button>
             </td>
             <td>${escapeHTML(booking.start_date || "To be confirmed")}</td>
-            <td>${money(booking.final_amount)}</td>
+            <td>${money(booking.discount_amount || 0)}</td><td><strong>${money(booking.final_amount)}</strong></td>
           </tr>
         `;
       }).join("");
