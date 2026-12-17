@@ -1204,34 +1204,69 @@
 
 
 
-  /* Customer-only Match 3 rewards game. */
+  /* Customer-only Bubble Shooter rewards game: fixed 10 points per completed win. */
   (() => {
     const hub = $("memberMiniGame"), stage = $("arcadeGameStage");
     if (!hub || !stage || hub.dataset.arcadeReady === "yes") return;
     hub.dataset.arcadeReady = "yes";
-    let best = 0;
-    try { best = Number(localStorage.getItem("cpMatch3Best") || 0); } catch (_) {}
     const record = $("arcadeGameRecord");
-    if (record) record.textContent = "Best score: " + best + " · 100 game points = ₹1";
-    stage.innerHTML = '<div class="arcade-instructions">Swap neighbouring gems and match 3 or more. Every 100 game points earn 100 reward points = ₹1. Finish the round to claim your points.</div><div class="arcade-stats">Score <b id="gScore">0</b></div><div class="match3-grid" id="match3Grid"></div><button type="button" class="btn btn-primary arcade-start" id="arcadeStart">Start Match 3</button><button type="button" class="btn btn-secondary arcade-finish hidden" id="arcadeFinish">Finish & Claim Points</button><p class="arcade-feedback" id="arcadeFeedback">Ready when you are!</p>';
-    const feedback = (s, bad=false) => { const el=$("arcadeFeedback"); if(el){el.textContent=s;el.classList.toggle("is-error",bad);} };
-    $("arcadeStart").onclick = async () => {
-      if (!db || !currentUser || isAdmin) { feedback("Please sign in with your customer account to earn points.", true); return; }
-      const start = await db.rpc("cp_start_match3_round");
-      if (start.error) { feedback("Rewards setup is not active yet. Please try again later.", true); return; }
-      const sessionId = start.data;
-      let score=0, first=null, finished=false;
-      const grid=$("match3Grid"), gems=["💎","🔷","🟣","🟢","🟡","🔴"];
-      let cells=Array.from({length:36},()=>gems[Math.floor(Math.random()*gems.length)]);
-      const findMatches=()=>{const set=new Set();for(let r=0;r<6;r++)for(let c=0;c<6;c++){const i=r*6+c;if(c<4&&cells[i]===cells[i+1]&&cells[i]===cells[i+2]){let n=c;while(n<6&&cells[r*6+n]===cells[i])set.add(r*6+n++);}if(r<4&&cells[i]===cells[i+6]&&cells[i]===cells[i+12]){let n=r;while(n<6&&cells[n*6+c]===cells[i])set.add(n++*6+c);}}return set;};
-      const resolve=()=>{const m=findMatches();if(!m.size)return false;score+=m.size*10;$("gScore").textContent=score;m.forEach(i=>cells[i]=null);for(let c=0;c<6;c++){const col=[];for(let r=5;r>=0;r--)if(cells[r*6+c])col.push(cells[r*6+c]);while(col.length<6)col.push(gems[Math.floor(Math.random()*gems.length)]);for(let r=5;r>=0;r--)cells[r*6+c]=col[5-r];}return true;};
-      const draw=()=>{grid.innerHTML="";cells.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="match-gem";b.textContent=v;b.disabled=finished;if(first===i)b.classList.add("selected");b.onclick=()=>tap(i);grid.appendChild(b);});};
-      const tap=(i)=>{if(finished)return;if(first===null){first=i;draw();return;}if(first===i){first=null;draw();return;}const adjacent=Math.abs(first-i)===6||(Math.floor(first/6)===Math.floor(i/6)&&Math.abs(first-i)===1);if(!adjacent){first=i;draw();return;}const from=first;[cells[from],cells[i]]=[cells[i],cells[from]];first=null;if(!resolve())[cells[from],cells[i]]=[cells[i],cells[from]];while(resolve()){}draw();};
-      while(resolve()){} draw();
-      $("arcadeStart").classList.add("hidden");$("arcadeFinish").classList.remove("hidden");
-      feedback("Game started! Match gems, then finish to claim your points.");
-      $("arcadeFinish").onclick=async()=>{if(finished)return;finished=true;draw();$("arcadeFinish").disabled=true;const result=await db.rpc("cp_finish_match3_round",{p_session_id:sessionId,p_score:Math.min(score,10000)});if(result.error){feedback("Could not credit points: "+result.error.message,true);$("arcadeFinish").disabled=false;finished=false;draw();return;}const earned=Number(result.data||0);feedback("You earned "+earned+" reward points ("+money(earned/100)+")!");try{best=Math.max(best,score);localStorage.setItem("cpMatch3Best",String(best));}catch(_){}if(record)record.textContent="Best score: "+best+" · 100 game points = ₹1";await loadRewardWallet();$("arcadeStart").textContent="Play Again";$("arcadeStart").classList.remove("hidden");$("arcadeFinish").classList.add("hidden");$("arcadeFinish").disabled=false;};
+    if (record) record.textContent = "Each completed win earns 10 reward points · 100 points = ₹1";
+    stage.innerHTML = '<div class="arcade-instructions">Tap a column to aim, then tap Shoot. Match 3 or more connected bubbles of the same colour. Clear every bubble to win 10 reward points.</div><div class="arcade-stats">Bubbles left <b id="bubbleLeft">0</b> <span> · Next </span><b id="bubbleNext">🔴</b></div><div class="bubble-shooter-board" id="bubbleShooterBoard" aria-label="Bubble shooter board"></div><div class="bubble-shooter-controls"><span id="bubbleAimText">Aim: column 4</span><button type="button" class="btn btn-primary" id="bubbleShoot">Shoot</button></div><button type="button" class="btn btn-outline arcade-start" id="arcadeStart">Start Bubble Shooter</button><p class="arcade-feedback" id="arcadeFeedback">Ready when you are!</p>';
+    const colors = ["🔴","🟡","🔵","🟢","🟣"];
+    const boardEl=$("bubbleShooterBoard"), feedback=(s,bad=false)=>{const e=$("arcadeFeedback");if(e){e.textContent=s;e.classList.toggle("is-error",bad);}};
+    let board=[], next="", aim=3, active=false, busy=false;
+    const rows=6, cols=7;
+    const randomColor=()=>colors[Math.floor(Math.random()*colors.length)];
+    const neighbors=(r,c)=>[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&y<rows&&x>=0&&x<cols);
+    const countBubbles=()=>board.flat().filter(Boolean).length;
+    const draw=()=>{
+      boardEl.innerHTML="";
+      board.forEach((line,r)=>line.forEach((color,c)=>{
+        const cell=document.createElement("button");cell.type="button";cell.className="bubble-cell"+(color?" filled":" empty");cell.textContent=color||"";
+        cell.disabled=!active||busy;cell.setAttribute("aria-label",color?("Row "+(r+1)+", column "+(c+1)+", "+color):("Empty row "+(r+1)+", column "+(c+1)));
+        cell.addEventListener("click",()=>{aim=c;$("bubbleAimText").textContent="Aim: column "+(aim+1);draw();});
+        boardEl.appendChild(cell);
+      }));
+      $("bubbleLeft").textContent=countBubbles();
+      $("bubbleNext").textContent=next||"—";
+      $("bubbleAimText").textContent="Aim: column "+(aim+1);
     };
+    const connected=(sr,sc,color)=>{
+      const stack=[[sr,sc]], seen=new Set([sr+","+sc]), found=[];
+      while(stack.length){const [r,c]=stack.pop();found.push([r,c]);for(const [y,x] of neighbors(r,c)){const k=y+","+x;if(!seen.has(k)&&board[y][x]===color){seen.add(k);stack.push([y,x]);}}}
+      return found;
+    };
+    const startGame=()=>{
+      board=Array.from({length:rows},(_,r)=>Array.from({length:cols},()=>r<4?randomColor():null));
+      next=randomColor();aim=3;active=true;busy=false;$("arcadeStart").classList.add("hidden");$("bubbleShoot").disabled=false;
+      draw();feedback("Game started! Clear all bubbles to win.");
+    };
+    $("arcadeStart").addEventListener("click",startGame);
+    $("bubbleShoot").addEventListener("click",async()=>{
+      if(!active||busy)return;
+      busy=true;$("bubbleShoot").disabled=true;
+      let row=-1;for(let r=rows-1;r>=0;r--){if(!board[r][aim]){row=r;break;}}
+      if(row<0){busy=false;active=false;feedback("That column is full. Start a new game to try again.",true);$("arcadeStart").textContent="Try Again";$("arcadeStart").classList.remove("hidden");draw();return;}
+      const shot=next;board[row][aim]=shot;
+      const group=connected(row,aim,shot);
+      if(group.length>=3){group.forEach(([r,c])=>board[r][c]=null);}
+      next=randomColor();
+      if(countBubbles()===0){
+        draw();active=false;feedback("You cleared the board! Claiming 10 reward points…");
+        const session=await db.rpc("cp_start_match3_round");
+        if(session.error){busy=false;feedback("Win completed, but reward session failed: "+session.error.message,true);$("arcadeStart").textContent="Play Again";$("arcadeStart").classList.remove("hidden");return;}
+        const result=await db.rpc("cp_finish_match3_round",{p_session_id:session.data,p_score:10});
+        if(result.error){busy=false;feedback("Reward could not be credited: "+result.error.message,true);$("arcadeStart").textContent="Play Again";$("arcadeStart").classList.remove("hidden");return;}
+        feedback("You won! +10 reward points (₹0.10).");await loadRewardWallet();
+        $("arcadeStart").textContent="Play Again";$("arcadeStart").classList.remove("hidden");busy=false;return;
+      }
+      if(row===0&&group.length<3&&countBubbles()>=rows*cols-1){
+        active=false;feedback("Board is full. Start a new game!",true);$("arcadeStart").textContent="Try Again";$("arcadeStart").classList.remove("hidden");
+      }else feedback(group.length>=3?"Nice shot! Bubble group cleared.":"Keep shooting and match 3 colours.");
+      busy=false;draw();$("bubbleShoot").disabled=!active;
+    });
+    if (!db || !currentUser || isAdmin) feedback("Log in with your customer account to play and earn points.",true);
+    draw();
   })();
 
   /* Interactive lamp pull-cord: each pull toggles the lamp and cycles the site accent. */
