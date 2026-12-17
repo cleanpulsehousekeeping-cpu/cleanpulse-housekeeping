@@ -1856,3 +1856,34 @@ body[data-site-theme] .btn-outline { color:var(--cp-accent-2) !important; border
 .mini-game-start { width:100%; }
 .member-mini-game .mini-game-result { min-height:24px; text-align:center; font-size:13px; }
 @media(max-width:700px){ .member-mini-game{min-height:340px;padding:20px}.spark-play-area{height:160px} }
+
+
+/* ===== Customer Game Arcade: five responsive, playable mini-games ===== */
+.arcade-game-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.arcade-game-choice{border:1px solid rgba(100,225,220,.28);border-radius:12px;padding:11px 9px;background:#10232d;color:#d9eeed;font-weight:750;font-size:13px;cursor:pointer}
+.arcade-game-choice.active{background:linear-gradient(120deg,#164b59,#234b87);border-color:#75eee4;color:#fff;box-shadow:0 0 16px rgba(62,218,211,.18)}
+.arcade-game-stage{display:grid;gap:12px;min-width:0}
+.arcade-instructions{color:#c2d7d8;font-size:14px;line-height:1.55}
+.arcade-stats{color:#a9c9c9;font-size:14px}.arcade-stats b{color:#ffe29a;font-size:21px}
+.arcade-start{width:100%}.arcade-feedback,.arcade-game-record{margin:0;text-align:center;color:#9db9bd;font-size:13px;min-height:20px}
+.bubble-field,.clean-room,.runner-track{height:220px;position:relative;overflow:hidden;border:1px solid rgba(99,220,220,.25);border-radius:18px;background:radial-gradient(circle at 50% 35%,#183e52,#08151e 78%)}
+.game-placeholder{position:absolute;inset:45% 0;text-align:center;color:#9ab8c0}
+.pop-bubble{position:absolute;width:42px;height:42px;border:2px solid rgba(255,255,255,.75);border-radius:50%;color:transparent;background:hsla(var(--bubble-hue),85%,60%,.72);box-shadow:inset -5px -5px 12px #07131b,0 0 16px hsla(var(--bubble-hue),95%,65%,.7);cursor:pointer;animation:bubbleFloat 1.8s ease-in-out infinite alternate}
+@keyframes bubbleFloat{to{transform:translateY(-9px) scale(1.08)}}
+.clean-room{background:linear-gradient(160deg,#1a3440,#0b1821)}
+.room-label{position:absolute;top:10px;left:14px;color:#8cebe1;font-size:10px;letter-spacing:2px;font-weight:800}
+.clean-dirt{position:absolute;width:42px;height:42px;border:1px solid #5acfc6;border-radius:13px;background:#102b35;font-size:22px;cursor:pointer}
+.clean-dirt.cleaned{opacity:.4;transform:scale(.7)}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.memory-card{aspect-ratio:1;border:1px solid #4e9a9c;border-radius:12px;background:linear-gradient(145deg,#174451,#14223b);color:#fff;font-size:clamp(20px,6vw,30px);font-weight:800;cursor:pointer}
+.memory-card.flipped,.memory-card.matched{background:#d4fff4;color:#12333b;border-color:#a4fff0}
+.runner-track{height:190px;background:linear-gradient(#0a1524,#152a44)}
+.runner-player{position:absolute;left:12%;bottom:24px;font-size:38px;transition:bottom .16s}
+.runner-player.jumping{bottom:105px;filter:drop-shadow(0 0 12px #56e9ff)}
+.runner-obstacle{position:absolute;left:90%;bottom:22px;color:#ff70c7;font-size:38px;text-shadow:0 0 14px #f45ab9}
+.runner-distance{position:absolute;right:12px;top:10px;color:#8feaff;font-size:11px;letter-spacing:2px}
+.runner-jump{width:100%;margin-top:0}
+.match3-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.match-gem{aspect-ratio:1;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:#142c3b;font-size:clamp(17px,5vw,25px);cursor:pointer}
+.match-gem.selected{outline:2px solid #ffe08a;background:#31556a;transform:scale(.94)}
+@media(max-width:640px){.arcade-game-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.bubble-field,.clean-room{height:190px}.member-mini-game{padding:18px 14px}}
