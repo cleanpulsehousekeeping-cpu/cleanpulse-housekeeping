@@ -146,9 +146,11 @@
   }
 
   function setCustomerLoginDecoration(visible) {
-    // Keep the interactive lamp visible for customers even after login.
+    // The lamp belongs only to the login screen; the signed-in dashboard gets the mini game.
     document.querySelector(".login-heading")?.classList.toggle("hidden", !visible);
-    document.querySelector(".login-art")?.classList.remove("hidden");
+    const loginLamp = document.querySelector("#customer > .container > .login-art");
+    loginLamp?.classList.toggle("hidden", !visible);
+    $("memberMiniGame")?.classList.toggle("hidden", visible);
   }
 
   async function loadSettings() {
@@ -1201,6 +1203,65 @@
   $("menuToggle")?.addEventListener("click", () => $("mainNav")?.classList.toggle("open"));
   if ($("year")) $("year").textContent = new Date().getFullYear();
 
+
+
+  /* Customer-only mini game: catch the moving CleanPulse spark for 15 seconds. */
+  (() => {
+    const area = $("sparkPlayArea");
+    const target = $("sparkTarget");
+    const start = $("sparkStartBtn");
+    const scoreEl = $("sparkScore");
+    const timeEl = $("sparkTime");
+    const hint = $("sparkGameHint");
+    const result = $("sparkGameResult");
+    if (!area || !target || !start) return;
+    let score = 0;
+    let timeLeft = 15;
+    let timer = null;
+    let playing = false;
+    function moveSpark() {
+      const maxX = Math.max(0, area.clientWidth - target.offsetWidth - 12);
+      const maxY = Math.max(0, area.clientHeight - target.offsetHeight - 12);
+      target.style.left = (8 + Math.random() * Math.max(0, maxX - 8)) + "px";
+      target.style.top = (8 + Math.random() * Math.max(0, maxY - 8)) + "px";
+    }
+    function finishGame() {
+      playing = false;
+      clearInterval(timer);
+      timer = null;
+      target.disabled = true;
+      start.disabled = false;
+      start.textContent = "Play Again";
+      hint.textContent = "Time is up!";
+      result.textContent = "Great effort! You caught " + score + " spark" + (score === 1 ? "" : "s") + ".";
+    }
+    start.addEventListener("click", () => {
+      clearInterval(timer);
+      score = 0;
+      timeLeft = 15;
+      playing = true;
+      scoreEl.textContent = "0";
+      timeEl.textContent = "15";
+      result.textContent = "Go! Catch the glowing spark.";
+      hint.textContent = "Tap the spark!";
+      target.disabled = false;
+      start.disabled = true;
+      start.textContent = "Game Running";
+      moveSpark();
+      timer = setInterval(() => {
+        timeLeft -= 1;
+        timeEl.textContent = String(timeLeft);
+        if (timeLeft <= 0) finishGame();
+      }, 1000);
+    });
+    target.addEventListener("click", () => {
+      if (!playing) return;
+      score += 1;
+      scoreEl.textContent = String(score);
+      moveSpark();
+    });
+    window.addEventListener("resize", () => { if (playing) moveSpark(); });
+  })();
 
   /* Interactive lamp pull-cord: each pull toggles the lamp and cycles the site accent. */
   const lampThemes = ["teal", "blue", "violet"];
