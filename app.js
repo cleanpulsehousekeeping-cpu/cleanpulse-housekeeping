@@ -642,6 +642,37 @@
       (Number(booking.reward_discount_amount || 0) > 0 ? '<p class="reward-applied">Game reward used: ' + money(booking.reward_discount_amount) + ' (' + Number(booking.reward_points_used || 0) + ' points)</p>' : '') +
       '</article>').join("") : "<p>No bookings yet.</p>";
     await loadRewardWallet();
+    await loadReferralCode();
+  }
+
+  async function loadReferralCode() {
+    if (!db || !currentUser || isAdmin) return;
+    const { data, error } = await db.rpc("cp_get_my_referral_code");
+    if (error) {
+      if ($("referralStatus")) $("referralStatus").textContent = "Referral feature needs the updated rewards SQL.";
+      console.warn("Referral code:", error.message);
+      return;
+    }
+    const code = String(data || "");
+    if ($("myReferralCode")) $("myReferralCode").textContent = code;
+    const link = window.location.origin + window.location.pathname + "?ref=" + encodeURIComponent(code) + "#customer";
+    const button = $("shareReferralBtn");
+    if (button && button.dataset.ready !== "yes") {
+      button.dataset.ready = "yes";
+      button.addEventListener("click", async () => {
+        const invite = "Join CleanPulse Housekeeping with my referral code " + code + ": " + link;
+        try {
+          if (navigator.share) await navigator.share({ title: "CleanPulse referral", text: invite, url: link });
+          else { await navigator.clipboard.writeText(invite); notify("Referral link copied."); }
+        } catch (e) {
+          if (e?.name !== "AbortError") {
+            try { await navigator.clipboard.writeText(invite); notify("Referral link copied."); }
+            catch (_) { notify("Share this link: " + link); }
+          }
+        }
+      });
+    }
+    if ($("referralStatus")) $("referralStatus").textContent = "Friend signs up using this link and logs in = you earn ₹10 once.";
   }
 
   async function submitBooking(event) {
