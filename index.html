@@ -86,6 +86,52 @@
           <p class="loading-text">Your bookings will appear here.</p>
         </div>
 
+  <section class="section section-soft hidden" id="booking">
+    <div class="container narrow">
+      <div class="section-heading">
+        <span class="eyebrow">GET STARTED</span>
+        <h2>Book a Housekeeping Service</h2>
+        <p>Please log in before submitting a booking.</p>
+      </div>
+
+      <form id="bookingForm" class="form-card">
+        <label for="bookingPlan">Select Plan</label>
+        <select id="bookingPlan" name="plan_id" required></select>
+
+        <label for="propertyType">Service Location Type</label>
+        <select id="propertyType" name="property_type" required>
+          <option value="Home">Home</option>
+          <option value="Office">Office</option>
+          <option value="Shop">Shop</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="startDate">Preferred Start Date</label>
+        <input id="startDate" name="start_date" type="date" required>
+
+        <label for="bookingPhone">Customer Phone Number</label>
+        <input id="bookingPhone" name="customerPhone" type="tel" inputmode="tel"
+          autocomplete="tel" placeholder="Enter 10-digit mobile number"
+          minlength="10" maxlength="15" required>
+
+        <label for="bookingAddress">Full Address</label>
+        <textarea id="bookingAddress" name="address" rows="3" required></textarea>
+
+        <label for="bookingNotes">Additional Details</label>
+        <textarea id="bookingNotes" name="notes" rows="3" placeholder="Timing, number of staff, requirements..."></textarea>
+
+        <label for="couponCode">Welcome Coupon (Optional)</label>
+        <input id="couponCode" name="coupon_code" type="text" placeholder="Enter coupon code">
+
+        <label class="reward-use-option"><input type="checkbox" id="useRewardPoints" checked> Use my game points (up to your current limit off; starts at ₹10, max ₹100)</label>
+        <p class="reward-use-hint" id="rewardUseHint">Your available game-point discount will appear here.</p>
+
+        <button class="btn btn-primary btn-full" type="submit">Submit Booking</button>
+        <p class="form-message" id="bookingMsg" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
         <section class="member-welcome-content" aria-label="About CleanPulse Housekeeping">
           <div class="member-about-copy">
             <span class="eyebrow">CLEANPULSE HOUSEKEEPING SERVICES</span>
@@ -205,51 +251,7 @@
     </div>
   </section>
 
-  <section class="section section-soft hidden" id="booking">
-    <div class="container narrow">
-      <div class="section-heading">
-        <span class="eyebrow">GET STARTED</span>
-        <h2>Book a Housekeeping Service</h2>
-        <p>Please log in before submitting a booking.</p>
-      </div>
 
-      <form id="bookingForm" class="form-card">
-        <label for="bookingPlan">Select Plan</label>
-        <select id="bookingPlan" name="plan_id" required></select>
-
-        <label for="propertyType">Service Location Type</label>
-        <select id="propertyType" name="property_type" required>
-          <option value="Home">Home</option>
-          <option value="Office">Office</option>
-          <option value="Shop">Shop</option>
-          <option value="Other">Other</option>
-        </select>
-
-        <label for="startDate">Preferred Start Date</label>
-        <input id="startDate" name="start_date" type="date" required>
-
-        <label for="bookingPhone">Customer Phone Number</label>
-        <input id="bookingPhone" name="customerPhone" type="tel" inputmode="tel"
-          autocomplete="tel" placeholder="Enter 10-digit mobile number"
-          minlength="10" maxlength="15" required>
-
-        <label for="bookingAddress">Full Address</label>
-        <textarea id="bookingAddress" name="address" rows="3" required></textarea>
-
-        <label for="bookingNotes">Additional Details</label>
-        <textarea id="bookingNotes" name="notes" rows="3" placeholder="Timing, number of staff, requirements..."></textarea>
-
-        <label for="couponCode">Welcome Coupon (Optional)</label>
-        <input id="couponCode" name="coupon_code" type="text" placeholder="Enter coupon code">
-
-        <label class="reward-use-option"><input type="checkbox" id="useRewardPoints" checked> Use my game points (up to your current limit off; starts at ₹10, max ₹100)</label>
-        <p class="reward-use-hint" id="rewardUseHint">Your available game-point discount will appear here.</p>
-
-        <button class="btn btn-primary btn-full" type="submit">Submit Booking</button>
-        <p class="form-message" id="bookingMsg" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
 
   
 
