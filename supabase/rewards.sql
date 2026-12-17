@@ -88,9 +88,15 @@ declare
   v_booking_id uuid;
   v_points integer := coalesce(p_reward_points, 0);
   v_discount numeric(10,2);
+  v_discount_cap numeric(10,2);
 begin
   if v_user is null then raise exception 'Login required.'; end if;
-  if v_points < 0 or v_points > 10000 then raise exception 'You can use up to 10,000 game points (₹100) per booking.'; end if;
+  select least(100, 10 + 10 * count(*))::numeric(10,2)
+    into v_discount_cap from public.cp_referrals
+    where referrer_user_id = v_user and completed_at is not null;
+  if v_points < 0 or v_points > (v_discount_cap * 100)::integer then
+    raise exception 'Your current referral discount limit is ₹%.', v_discount_cap;
+  end if;
   insert into public.customer_reward_wallets(user_id) values (v_user) on conflict (user_id) do nothing;
   select points_balance into v_balance from public.customer_reward_wallets where user_id = v_user for update;
   if v_balance < v_points then raise exception 'Not enough reward points. Refresh your wallet and try again.'; end if;
@@ -151,9 +157,11 @@ create table if not exists public.cp_referrals (
   referred_user_id uuid primary key references auth.users(id) on delete cascade,
   referrer_user_id uuid not null references auth.users(id) on delete cascade,
   reward_points integer not null default 1000 check (reward_points = 1000),
+  completed_at timestamptz,
   created_at timestamptz not null default now(),
   check (referred_user_id <> referrer_user_id)
 );
+alter table public.cp_referrals add column if not exists completed_at timestamptz;
 alter table public.cp_referral_codes enable row level security;
 alter table public.cp_referrals enable row level security;
 drop policy if exists "Customers read own referral code" on public.cp_referral_codes;
@@ -193,29 +201,48 @@ $$;
 create or replace function public.cp_claim_referral(p_referral_code text)
 returns boolean language plpgsql security definer set search_path = public
 as $$
-declare
-  v_user uuid := auth.uid();
-  v_referrer uuid;
+declare v_user uuid := auth.uid(); v_referrer uuid;
 begin
   if v_user is null then raise exception 'Login required.'; end if;
   if nullif(trim(p_referral_code), '') is null then return false; end if;
-  select user_id into v_referrer from public.cp_referral_codes
-    where code = upper(trim(p_referral_code));
+  select user_id into v_referrer from public.cp_referral_codes where code = upper(trim(p_referral_code));
   if v_referrer is null or v_referrer = v_user then return false; end if;
   insert into public.cp_referrals(referred_user_id, referrer_user_id, reward_points)
-    values (v_user, v_referrer, 1000)
-    on conflict (referred_user_id) do nothing;
-  if not found then return false; end if;
-  insert into public.customer_reward_wallets(user_id, points_balance, total_earned)
-    values (v_referrer, 1000, 1000)
-    on conflict (user_id) do update
-      set points_balance = public.customer_reward_wallets.points_balance + 1000,
-          total_earned = public.customer_reward_wallets.total_earned + 1000,
-          updated_at = now();
-  insert into public.customer_reward_transactions(user_id, points, transaction_type, note)
-    values (v_referrer, 1000, 'earned', 'Referral reward for a new customer signup');
-  return true;
+    values (v_user, v_referrer, 1000) on conflict (referred_user_id) do nothing;
+  return found;
 end;
 $$;
+
+create or replace function public.cp_get_my_reward_discount_cap()
+returns numeric language plpgsql security definer set search_path = public
+as $$
+declare v_user uuid := auth.uid(); v_count integer;
+begin
+  if v_user is null then raise exception 'Login required.'; end if;
+  select count(*)::integer into v_count from public.cp_referrals
+    where referrer_user_id = v_user and completed_at is not null;
+  return least(100, 10 + (v_count * 10))::numeric(10,2);
+end;
+$$;
+
+create or replace function public.cp_mark_referral_booking_completed()
+returns trigger language plpgsql security definer set search_path = public
+as $$
+begin
+  if new.status = 'Completed' and old.status is distinct from new.status then
+    update public.cp_referrals
+      set completed_at = now()
+      where referred_user_id = new.customer_id and completed_at is null;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists cp_mark_referral_booking_completed on public.bookings;
+create trigger cp_mark_referral_booking_completed
+  after update of status on public.bookings
+  for each row execute function public.cp_mark_referral_booking_completed();
+
 grant execute on function public.cp_get_my_referral_code() to authenticated;
 grant execute on function public.cp_claim_referral(text) to authenticated;
+
+grant execute on function public.cp_get_my_reward_discount_cap() to authenticated;
