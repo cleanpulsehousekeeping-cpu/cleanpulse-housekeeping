@@ -21,6 +21,7 @@
     : null;
 
   let currentUser = null;
+  let customerRewardWallet = { points_balance: 0, total_earned: 0 };
   let isAdmin = false;
   let plans = [];
   let adminCustomers = [];
@@ -602,46 +603,40 @@
      CUSTOMER DASHBOARD / BOOKINGS
      ========================================= */
 
+  async function loadRewardWallet() {
+    if (!db || !currentUser || isAdmin) return;
+    const { data, error } = await db.from("customer_reward_wallets")
+      .select("points_balance,total_earned").eq("user_id", currentUser.id).maybeSingle();
+    if (error) { console.warn("Reward wallet is not ready:", error.message); return; }
+    customerRewardWallet = data || { points_balance: 0, total_earned: 0 };
+    const points = Number(customerRewardWallet.points_balance || 0);
+    if ($("rewardPointsBalance")) $("rewardPointsBalance").textContent = points.toLocaleString("en-IN") + " Points";
+    if ($("rewardRupeeBalance")) $("rewardRupeeBalance").textContent = "Worth " + money(points / 100);
+    if ($("rewardTotalEarned")) $("rewardTotalEarned").textContent = Number(customerRewardWallet.total_earned || 0).toLocaleString("en-IN") + " total earned";
+    if ($("rewardUseHint")) $("rewardUseHint").textContent = "Available discount: up to " + money(Math.min(10, points / 100)) + " on this booking.";
+  }
+
   async function loadCustomer() {
     if (!db || !currentUser) return;
-
-    const name =
-      currentUser.user_metadata?.full_name ||
-      currentUser.user_metadata?.name ||
-      currentUser.email ||
-      "Customer";
-
-    if ($("customerWelcome")) {
-      $("customerWelcome").textContent = "Welcome, " + name;
-    }
-
-    const { data, error } = await db
-      .from("bookings")
+    const name = currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || currentUser.email || "Customer";
+    if ($("customerWelcome")) $("customerWelcome").textContent = "Welcome, " + name;
+    const { data, error } = await db.from("bookings")
       .select("*, pricing_plans(name)")
       .eq("customer_id", currentUser.id)
       .order("created_at", { ascending: false });
-
     const host = $("customerBookings");
     if (!host) return;
-
-    if (error) {
-      host.textContent = "Could not load bookings: " + error.message;
-      return;
-    }
-
+    if (error) { host.textContent = "Could not load bookings: " + error.message; return; }
     const rows = data || [];
-
-    host.innerHTML = rows.length
-      ? rows.map((booking) => `
-          <article class="history-item">
-            <b>${escapeHTML(booking.pricing_plans?.name || "Housekeeping service")}</b>
-            <span class="badge">${escapeHTML(booking.status || "Pending")}</span>
-            <p>${escapeHTML(booking.address || "")}</p>
-            <p>Date: ${escapeHTML(booking.start_date || "To be confirmed")}</p>
-            <p>Estimated amount: ${money(booking.final_amount)}</p>
-          </article>
-        `).join("")
-      : "<p>No bookings yet.</p>";
+    host.innerHTML = rows.length ? rows.map((booking) =>
+      '<article class="history-item"><b>' + escapeHTML(booking.pricing_plans?.name || "Housekeeping service") +
+      '</b><span class="badge">' + escapeHTML(booking.status || "Pending") +
+      '</span><p>' + escapeHTML(booking.address || "") +
+      '</p><p>Date: ' + escapeHTML(booking.start_date || "To be confirmed") +
+      '</p><p>Estimated amount: ' + money(booking.final_amount) + '</p>' +
+      (Number(booking.reward_discount_amount || 0) > 0 ? '<p class="reward-applied">Game reward used: ' + money(booking.reward_discount_amount) + ' (' + Number(booking.reward_points_used || 0) + ' points)</p>' : '') +
+      '</article>').join("") : "<p>No bookings yet.</p>";
+    await loadRewardWallet();
   }
 
   async function submitBooking(event) {
@@ -691,13 +686,17 @@
 
     message("bookingMsg", "Submitting your booking...");
 
-    const { error } = await db.rpc("create_customer_booking", {
+    const rewardPoints = $("useRewardPoints")?.checked
+      ? Math.min(1000, Number(customerRewardWallet.points_balance || 0))
+      : 0;
+    const { error } = await db.rpc("cp_create_booking_with_rewards", {
       p_plan_id: planId,
       p_property_type: propertyType,
       p_start_date: startDate || null,
       p_address: address,
       p_notes: notes,
-      p_coupon_code: couponCode || null
+      p_coupon_code: couponCode || null,
+      p_reward_points: rewardPoints
     });
 
     if (error) {
@@ -714,7 +713,7 @@
       return;
     }
 
-    message("bookingMsg", "Your booking request was submitted successfully.");
+    message("bookingMsg", "Your booking request was submitted successfully. " + (rewardPoints > 0 ? (rewardPoints + " game points used for " + money(rewardPoints / 100) + " off.") : ""));
     form.reset();
     await loadCustomer();
   }
@@ -1205,94 +1204,36 @@
 
 
 
-  /* Customer-only five-game arcade. Games run locally in the browser. */
+  /* Customer-only Match 3 rewards game. */
   (() => {
-    const hub = $("memberMiniGame");
-    const stage = $("arcadeGameStage");
+    const hub = $("memberMiniGame"), stage = $("arcadeGameStage");
     if (!hub || !stage || hub.dataset.arcadeReady === "yes") return;
     hub.dataset.arcadeReady = "yes";
-    const names = {bubble:"Bubble Pop",clean:"Cleaning Rush",memory:"Memory Match",runner:"Neon Runner",match:"Match 3"};
-    let active = "bubble", timers = [], best = {};
-    try { best = JSON.parse(localStorage.getItem("cpArcadeBest") || "{}"); } catch (_) {}
-    const clearTimers = () => { timers.forEach(clearInterval); timers.forEach(clearTimeout); timers=[]; };
-    const later = (fn,ms) => { const t=setTimeout(fn,ms); timers.push(t); return t; };
-    const every = (fn,ms) => { const t=setInterval(fn,ms); timers.push(t); return t; };
-    const saveBest = (game,score) => {
-      best[game]=Math.max(Number(best[game]||0),score);
-      try { localStorage.setItem("cpArcadeBest",JSON.stringify(best)); } catch (_) {}
-      const rec=$("arcadeGameRecord"); if(rec) rec.textContent="Best "+names[game]+": "+best[game]+" points · saved on this device";
+    let best = 0;
+    try { best = Number(localStorage.getItem("cpMatch3Best") || 0); } catch (_) {}
+    const record = $("arcadeGameRecord");
+    if (record) record.textContent = "Best score: " + best + " · 100 game points = ₹1";
+    stage.innerHTML = '<div class="arcade-instructions">Swap neighbouring gems and match 3 or more. Every 100 game points earn 100 reward points = ₹1. Finish the round to claim your points.</div><div class="arcade-stats">Score <b id="gScore">0</b></div><div class="match3-grid" id="match3Grid"></div><button type="button" class="btn btn-primary arcade-start" id="arcadeStart">Start Match 3</button><button type="button" class="btn btn-secondary arcade-finish hidden" id="arcadeFinish">Finish & Claim Points</button><p class="arcade-feedback" id="arcadeFeedback">Ready when you are!</p>';
+    const feedback = (s, bad=false) => { const el=$("arcadeFeedback"); if(el){el.textContent=s;el.classList.toggle("is-error",bad);} };
+    $("arcadeStart").onclick = async () => {
+      if (!db || !currentUser || isAdmin) { feedback("Please sign in with your customer account to earn points.", true); return; }
+      const start = await db.rpc("cp_start_match3_round");
+      if (start.error) { feedback("Rewards setup is not active yet. Please try again later.", true); return; }
+      const sessionId = start.data;
+      let score=0, first=null, finished=false;
+      const grid=$("match3Grid"), gems=["💎","🔷","🟣","🟢","🟡","🔴"];
+      let cells=Array.from({length:36},()=>gems[Math.floor(Math.random()*gems.length)]);
+      const findMatches=()=>{const set=new Set();for(let r=0;r<6;r++)for(let c=0;c<6;c++){const i=r*6+c;if(c<4&&cells[i]===cells[i+1]&&cells[i]===cells[i+2]){let n=c;while(n<6&&cells[r*6+n]===cells[i])set.add(r*6+n++);}if(r<4&&cells[i]===cells[i+6]&&cells[i]===cells[i+12]){let n=r;while(n<6&&cells[n*6+c]===cells[i])set.add(n++*6+c);}}return set;};
+      const resolve=()=>{const m=findMatches();if(!m.size)return false;score+=m.size*10;$("gScore").textContent=score;m.forEach(i=>cells[i]=null);for(let c=0;c<6;c++){const col=[];for(let r=5;r>=0;r--)if(cells[r*6+c])col.push(cells[r*6+c]);while(col.length<6)col.push(gems[Math.floor(Math.random()*gems.length)]);for(let r=5;r>=0;r--)cells[r*6+c]=col[5-r];}return true;};
+      const draw=()=>{grid.innerHTML="";cells.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="match-gem";b.textContent=v;b.disabled=finished;if(first===i)b.classList.add("selected");b.onclick=()=>tap(i);grid.appendChild(b);});};
+      const tap=(i)=>{if(finished)return;if(first===null){first=i;draw();return;}if(first===i){first=null;draw();return;}const adjacent=Math.abs(first-i)===6||(Math.floor(first/6)===Math.floor(i/6)&&Math.abs(first-i)===1);if(!adjacent){first=i;draw();return;}const from=first;[cells[from],cells[i]]=[cells[i],cells[from]];first=null;if(!resolve())[cells[from],cells[i]]=[cells[i],cells[from]];while(resolve()){}draw();};
+      while(resolve()){} draw();
+      $("arcadeStart").classList.add("hidden");$("arcadeFinish").classList.remove("hidden");
+      feedback("Game started! Match gems, then finish to claim your points.");
+      $("arcadeFinish").onclick=async()=>{if(finished)return;finished=true;draw();$("arcadeFinish").disabled=true;const result=await db.rpc("cp_finish_match3_round",{p_session_id:sessionId,p_score:Math.min(score,10000)});if(result.error){feedback("Could not credit points: "+result.error.message,true);$("arcadeFinish").disabled=false;finished=false;draw();return;}const earned=Number(result.data||0);feedback("You earned "+earned+" reward points ("+money(earned/100)+")!");try{best=Math.max(best,score);localStorage.setItem("cpMatch3Best",String(best));}catch(_){}if(record)record.textContent="Best score: "+best+" · 100 game points = ₹1";await loadRewardWallet();$("arcadeStart").textContent="Play Again";$("arcadeStart").classList.remove("hidden");$("arcadeFinish").classList.add("hidden");$("arcadeFinish").disabled=false;};
     };
-    const shell = (intro,stats,board,button="Start Game") => {
-      stage.innerHTML='<div class="arcade-instructions">'+intro+'</div><div class="arcade-stats">'+stats+'</div>'+board+'<button type="button" class="btn btn-primary arcade-start" id="arcadeStart">'+button+'</button><p class="arcade-feedback" id="arcadeFeedback">Ready when you are!</p>';
-    };
-    const feedback = (s) => { const el=$("arcadeFeedback"); if(el) el.textContent=s; };
-    function choose(game) {
-      clearTimers(); active=game;
-      hub.querySelectorAll("[data-game]").forEach(b=>b.classList.toggle("active",b.dataset.game===game));
-      const rec=$("arcadeGameRecord"); if(rec) rec.textContent="Best "+names[game]+": "+(best[game]||0)+" points · saved on this device";
-      if(game==="bubble") bubble();
-      if(game==="clean") clean();
-      if(game==="memory") memory();
-      if(game==="runner") runner();
-      if(game==="match") match3();
-    }
-    function bubble() {
-      shell("Pop as many bubbles as you can in 20 seconds. Tap each bubble!","Score <b id='gScore'>0</b> &nbsp; Time <b id='gTime'>20</b>s","<div class='bubble-field' id='bubbleField'><span class='game-placeholder'>Bubbles will appear here</span></div>");
-      $("arcadeStart").onclick=()=>{
-        clearTimers(); let score=0,left=20; const field=$("bubbleField"); field.innerHTML="";
-        const spawn=()=>{ if(!field)return; const b=document.createElement("button"); b.type="button"; b.className="pop-bubble"; b.textContent="●"; b.style.left=(4+Math.random()*82)+"%"; b.style.top=(4+Math.random()*72)+"%"; b.style.setProperty("--bubble-hue",Math.floor(Math.random()*360)); b.onclick=()=>{score++;$("gScore").textContent=score;b.remove();}; field.appendChild(b); later(()=>b.remove(),2100); };
-        for(let i=0;i<5;i++)spawn(); every(spawn,650);
-        every(()=>{left--;$("gTime").textContent=left;if(left<=0){clearTimers();field.querySelectorAll("button").forEach(b=>b.disabled=true);feedback("Time! You popped "+score+" bubbles.");saveBest("bubble",score);}},1000);
-        $("arcadeStart").disabled=true; feedback("Go! Pop, pop, pop!");
-      };
-    }
-    function clean() {
-      shell("Tap every bit of dust and clutter before the timer runs out. Clean the whole room!","Cleaned <b id='gScore'>0</b>/18 &nbsp; Time <b id='gTime'>25</b>s","<div class='clean-room' id='cleanRoom'><span class='room-label'>LIVING ROOM</span></div>");
-      $("arcadeStart").onclick=()=>{
-        clearTimers();let score=0,left=25,room=$("cleanRoom");room.innerHTML='<span class="room-label">LIVING ROOM</span>';
-        const icons=["🧹","🧽","✨","🫧","🧺","🧴"];
-        for(let i=0;i<18;i++){const b=document.createElement("button");b.className="clean-dirt";b.type="button";b.textContent=icons[i%icons.length];b.style.left=(5+Math.random()*82)+"%";b.style.top=(15+Math.random()*70)+"%";b.onclick=()=>{if(b.disabled)return;b.disabled=true;b.classList.add("cleaned");b.textContent="✨";score++;$("gScore").textContent=score;if(score===18){clearTimers();feedback("Room spotless! Perfect cleaning!");saveBest("clean",score);}};room.appendChild(b);}
-        every(()=>{left--;$("gTime").textContent=left;if(left<=0){clearTimers();room.querySelectorAll("button").forEach(b=>b.disabled=true);feedback("Time! You cleaned "+score+" of 18 spots.");saveBest("clean",score);}},1000);
-        $("arcadeStart").disabled=true;feedback("Ready, set, clean!");
-      };
-    }
-    function memory() {
-      shell("Find all 8 matching pairs. Flip two cards at a time.","Pairs <b id='gScore'>0</b>/8","<div class='memory-grid' id='memoryGrid'></div>","Shuffle & Play");
-      const icons=["🧼","🧽","🪣","🧹","🫧","🧤","🧴","✨"];
-      $("arcadeStart").onclick=()=>{
-        clearTimers();let cards=[...icons,...icons].sort(()=>Math.random()-.5),open=[],locked=false,pairs=0,moves=0;
-        const grid=$("memoryGrid");grid.innerHTML="";
-        cards.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="memory-card";b.dataset.value=v;b.dataset.index=i;b.textContent="?";b.onclick=()=>{if(locked||b.classList.contains("matched")||b.classList.contains("flipped"))return;b.classList.add("flipped");b.textContent=v;open.push(b);if(open.length===2){moves++;if(open[0].dataset.value===open[1].dataset.value){open.forEach(x=>x.classList.add("matched"));pairs++;$("gScore").textContent=pairs;open=[];if(pairs===8){feedback("All pairs found in "+moves+" moves!");saveBest("memory",Math.max(1,100-moves));}}else{locked=true;later(()=>{open.forEach(x=>{x.classList.remove("flipped");x.textContent="?";});open=[];locked=false;},700);}}};grid.appendChild(b);});
-        $("arcadeStart").disabled=true;feedback("Good luck! Match all eight pairs.");
-      };
-    }
-    function runner() {
-      shell("Tap JUMP to leap over the neon blocks. How far can you run?","Distance <b id='gScore'>0</b> &nbsp; Best <b id='gBest'>"+(best.runner||0)+"</b>","<div class='runner-track' id='runnerTrack'><span class='runner-player' id='runnerPlayer'>🏃</span><span class='runner-obstacle' id='runnerObstacle'>▰</span><span class='runner-distance'>RUN!</span></div><button type='button' class='btn btn-outline runner-jump' id='runnerJump'>JUMP ⤴</button>");
-      $("arcadeStart").onclick=()=>{
-        clearTimers();let score=0,jumping=false,obX=100,ended=false;const player=$("runnerPlayer"),ob=$("runnerObstacle"),track=$("runnerTrack");
-        $("arcadeStart").disabled=true;feedback("Tap JUMP to avoid the blocks!");
-        const jump=()=>{if(ended||jumping)return;jumping=true;player.classList.add("jumping");later(()=>{jumping=false;player.classList.remove("jumping");},550);};
-        $("runnerJump").onclick=jump;track.onclick=jump;
-        every(()=>{if(ended)return;score++;$("gScore").textContent=score;obX-=5.2;if(obX< -8){obX=100+Math.random()*35;}ob.style.left=obX+"%";if(obX<19&&obX>8&&!jumping){ended=true;clearTimers();feedback("Crash! You ran "+score+" metres. Try again!");saveBest("runner",score);$("arcadeStart").disabled=false;$("arcadeStart").textContent="Run Again";}},100);
-      };
-    }
-    function match3() {
-      shell("Swap two neighbouring gems. Match 3 or more of the same colour to score!","Score <b id='gScore'>0</b>","<div class='match3-grid' id='match3Grid'></div>","New Board");
-      $("arcadeStart").onclick=()=>{
-        clearTimers();let score=0,first=null,grid=$("match3Grid"),cells=[];
-        const gems=["💎","🔷","🟣","🟢","🟡","🔴"];
-        const make=()=>Array.from({length:36},()=>gems[Math.floor(Math.random()*gems.length)]);
-        cells=make();
-        const draw=()=>{grid.innerHTML="";cells.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="match-gem";b.textContent=v;b.dataset.i=i;if(first===i)b.classList.add("selected");b.onclick=()=>tap(i);grid.appendChild(b);});};
-        const findMatches=()=>{let set=new Set();for(let r=0;r<6;r++)for(let c=0;c<6;c++){let i=r*6+c;if(c<4&&cells[i]===cells[i+1]&&cells[i]===cells[i+2]){let n=c;while(n<6&&cells[r*6+n]===cells[i])set.add(r*6+n++);}if(r<4&&cells[i]===cells[i+6]&&cells[i]===cells[i+12]){let n=r;while(n<6&&cells[n*6+c]===cells[i])set.add(n++*6+c);}}return set;};
-        const resolve=()=>{let m=findMatches();if(!m.size)return false;score+=m.size*10;$("gScore").textContent=score;m.forEach(i=>cells[i]=null);for(let c=0;c<6;c++){let col=[];for(let r=5;r>=0;r--)if(cells[r*6+c])col.push(cells[r*6+c]);while(col.length<6)col.push(gems[Math.floor(Math.random()*gems.length)]);for(let r=5;r>=0;r--)cells[r*6+c]=col[5-r];}return true;};
-        const tap=(i)=>{if(first===null){first=i;draw();return;}if(first===i){first=null;draw();return;}let adjacent=Math.abs(first-i)===6||(Math.floor(first/6)===Math.floor(i/6)&&Math.abs(first-i)===1);if(!adjacent){first=i;draw();return;}const from=first;[cells[from],cells[i]]=[cells[i],cells[from]];first=null;if(!resolve())[cells[from],cells[i]]=[cells[i],cells[from]];while(resolve()){}draw();saveBest("match",score);};
-        while(resolve()){}draw();$("arcadeStart").disabled=true;feedback("Select a gem, then a neighbour to swap.");
-      };
-    }
-    hub.querySelectorAll("[data-game]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.game)));
-    choose("bubble");
   })();
+
   /* Interactive lamp pull-cord: each pull toggles the lamp and cycles the site accent. */
   const lampThemes = ["teal", "blue", "violet"];
   let lampThemeIndex = 0;
