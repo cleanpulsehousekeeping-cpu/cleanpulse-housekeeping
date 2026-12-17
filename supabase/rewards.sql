@@ -60,21 +60,19 @@ as $$
 declare v_user uuid := auth.uid(); v_session uuid;
 begin
   if v_user is null then raise exception 'Login required.'; end if;
-  if p_score is null or p_score < 0 or p_score > 10000 then raise exception 'Invalid game score.'; end if;
-  update public.cp_match3_sessions set completed_at = now(), points_awarded = p_score
+  if p_score is distinct from 10 then raise exception 'Bubble Shooter win reward is fixed at 10 points.'; end if;
+  update public.cp_match3_sessions set completed_at = now(), points_awarded = 10
     where id = p_session_id and user_id = v_user and completed_at is null returning id into v_session;
   if v_session is null then raise exception 'This game round was already claimed or is invalid.'; end if;
   insert into public.customer_reward_wallets(user_id, points_balance, total_earned)
-    values (v_user, p_score, p_score)
+    values (v_user, 10, 10)
     on conflict (user_id) do update
-      set points_balance = public.customer_reward_wallets.points_balance + excluded.points_balance,
-          total_earned = public.customer_reward_wallets.total_earned + excluded.total_earned,
+      set points_balance = public.customer_reward_wallets.points_balance + 10,
+          total_earned = public.customer_reward_wallets.total_earned + 10,
           updated_at = now();
-  if p_score > 0 then
-    insert into public.customer_reward_transactions(user_id, points, transaction_type, note)
-      values (v_user, p_score, 'earned', 'Match 3 game reward');
-  end if;
-  return p_score;
+  insert into public.customer_reward_transactions(user_id, points, transaction_type, note)
+    values (v_user, 10, 'earned', 'Bubble Shooter game win reward');
+  return 10;
 end;
 $$;
 
