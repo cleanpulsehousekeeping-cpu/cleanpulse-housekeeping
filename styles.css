@@ -1832,3 +1832,27 @@ body[data-site-theme] .btn-outline { color:var(--cp-accent-2) !important; border
 .login-art[data-light-theme="violet"] .lamp-touch-hint { color:#d0a0ff !important; }
 .login-art[data-light-theme="teal"] .lamp-touch-label,
 .login-art[data-light-theme="teal"] .lamp-touch-hint { color:#55e5dc !important; }
+
+/* Customer dashboard mini game replaces the lamp after login. */
+.member-mini-game {
+  width:100%; min-height:420px; padding:26px; border-radius:24px;
+  border:1px solid rgba(86,225,215,.32);
+  background:radial-gradient(circle at 50% 35%,rgba(35,190,180,.16),transparent 58%),linear-gradient(145deg,#10252c,#0a151d);
+  box-shadow:0 18px 48px rgba(0,0,0,.28); color:#eafffb;
+  display:flex; flex-direction:column; justify-content:center; gap:14px;
+}
+.member-mini-game.hidden { display:none !important; }
+.mini-game-top,.mini-game-stats { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.member-mini-game h3 { margin:0; color:#8cebe1 !important; font-size:clamp(22px,3vw,30px); }
+.member-mini-game>p { margin:0; color:#b8cccf !important; line-height:1.6; }
+.mini-game-spark { color:#f4d477; font-size:30px; text-shadow:0 0 18px #f4d477; }
+.mini-game-stats { color:#b9d9d7; }
+.mini-game-stats strong { color:#ffe08a; font-size:22px; margin-left:5px; }
+.spark-play-area { position:relative; height:190px; overflow:hidden; border:1px solid rgba(95,220,211,.24); border-radius:18px; background:radial-gradient(circle at center,rgba(49,130,160,.2),rgba(3,12,18,.55)); }
+.spark-target { position:absolute; left:42%; top:38%; width:54px; height:54px; border:1px solid #b5fff4; border-radius:50%; background:radial-gradient(circle,#fff7c7 0 12%,#6cf4dc 38%,#087d91 100%); color:#07333b; font-size:30px; box-shadow:0 0 12px #6cf4dc,0 0 30px rgba(67,235,213,.8); cursor:pointer; transition:left .12s,top .12s,transform .12s; }
+.spark-target:active { transform:scale(.86); }
+.spark-target:disabled { opacity:.55; cursor:default; }
+.spark-game-hint { position:absolute; inset:auto 0 12px; text-align:center; color:#a7c3c6; font-size:13px; pointer-events:none; }
+.mini-game-start { width:100%; }
+.member-mini-game .mini-game-result { min-height:24px; text-align:center; font-size:13px; }
+@media(max-width:700px){ .member-mini-game{min-height:340px;padding:20px}.spark-play-area{height:160px} }
