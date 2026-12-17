@@ -1910,3 +1910,18 @@ body[data-site-theme] .btn-outline { color:var(--cp-accent-2) !important; border
 .bubble-cell.empty{border-color:rgba(150,200,205,.08)}
 .bubble-shooter-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#c5e6e3;font-weight:700}
 .bubble-shooter-controls .btn{min-width:112px}
+
+
+/* CleanPulse Car Racing Challenge */
+.race-track{height:300px;position:relative;overflow:hidden;border:2px solid rgba(102,229,220,.35);border-radius:18px;background:linear-gradient(90deg,#172b35 0 16%,#263c45 16% 84%,#172b35 84%);isolation:isolate}
+.race-track:before,.race-track:after{content:"";position:absolute;top:0;bottom:0;width:4px;left:16%;background:repeating-linear-gradient(to bottom,#f7e7a6 0 22px,transparent 22px 42px);opacity:.8}
+.race-track:after{left:84%}
+.race-road-mark{position:absolute;inset:0 33.2%;border-left:3px dashed rgba(255,255,255,.55);border-right:3px dashed rgba(255,255,255,.55);opacity:.65}
+.race-player,.race-obstacle{position:absolute;z-index:2;transform:translateX(-50%);font-size:36px;filter:drop-shadow(0 5px 5px #0008);transition:left .12s}
+.race-player{bottom:18px;left:50%;font-size:42px}
+.race-obstacle{top:-45px;left:18%}
+.race-obstacle-two{left:82%;top:-180px}
+.race-lane-label{position:absolute;top:10px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:3px;color:#b6d5d4;font-weight:900;opacity:.7}
+.race-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.race-controls .btn{min-height:48px;touch-action:manipulation}
+@media(max-width:640px){.race-track{height:270px}.race-player,.race-obstacle{font-size:32px}.race-player{font-size:38px}}
