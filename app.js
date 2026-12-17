@@ -22,6 +22,7 @@
 
   let currentUser = null;
   let customerRewardWallet = { points_balance: 0, total_earned: 0 };
+  let customerRewardDiscountCap = 10;
   let isAdmin = false;
   let plans = [];
   let adminCustomers = [];
@@ -203,6 +204,7 @@
 
     plans = data || [];
     renderPlans();
+    updateBookingBillPreview();
   }
 
   function renderPlans() {
@@ -258,6 +260,7 @@
       inquirySelect.innerHTML =
         '<option value="">Select a service</option>' + options;
     }
+    updateBookingBillPreview();
   }
 
   document.addEventListener("click", (event) => {
@@ -617,6 +620,7 @@
     const points = Number(customerRewardWallet.points_balance || 0);
     const { data: capData, error: capError } = await db.rpc("cp_get_my_reward_discount_cap");
     const discountCap = capError ? 10 : Math.max(10, Math.min(100, Number(capData || 10)));
+    customerRewardDiscountCap = discountCap;
     if ($("rewardPointsBalance")) $("rewardPointsBalance").textContent = points.toLocaleString("en-IN") + " Points";
     if ($("rewardRupeeBalance")) $("rewardRupeeBalance").textContent = "Worth " + money(points / 100);
     if ($("rewardTotalEarned")) $("rewardTotalEarned").textContent = Number(customerRewardWallet.total_earned || 0).toLocaleString("en-IN") + " total earned";
@@ -686,6 +690,29 @@
       });
     }
     if ($("referralStatus")) $("referralStatus").textContent = "You earn +₹10 discount limit only after your referred friend completes a booking. Starts at ₹10; maximum ₹100.";
+  }
+
+  function updateBookingBillPreview() {
+    const planId = $("bookingPlan")?.value;
+    const plan = plans.find((item) => String(item.id) === String(planId));
+    const base = Number(plan?.price || 0);
+    const pointsBalance = Number(customerRewardWallet.points_balance || 0);
+    const eligiblePoints = Math.min(customerRewardDiscountCap * 100, pointsBalance);
+    const usePoints = $("useRewardPoints")?.checked && eligiblePoints >= 500;
+    const pointsToUse = usePoints ? eligiblePoints : 0;
+    const rewardDiscount = pointsToUse / 100;
+    const finalAmount = Math.max(0, base - rewardDiscount);
+    if ($("previewBase")) $("previewBase").textContent = plan ? money(base) : "Select a plan";
+    if ($("previewReward")) $("previewReward").textContent = "−" + money(rewardDiscount);
+    if ($("previewFinal")) $("previewFinal").textContent = plan ? money(finalAmount) : "—";
+    const note = $("previewCouponNote");
+    if (note) note.textContent = $("couponCode")?.value.trim()
+      ? "Coupon code entered: its discount will be confirmed after validation when you submit. The estimate above does not include coupon savings."
+      : "Any coupon discount will be validated when you submit the booking. The estimate above includes service price and game points only.";
+    const hint = $("rewardUseHint");
+    if (hint && $("useRewardPoints")?.checked && pointsBalance > 0 && eligiblePoints < 500) {
+      hint.textContent = "At least 500 points (₹5) are required before you can redeem game points.";
+    }
   }
 
   async function submitBooking(event) {
@@ -1227,6 +1254,10 @@
   $("googleLoginBtn")?.addEventListener("click", googleLogin);
   $("adminLoginForm")?.addEventListener("submit", adminLogin);
   $("bookingForm")?.addEventListener("submit", submitBooking);
+  ["bookingPlan", "useRewardPoints", "couponCode"].forEach((id) => {
+    $(id)?.addEventListener("change", updateBookingBillPreview);
+    $(id)?.addEventListener("input", updateBookingBillPreview);
+  });
   $("customerLogoutBtn")?.addEventListener("click", logout);
   $("adminLogoutBtn")?.addEventListener("click", logout);
   $("settingsForm")?.addEventListener("submit", saveSettings);
