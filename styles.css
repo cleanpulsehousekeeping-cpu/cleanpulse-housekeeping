@@ -1941,3 +1941,13 @@ body[data-site-theme] .btn-outline { color:var(--cp-accent-2) !important; border
 .race-obstacle:before{background:linear-gradient(#e2f8ff,#57849a)}
 .race-obstacle-two{left:82%;top:-180px;background:linear-gradient(90deg,#116d51,#28c48b 28%,#129b70 72%,#07543f);border-color:#a8ffe0}
 .race-obstacle-two:before{background:linear-gradient(#e2f8ff,#57849a)}
+
+
+/* Customer booking bill preview */
+.booking-bill-preview{margin:18px 0;padding:16px;border:1px solid rgba(88,223,209,.35);border-radius:14px;background:rgba(5,30,36,.72);color:#e7fffb}
+.booking-bill-preview h3{margin:0 0 12px;color:#9cece4;font-size:18px}
+.booking-bill-preview>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.booking-bill-preview>div strong{font-variant-numeric:tabular-nums}
+.booking-bill-preview .bill-preview-total{margin-top:7px;border:0;font-size:18px;color:#fff;font-weight:800}
+.booking-bill-preview .bill-preview-total strong{color:#9cece4;font-size:22px}
+.booking-bill-preview p{margin:9px 0 0;color:#b9d9d5;font-size:12px;line-height:1.5}
