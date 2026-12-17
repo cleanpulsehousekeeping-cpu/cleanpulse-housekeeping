@@ -1901,3 +1901,12 @@ body[data-site-theme] .btn-outline { color:var(--cp-accent-2) !important; border
 .arcade-instructions{color:#b9d5d4;line-height:1.6}
 .arcade-finish{width:100%;margin-top:8px}
 .arcade-feedback.is-error{color:#ff9b9b}
+
+
+/* Bubble Shooter game board */
+.bubble-shooter-board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:12px;border:1px solid rgba(99,220,220,.28);border-radius:18px;background:radial-gradient(circle at 50% 25%,#244c60,#07141d 78%);touch-action:manipulation}
+.bubble-cell{aspect-ratio:1;min-width:0;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.035);font-size:clamp(16px,5vw,25px);display:grid;place-items:center;padding:0;cursor:pointer}
+.bubble-cell.filled{background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.28),rgba(12,31,43,.2));box-shadow:inset 0 -5px 9px rgba(0,0,0,.25),0 2px 9px rgba(0,0,0,.25)}
+.bubble-cell.empty{border-color:rgba(150,200,205,.08)}
+.bubble-shooter-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#c5e6e3;font-weight:700}
+.bubble-shooter-controls .btn{min-width:112px}
