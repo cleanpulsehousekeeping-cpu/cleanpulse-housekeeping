@@ -628,21 +628,32 @@
     const name = currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || currentUser.email || "Customer";
     if ($("customerWelcome")) $("customerWelcome").textContent = "Welcome, " + name;
     const { data, error } = await db.from("bookings")
-      .select("*, pricing_plans(name)")
+      .select("*, pricing_plans(name, price)")
       .eq("customer_id", currentUser.id)
       .order("created_at", { ascending: false });
     const host = $("customerBookings");
     if (!host) return;
     if (error) { host.textContent = "Could not load bookings: " + error.message; return; }
     const rows = data || [];
-    host.innerHTML = rows.length ? rows.map((booking) =>
-      '<article class="history-item"><b>' + escapeHTML(booking.pricing_plans?.name || "Housekeeping service") +
+    host.innerHTML = rows.length ? rows.map((booking) => {
+      const base = Number(booking.pricing_plans?.price || 0);
+      const couponDiscount = Number(booking.discount_amount || 0);
+      const gameDiscount = Number(booking.reward_discount_amount || 0);
+      const totalDiscount = couponDiscount + gameDiscount;
+      const finalBill = Number.isFinite(Number(booking.final_amount))
+        ? Number(booking.final_amount)
+        : Math.max(0, base - totalDiscount);
+      return '<article class="history-item"><b>' + escapeHTML(booking.pricing_plans?.name || "Housekeeping service") +
       '</b><span class="badge">' + escapeHTML(booking.status || "Pending") +
       '</span><p>' + escapeHTML(booking.address || "") +
       '</p><p>Date: ' + escapeHTML(booking.start_date || "To be confirmed") +
-      '</p><p>Discount: ' + money(booking.discount_amount || 0) + '</p><p><strong>Final bill after discount: ' + money(booking.final_amount) + '</strong></p>' +
-      (Number(booking.reward_discount_amount || 0) > 0 ? '<p class="reward-applied">Game reward used: ' + money(booking.reward_discount_amount) + ' (' + Number(booking.reward_points_used || 0) + ' points)</p>' : '') +
-      '</article>').join("") : "<p>No bookings yet.</p>";
+      '</p><div class="customer-bill"><p>Service price: <strong>' + money(base) +
+      '</strong></p><p>Coupon / other discount: −' + money(couponDiscount) +
+      '</p><p>Game points discount: −' + money(gameDiscount) +
+      '</p><p>Total discount: <strong>' + money(totalDiscount) +
+      '</strong></p><p class="bill-final"><strong>Final bill: ' + money(finalBill) +
+      '</strong></p></div></article>';
+    }).join("") : "<p>No bookings yet.</p>";
     await loadRewardWallet();
     await loadReferralCode();
   }
@@ -942,7 +953,7 @@
         <th>Address</th>
         <th>Status</th>
         <th>Date</th>
-        <th>Discount</th><th>Final Bill</th>
+        <th>Service Price</th><th>Coupon Discount</th><th>Game Discount</th><th>Total Discount</th><th>Final Bill</th>
       </tr>
       ` + rows.map((booking) => {
         const customer = customerById.get(String(booking.customer_id));
@@ -952,6 +963,13 @@
           allPlans.find((plan) => String(plan.id) === String(booking.plan_id))?.name ||
           "Housekeeping service";
         const shortId = String(booking.id || "").slice(0, 8).toUpperCase();
+        const basePrice = Number(allPlans.find((plan) => String(plan.id) === String(booking.plan_id))?.price || 0);
+        const couponDiscount = Number(booking.discount_amount || 0);
+        const gameDiscount = Number(booking.reward_discount_amount || 0);
+        const totalDiscount = couponDiscount + gameDiscount;
+        const finalBill = Number.isFinite(Number(booking.final_amount))
+          ? Number(booking.final_amount)
+          : Math.max(0, basePrice - totalDiscount);
 
         return `
           <tr>
@@ -968,7 +986,7 @@
               <button type="button" class="btn btn-primary" data-save-booking="${escapeHTML(booking.id)}">Save</button>
             </td>
             <td>${escapeHTML(booking.start_date || "To be confirmed")}</td>
-            <td>${money(booking.discount_amount || 0)}</td><td><strong>${money(booking.final_amount)}</strong></td>
+            <td>${money(basePrice)}</td><td>${money(couponDiscount)}</td><td>${money(gameDiscount)}</td><td>${money(totalDiscount)}</td><td><strong>${money(finalBill)}</strong></td>
           </tr>
         `;
       }).join("");
