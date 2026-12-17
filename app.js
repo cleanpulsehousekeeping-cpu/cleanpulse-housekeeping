@@ -1204,69 +1204,64 @@
 
 
 
-  /* Customer-only Bubble Shooter rewards game: fixed 10 points per completed win. */
+  /* Customer-only Car Racing rewards game: fixed 10 points per completed win. */
   (() => {
-    const hub = $("memberMiniGame"), stage = $("arcadeGameStage");
-    if (!hub || !stage || hub.dataset.arcadeReady === "yes") return;
-    hub.dataset.arcadeReady = "yes";
-    const record = $("arcadeGameRecord");
-    if (record) record.textContent = "Each completed win earns 10 reward points · 100 points = ₹1";
-    stage.innerHTML = '<div class="arcade-instructions">Tap a column to aim, then tap Shoot. Match 3 or more connected bubbles of the same colour. Clear every bubble to win 10 reward points.</div><div class="arcade-stats">Bubbles left <b id="bubbleLeft">0</b> <span> · Next </span><b id="bubbleNext">🔴</b></div><div class="bubble-shooter-board" id="bubbleShooterBoard" aria-label="Bubble shooter board"></div><div class="bubble-shooter-controls"><span id="bubbleAimText">Aim: column 4</span><button type="button" class="btn btn-primary" id="bubbleShoot">Shoot</button></div><button type="button" class="btn btn-outline arcade-start" id="arcadeStart">Start Bubble Shooter</button><p class="arcade-feedback" id="arcadeFeedback">Ready when you are!</p>';
-    const colors = ["🔴","🟡","🔵","🟢","🟣"];
-    const boardEl=$("bubbleShooterBoard"), feedback=(s,bad=false)=>{const e=$("arcadeFeedback");if(e){e.textContent=s;e.classList.toggle("is-error",bad);}};
-    let board=[], next="", aim=3, active=false, busy=false;
-    const rows=6, cols=7;
-    const randomColor=()=>colors[Math.floor(Math.random()*colors.length)];
-    const neighbors=(r,c)=>[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&y<rows&&x>=0&&x<cols);
-    const countBubbles=()=>board.flat().filter(Boolean).length;
-    const draw=()=>{
-      boardEl.innerHTML="";
-      board.forEach((line,r)=>line.forEach((color,c)=>{
-        const cell=document.createElement("button");cell.type="button";cell.className="bubble-cell"+(color?" filled":" empty");cell.textContent=color||"";
-        cell.disabled=!active||busy;cell.setAttribute("aria-label",color?("Row "+(r+1)+", column "+(c+1)+", "+color):("Empty row "+(r+1)+", column "+(c+1)));
-        cell.addEventListener("click",()=>{aim=c;$("bubbleAimText").textContent="Aim: column "+(aim+1);draw();});
-        boardEl.appendChild(cell);
-      }));
-      $("bubbleLeft").textContent=countBubbles();
-      $("bubbleNext").textContent=next||"—";
-      $("bubbleAimText").textContent="Aim: column "+(aim+1);
+    const hub=$("memberMiniGame"),stage=$("arcadeGameStage");
+    if(!hub||!stage||hub.dataset.arcadeReady==="yes")return;
+    hub.dataset.arcadeReady="yes";
+    const record=$("arcadeGameRecord");
+    if(record)record.textContent="Survive 25 seconds without crashing to earn 10 points · 100 points = ₹1";
+    stage.innerHTML='<div class="arcade-instructions">Use the LEFT and RIGHT buttons to steer. Avoid the traffic for 25 seconds to win 10 reward points.</div><div class="arcade-stats">Time left <b id="raceTime">25</b><span> · Score </span><b id="raceScore">0</b></div><div class="race-track" id="raceTrack"><div class="race-road-mark"></div><div class="race-player" id="racePlayer">🚗</div><div class="race-obstacle" id="raceObstacle">🚙</div><div class="race-obstacle race-obstacle-two" id="raceObstacleTwo">🚕</div><span class="race-lane-label">CLEANPULSE RACING</span></div><div class="race-controls"><button type="button" class="btn btn-outline" id="raceLeft">◀ LEFT</button><button type="button" class="btn btn-outline" id="raceRight">RIGHT ▶</button></div><button type="button" class="btn btn-primary arcade-start" id="arcadeStart">Start Car Racing</button><p class="arcade-feedback" id="arcadeFeedback">Ready, driver?</p>';
+    const track=$("raceTrack"),player=$("racePlayer"),obstacles=[$("raceObstacle"),$("raceObstacleTwo")];
+    const feedback=(s,bad=false)=>{const e=$("arcadeFeedback");if(e){e.textContent=s;e.classList.toggle("is-error",bad);}};
+    let lane=1,active=false,started=0,last=0,raf=0,score=0,obstacleData=[];
+    const lanes=[18,50,82],duration=25000;
+    const place=()=>{player.style.left=lanes[lane]+"%";};
+    const reset=()=>{
+      lane=1;score=0;started=0;last=0;obstacleData=[{lane:0,y:-35,speed:190},{lane:2,y:-180,speed:220}];
+      obstacles.forEach((o,i)=>{o.style.top=obstacleData[i].y+"px";o.style.left=lanes[obstacleData[i].lane]+"%";});
+      place();$("raceTime").textContent="25";$("raceScore").textContent="0";
     };
-    const connected=(sr,sc,color)=>{
-      const stack=[[sr,sc]], seen=new Set([sr+","+sc]), found=[];
-      while(stack.length){const [r,c]=stack.pop();found.push([r,c]);for(const [y,x] of neighbors(r,c)){const k=y+","+x;if(!seen.has(k)&&board[y][x]===color){seen.add(k);stack.push([y,x]);}}}
-      return found;
+    const finish=async won=>{
+      active=false;cancelAnimationFrame(raf);$("arcadeStart").classList.remove("hidden");$("arcadeStart").textContent="Race Again";
+      if(!won){feedback("Crash! Try again and dodge the traffic.",true);return;}
+      feedback("Finish line! Claiming your 10 reward points…");
+      if(!db||!currentUser||isAdmin){feedback("Please log in as a customer to earn points.",true);return;}
+      const session=await db.rpc("cp_start_match3_round");
+      if(session.error){feedback("Race won, but reward session failed: "+session.error.message,true);return;}
+      const result=await db.rpc("cp_finish_match3_round",{p_session_id:session.data,p_score:10});
+      if(result.error){feedback("Reward could not be credited: "+result.error.message,true);return;}
+      feedback("You won the race! +10 reward points (₹0.10).");await loadRewardWallet();
     };
-    const startGame=()=>{
-      board=Array.from({length:rows},(_,r)=>Array.from({length:cols},()=>r<4?randomColor():null));
-      next=randomColor();aim=3;active=true;busy=false;$("arcadeStart").classList.add("hidden");$("bubbleShoot").disabled=false;
-      draw();feedback("Game started! Clear all bubbles to win.");
+    const frame=(now)=>{
+      if(!active)return;
+      if(!last)last=now;
+      const dt=Math.min((now-last)/1000,.05);last=now;
+      const elapsed=now-started,left=Math.max(0,Math.ceil((duration-elapsed)/1000));
+      $("raceTime").textContent=left;
+      score=Math.floor(elapsed/100);$("raceScore").textContent=score;
+      obstacleData.forEach((ob,i)=>{
+        ob.y+=ob.speed*dt;
+        if(ob.y>track.clientHeight+45){ob.y=-70-Math.random()*100;ob.lane=Math.floor(Math.random()*3);ob.speed=185+Math.random()*85;}
+        obstacles[i].style.top=ob.y+"px";obstacles[i].style.left=lanes[ob.lane]+"%";
+        const playerY=track.clientHeight-65;
+        if(ob.lane===lane&&ob.y>playerY-34&&ob.y<playerY+34){finish(false);return;}
+      });
+      if(elapsed>=duration){finish(true);return;}
+      raf=requestAnimationFrame(frame);
     };
-    $("arcadeStart").addEventListener("click",startGame);
-    $("bubbleShoot").addEventListener("click",async()=>{
-      if(!active||busy)return;
-      busy=true;$("bubbleShoot").disabled=true;
-      let row=-1;for(let r=rows-1;r>=0;r--){if(!board[r][aim]){row=r;break;}}
-      if(row<0){busy=false;active=false;feedback("That column is full. Start a new game to try again.",true);$("arcadeStart").textContent="Try Again";$("arcadeStart").classList.remove("hidden");draw();return;}
-      const shot=next;board[row][aim]=shot;
-      const group=connected(row,aim,shot);
-      if(group.length>=3){group.forEach(([r,c])=>board[r][c]=null);}
-      next=randomColor();
-      if(countBubbles()===0){
-        draw();active=false;feedback("You cleared the board! Claiming 10 reward points…");
-        const session=await db.rpc("cp_start_match3_round");
-        if(session.error){busy=false;feedback("Win completed, but reward session failed: "+session.error.message,true);$("arcadeStart").textContent="Play Again";$("arcadeStart").classList.remove("hidden");return;}
-        const result=await db.rpc("cp_finish_match3_round",{p_session_id:session.data,p_score:10});
-        if(result.error){busy=false;feedback("Reward could not be credited: "+result.error.message,true);$("arcadeStart").textContent="Play Again";$("arcadeStart").classList.remove("hidden");return;}
-        feedback("You won! +10 reward points (₹0.10).");await loadRewardWallet();
-        $("arcadeStart").textContent="Play Again";$("arcadeStart").classList.remove("hidden");busy=false;return;
-      }
-      if(row===0&&group.length<3&&countBubbles()>=rows*cols-1){
-        active=false;feedback("Board is full. Start a new game!",true);$("arcadeStart").textContent="Try Again";$("arcadeStart").classList.remove("hidden");
-      }else feedback(group.length>=3?"Nice shot! Bubble group cleared.":"Keep shooting and match 3 colours.");
-      busy=false;draw();$("bubbleShoot").disabled=!active;
+    const move=d=>{if(!active)return;lane=Math.max(0,Math.min(2,lane+d));place();};
+    $("raceLeft").addEventListener("click",()=>move(-1));
+    $("raceRight").addEventListener("click",()=>move(1));
+    $("arcadeStart").addEventListener("click",()=>{
+      if(active)return;
+      reset();active=true;started=performance.now();last=0;
+      $("arcadeStart").classList.add("hidden");feedback("Go! Dodge the cars and reach the finish line.");
+      raf=requestAnimationFrame(frame);
     });
-    if (!db || !currentUser || isAdmin) feedback("Log in with your customer account to play and earn points.",true);
-    draw();
+    document.addEventListener("keydown",e=>{if(!active)return;if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")move(-1);if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")move(1);});
+    if(!db||!currentUser||isAdmin)feedback("Log in with your customer account to play and earn points.",true);
+    reset();
   })();
 
   /* Interactive lamp pull-cord: each pull toggles the lamp and cycles the site accent. */
