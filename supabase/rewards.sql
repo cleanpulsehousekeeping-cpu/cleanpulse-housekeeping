@@ -90,7 +90,7 @@ declare
   v_discount numeric(10,2);
 begin
   if v_user is null then raise exception 'Login required.'; end if;
-  if v_points < 0 or v_points > 1000 then raise exception 'You can use up to 1,000 game points (₹10) per booking.'; end if;
+  if v_points < 0 or v_points > 10000 then raise exception 'You can use up to 10,000 game points (₹100) per booking.'; end if;
   insert into public.customer_reward_wallets(user_id) values (v_user) on conflict (user_id) do nothing;
   select points_balance into v_balance from public.customer_reward_wallets where user_id = v_user for update;
   if v_balance < v_points then raise exception 'Not enough reward points. Refresh your wallet and try again.'; end if;
@@ -138,3 +138,84 @@ create trigger cp_refund_cancelled_booking_rewards before update of status on pu
 grant execute on function public.cp_start_match3_round() to authenticated;
 grant execute on function public.cp_finish_match3_round(uuid, integer) to authenticated;
 grant execute on function public.cp_create_booking_with_rewards(text, text, date, text, text, text, integer) to authenticated;
+
+
+-- Referral rewards: a referrer earns 1,000 points (₹10) once for each new
+-- customer account that signs up with their code and successfully logs in.
+create table if not exists public.cp_referral_codes (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  code text not null unique,
+  created_at timestamptz not null default now()
+);
+create table if not exists public.cp_referrals (
+  referred_user_id uuid primary key references auth.users(id) on delete cascade,
+  referrer_user_id uuid not null references auth.users(id) on delete cascade,
+  reward_points integer not null default 1000 check (reward_points = 1000),
+  created_at timestamptz not null default now(),
+  check (referred_user_id <> referrer_user_id)
+);
+alter table public.cp_referral_codes enable row level security;
+alter table public.cp_referrals enable row level security;
+drop policy if exists "Customers read own referral code" on public.cp_referral_codes;
+create policy "Customers read own referral code" on public.cp_referral_codes
+  for select to authenticated using (user_id = auth.uid());
+drop policy if exists "Customers read own referral record" on public.cp_referrals;
+create policy "Customers read own referral record" on public.cp_referrals
+  for select to authenticated using (referrer_user_id = auth.uid() or referred_user_id = auth.uid());
+revoke all on public.cp_referral_codes from anon, authenticated;
+grant select on public.cp_referral_codes to authenticated;
+revoke all on public.cp_referrals from anon, authenticated;
+grant select on public.cp_referrals to authenticated;
+
+create or replace function public.cp_get_my_referral_code()
+returns text language plpgsql security definer set search_path = public
+as $$
+declare v_user uuid := auth.uid(); v_code text;
+begin
+  if v_user is null then raise exception 'Login required.'; end if;
+  select code into v_code from public.cp_referral_codes where user_id = v_user;
+  if v_code is null then
+    loop
+      v_code := upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8));
+      begin
+        insert into public.cp_referral_codes(user_id, code) values (v_user, v_code);
+        exit;
+      exception when unique_violation then
+        select code into v_code from public.cp_referral_codes where user_id = v_user;
+        if v_code is not null then exit; end if;
+      end;
+    end loop;
+  end if;
+  return v_code;
+end;
+$$;
+
+create or replace function public.cp_claim_referral(p_referral_code text)
+returns boolean language plpgsql security definer set search_path = public
+as $$
+declare
+  v_user uuid := auth.uid();
+  v_referrer uuid;
+begin
+  if v_user is null then raise exception 'Login required.'; end if;
+  if nullif(trim(p_referral_code), '') is null then return false; end if;
+  select user_id into v_referrer from public.cp_referral_codes
+    where code = upper(trim(p_referral_code));
+  if v_referrer is null or v_referrer = v_user then return false; end if;
+  insert into public.cp_referrals(referred_user_id, referrer_user_id, reward_points)
+    values (v_user, v_referrer, 1000)
+    on conflict (referred_user_id) do nothing;
+  if not found then return false; end if;
+  insert into public.customer_reward_wallets(user_id, points_balance, total_earned)
+    values (v_referrer, 1000, 1000)
+    on conflict (user_id) do update
+      set points_balance = public.customer_reward_wallets.points_balance + 1000,
+          total_earned = public.customer_reward_wallets.total_earned + 1000,
+          updated_at = now();
+  insert into public.customer_reward_transactions(user_id, points, transaction_type, note)
+    values (v_referrer, 1000, 'earned', 'Referral reward for a new customer signup');
+  return true;
+end;
+$$;
+grant execute on function public.cp_get_my_referral_code() to authenticated;
+grant execute on function public.cp_claim_referral(text) to authenticated;
