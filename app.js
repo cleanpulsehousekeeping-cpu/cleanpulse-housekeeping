@@ -1205,64 +1205,94 @@
 
 
 
-  /* Customer-only mini game: catch the moving CleanPulse spark for 15 seconds. */
+  /* Customer-only five-game arcade. Games run locally in the browser. */
   (() => {
-    const area = $("sparkPlayArea");
-    const target = $("sparkTarget");
-    const start = $("sparkStartBtn");
-    const scoreEl = $("sparkScore");
-    const timeEl = $("sparkTime");
-    const hint = $("sparkGameHint");
-    const result = $("sparkGameResult");
-    if (!area || !target || !start) return;
-    let score = 0;
-    let timeLeft = 15;
-    let timer = null;
-    let playing = false;
-    function moveSpark() {
-      const maxX = Math.max(0, area.clientWidth - target.offsetWidth - 12);
-      const maxY = Math.max(0, area.clientHeight - target.offsetHeight - 12);
-      target.style.left = (8 + Math.random() * Math.max(0, maxX - 8)) + "px";
-      target.style.top = (8 + Math.random() * Math.max(0, maxY - 8)) + "px";
+    const hub = $("memberMiniGame");
+    const stage = $("arcadeGameStage");
+    if (!hub || !stage || hub.dataset.arcadeReady === "yes") return;
+    hub.dataset.arcadeReady = "yes";
+    const names = {bubble:"Bubble Pop",clean:"Cleaning Rush",memory:"Memory Match",runner:"Neon Runner",match:"Match 3"};
+    let active = "bubble", timers = [], best = {};
+    try { best = JSON.parse(localStorage.getItem("cpArcadeBest") || "{}"); } catch (_) {}
+    const clearTimers = () => { timers.forEach(clearInterval); timers.forEach(clearTimeout); timers=[]; };
+    const later = (fn,ms) => { const t=setTimeout(fn,ms); timers.push(t); return t; };
+    const every = (fn,ms) => { const t=setInterval(fn,ms); timers.push(t); return t; };
+    const saveBest = (game,score) => {
+      best[game]=Math.max(Number(best[game]||0),score);
+      try { localStorage.setItem("cpArcadeBest",JSON.stringify(best)); } catch (_) {}
+      const rec=$("arcadeGameRecord"); if(rec) rec.textContent="Best "+names[game]+": "+best[game]+" points · saved on this device";
+    };
+    const shell = (intro,stats,board,button="Start Game") => {
+      stage.innerHTML='<div class="arcade-instructions">'+intro+'</div><div class="arcade-stats">'+stats+'</div>'+board+'<button type="button" class="btn btn-primary arcade-start" id="arcadeStart">'+button+'</button><p class="arcade-feedback" id="arcadeFeedback">Ready when you are!</p>';
+    };
+    const feedback = (s) => { const el=$("arcadeFeedback"); if(el) el.textContent=s; };
+    function choose(game) {
+      clearTimers(); active=game;
+      hub.querySelectorAll("[data-game]").forEach(b=>b.classList.toggle("active",b.dataset.game===game));
+      const rec=$("arcadeGameRecord"); if(rec) rec.textContent="Best "+names[game]+": "+(best[game]||0)+" points · saved on this device";
+      if(game==="bubble") bubble();
+      if(game==="clean") clean();
+      if(game==="memory") memory();
+      if(game==="runner") runner();
+      if(game==="match") match3();
     }
-    function finishGame() {
-      playing = false;
-      clearInterval(timer);
-      timer = null;
-      target.disabled = true;
-      start.disabled = false;
-      start.textContent = "Play Again";
-      hint.textContent = "Time is up!";
-      result.textContent = "Great effort! You caught " + score + " spark" + (score === 1 ? "" : "s") + ".";
+    function bubble() {
+      shell("Pop as many bubbles as you can in 20 seconds. Tap each bubble!","Score <b id='gScore'>0</b> &nbsp; Time <b id='gTime'>20</b>s","<div class='bubble-field' id='bubbleField'><span class='game-placeholder'>Bubbles will appear here</span></div>");
+      $("arcadeStart").onclick=()=>{
+        clearTimers(); let score=0,left=20; const field=$("bubbleField"); field.innerHTML="";
+        const spawn=()=>{ if(!field)return; const b=document.createElement("button"); b.type="button"; b.className="pop-bubble"; b.textContent="●"; b.style.left=(4+Math.random()*82)+"%"; b.style.top=(4+Math.random()*72)+"%"; b.style.setProperty("--bubble-hue",Math.floor(Math.random()*360)); b.onclick=()=>{score++;$("gScore").textContent=score;b.remove();}; field.appendChild(b); later(()=>b.remove(),2100); };
+        for(let i=0;i<5;i++)spawn(); every(spawn,650);
+        every(()=>{left--;$("gTime").textContent=left;if(left<=0){clearTimers();field.querySelectorAll("button").forEach(b=>b.disabled=true);feedback("Time! You popped "+score+" bubbles.");saveBest("bubble",score);}},1000);
+        $("arcadeStart").disabled=true; feedback("Go! Pop, pop, pop!");
+      };
     }
-    start.addEventListener("click", () => {
-      clearInterval(timer);
-      score = 0;
-      timeLeft = 15;
-      playing = true;
-      scoreEl.textContent = "0";
-      timeEl.textContent = "15";
-      result.textContent = "Go! Catch the glowing spark.";
-      hint.textContent = "Tap the spark!";
-      target.disabled = false;
-      start.disabled = true;
-      start.textContent = "Game Running";
-      moveSpark();
-      timer = setInterval(() => {
-        timeLeft -= 1;
-        timeEl.textContent = String(timeLeft);
-        if (timeLeft <= 0) finishGame();
-      }, 1000);
-    });
-    target.addEventListener("click", () => {
-      if (!playing) return;
-      score += 1;
-      scoreEl.textContent = String(score);
-      moveSpark();
-    });
-    window.addEventListener("resize", () => { if (playing) moveSpark(); });
+    function clean() {
+      shell("Tap every bit of dust and clutter before the timer runs out. Clean the whole room!","Cleaned <b id='gScore'>0</b>/18 &nbsp; Time <b id='gTime'>25</b>s","<div class='clean-room' id='cleanRoom'><span class='room-label'>LIVING ROOM</span></div>");
+      $("arcadeStart").onclick=()=>{
+        clearTimers();let score=0,left=25,room=$("cleanRoom");room.innerHTML='<span class="room-label">LIVING ROOM</span>';
+        const icons=["🧹","🧽","✨","🫧","🧺","🧴"];
+        for(let i=0;i<18;i++){const b=document.createElement("button");b.className="clean-dirt";b.type="button";b.textContent=icons[i%icons.length];b.style.left=(5+Math.random()*82)+"%";b.style.top=(15+Math.random()*70)+"%";b.onclick=()=>{if(b.disabled)return;b.disabled=true;b.classList.add("cleaned");b.textContent="✨";score++;$("gScore").textContent=score;if(score===18){clearTimers();feedback("Room spotless! Perfect cleaning!");saveBest("clean",score);}};room.appendChild(b);}
+        every(()=>{left--;$("gTime").textContent=left;if(left<=0){clearTimers();room.querySelectorAll("button").forEach(b=>b.disabled=true);feedback("Time! You cleaned "+score+" of 18 spots.");saveBest("clean",score);}},1000);
+        $("arcadeStart").disabled=true;feedback("Ready, set, clean!");
+      };
+    }
+    function memory() {
+      shell("Find all 8 matching pairs. Flip two cards at a time.","Pairs <b id='gScore'>0</b>/8","<div class='memory-grid' id='memoryGrid'></div>","Shuffle & Play");
+      const icons=["🧼","🧽","🪣","🧹","🫧","🧤","🧴","✨"];
+      $("arcadeStart").onclick=()=>{
+        clearTimers();let cards=[...icons,...icons].sort(()=>Math.random()-.5),open=[],locked=false,pairs=0,moves=0;
+        const grid=$("memoryGrid");grid.innerHTML="";
+        cards.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="memory-card";b.dataset.value=v;b.dataset.index=i;b.textContent="?";b.onclick=()=>{if(locked||b.classList.contains("matched")||b.classList.contains("flipped"))return;b.classList.add("flipped");b.textContent=v;open.push(b);if(open.length===2){moves++;if(open[0].dataset.value===open[1].dataset.value){open.forEach(x=>x.classList.add("matched"));pairs++;$("gScore").textContent=pairs;open=[];if(pairs===8){feedback("All pairs found in "+moves+" moves!");saveBest("memory",Math.max(1,100-moves));}}else{locked=true;later(()=>{open.forEach(x=>{x.classList.remove("flipped");x.textContent="?";});open=[];locked=false;},700);}}};grid.appendChild(b);});
+        $("arcadeStart").disabled=true;feedback("Good luck! Match all eight pairs.");
+      };
+    }
+    function runner() {
+      shell("Tap JUMP to leap over the neon blocks. How far can you run?","Distance <b id='gScore'>0</b> &nbsp; Best <b id='gBest'>"+(best.runner||0)+"</b>","<div class='runner-track' id='runnerTrack'><span class='runner-player' id='runnerPlayer'>🏃</span><span class='runner-obstacle' id='runnerObstacle'>▰</span><span class='runner-distance'>RUN!</span></div><button type='button' class='btn btn-outline runner-jump' id='runnerJump'>JUMP ⤴</button>");
+      $("arcadeStart").onclick=()=>{
+        clearTimers();let score=0,jumping=false,obX=100,ended=false;const player=$("runnerPlayer"),ob=$("runnerObstacle"),track=$("runnerTrack");
+        $("arcadeStart").disabled=true;feedback("Tap JUMP to avoid the blocks!");
+        const jump=()=>{if(ended||jumping)return;jumping=true;player.classList.add("jumping");later(()=>{jumping=false;player.classList.remove("jumping");},550);};
+        $("runnerJump").onclick=jump;track.onclick=jump;
+        every(()=>{if(ended)return;score++;$("gScore").textContent=score;obX-=5.2;if(obX< -8){obX=100+Math.random()*35;}ob.style.left=obX+"%";if(obX<19&&obX>8&&!jumping){ended=true;clearTimers();feedback("Crash! You ran "+score+" metres. Try again!");saveBest("runner",score);$("arcadeStart").disabled=false;$("arcadeStart").textContent="Run Again";}},100);
+      };
+    }
+    function match3() {
+      shell("Swap two neighbouring gems. Match 3 or more of the same colour to score!","Score <b id='gScore'>0</b>","<div class='match3-grid' id='match3Grid'></div>","New Board");
+      $("arcadeStart").onclick=()=>{
+        clearTimers();let score=0,first=null,grid=$("match3Grid"),cells=[];
+        const gems=["💎","🔷","🟣","🟢","🟡","🔴"];
+        const make=()=>Array.from({length:36},()=>gems[Math.floor(Math.random()*gems.length)]);
+        cells=make();
+        const draw=()=>{grid.innerHTML="";cells.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="match-gem";b.textContent=v;b.dataset.i=i;if(first===i)b.classList.add("selected");b.onclick=()=>tap(i);grid.appendChild(b);});};
+        const findMatches=()=>{let set=new Set();for(let r=0;r<6;r++)for(let c=0;c<6;c++){let i=r*6+c;if(c<4&&cells[i]===cells[i+1]&&cells[i]===cells[i+2]){let n=c;while(n<6&&cells[r*6+n]===cells[i])set.add(r*6+n++);}if(r<4&&cells[i]===cells[i+6]&&cells[i]===cells[i+12]){let n=r;while(n<6&&cells[n*6+c]===cells[i])set.add(n++*6+c);}}return set;};
+        const resolve=()=>{let m=findMatches();if(!m.size)return false;score+=m.size*10;$("gScore").textContent=score;m.forEach(i=>cells[i]=null);for(let c=0;c<6;c++){let col=[];for(let r=5;r>=0;r--)if(cells[r*6+c])col.push(cells[r*6+c]);while(col.length<6)col.push(gems[Math.floor(Math.random()*gems.length)]);for(let r=5;r>=0;r--)cells[r*6+c]=col[5-r];}return true;};
+        const tap=(i)=>{if(first===null){first=i;draw();return;}if(first===i){first=null;draw();return;}let adjacent=Math.abs(first-i)===6||(Math.floor(first/6)===Math.floor(i/6)&&Math.abs(first-i)===1);if(!adjacent){first=i;draw();return;}[cells[first],cells[i]]=[cells[i],cells[first]];first=null;if(!resolve())[cells[i],cells[0]]=[cells[0],cells[i]];while(resolve()){}draw();saveBest("match",score);};
+        while(resolve()){}draw();$("arcadeStart").disabled=true;feedback("Select a gem, then a neighbour to swap.");
+      };
+    }
+    hub.querySelectorAll("[data-game]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.game)));
+    choose("bubble");
   })();
-
   /* Interactive lamp pull-cord: each pull toggles the lamp and cycles the site accent. */
   const lampThemes = ["teal", "blue", "violet"];
   let lampThemeIndex = 0;
