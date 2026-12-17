@@ -1275,7 +1275,7 @@
       const dt=Math.min((now-last)/1000,.05);last=now;
       const elapsed=now-started,left=Math.max(0,Math.ceil((duration-elapsed)/1000));
       $("raceTime").textContent=left;
-      score=Math.floor(elapsed/100);$("raceScore").textContent=score;
+      score=Math.floor(elapsed/1000);$("raceScore").textContent=score;
       obstacleData.forEach((ob,i)=>{
         ob.y+=ob.speed*dt;
         if(ob.y>track.clientHeight+45){ob.y=-70-Math.random()*100;ob.lane=Math.floor(Math.random()*3);ob.speed=185+Math.random()*85;}
