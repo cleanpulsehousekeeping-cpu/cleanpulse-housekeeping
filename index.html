@@ -125,6 +125,13 @@
 
         <label class="reward-use-option"><input type="checkbox" id="useRewardPoints" checked> Use my game points (up to your current limit off; starts at ₹10, max ₹100)</label>
         <p class="reward-use-hint" id="rewardUseHint">Your available game-point discount will appear here.</p>
+        <section class="booking-bill-preview" id="bookingBillPreview" aria-live="polite">
+          <h3>Booking Bill Preview</h3>
+          <div><span>Service price</span><strong id="previewBase">Select a plan</strong></div>
+          <div><span>Game points discount</span><strong id="previewReward">−₹0</strong></div>
+          <div class="bill-preview-total"><span>Estimated payable</span><strong id="previewFinal">—</strong></div>
+          <p id="previewCouponNote">Any coupon discount will be validated when you submit the booking.</p>
+        </section>
 
         <button class="btn btn-primary btn-full" type="submit">Submit Booking</button>
         <p class="form-message" id="bookingMsg" aria-live="polite"></p>
