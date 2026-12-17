@@ -379,7 +379,8 @@
         emailRedirectTo: "https://cleanpulsehousekeeping-cpu.github.io/cleanpulse-housekeeping/",
         data: {
           full_name: name,
-          phone
+          phone,
+          referral_code: String(v.referral_code || new URLSearchParams(window.location.search).get("ref") || "").trim().toUpperCase()
         }
       }
     });
@@ -504,6 +505,10 @@
 
     currentUser = data.user || null;
     isAdmin = currentUser?.app_metadata?.role === "admin";
+    if (currentUser && !isAdmin && currentUser.user_metadata?.referral_code) {
+      const { error: referralError } = await db.rpc("cp_claim_referral", { p_referral_code: String(currentUser.user_metadata.referral_code).toUpperCase() });
+      if (referralError && !/already|invalid|self/i.test(referralError.message)) console.warn("Referral claim:", referralError.message);
+    }
     applySiteTheme();
 
     // Admin panel remains hidden unless role is verified.
@@ -613,7 +618,7 @@
     if ($("rewardPointsBalance")) $("rewardPointsBalance").textContent = points.toLocaleString("en-IN") + " Points";
     if ($("rewardRupeeBalance")) $("rewardRupeeBalance").textContent = "Worth " + money(points / 100);
     if ($("rewardTotalEarned")) $("rewardTotalEarned").textContent = Number(customerRewardWallet.total_earned || 0).toLocaleString("en-IN") + " total earned";
-    if ($("rewardUseHint")) $("rewardUseHint").textContent = "Available discount: up to " + money(Math.min(10, points / 100)) + " on this booking.";
+    if ($("rewardUseHint")) $("rewardUseHint").textContent = "Available discount: up to " + money(Math.min(100, points / 100)) + " on this booking.";
   }
 
   async function loadCustomer() {
@@ -687,7 +692,7 @@
     message("bookingMsg", "Submitting your booking...");
 
     const rewardPoints = $("useRewardPoints")?.checked
-      ? Math.min(1000, Number(customerRewardWallet.points_balance || 0))
+      ? Math.min(10000, Number(customerRewardWallet.points_balance || 0))
       : 0;
     const { error } = await db.rpc("cp_create_booking_with_rewards", {
       p_plan_id: planId,
@@ -1211,7 +1216,7 @@
     hub.dataset.arcadeReady="yes";
     const record=$("arcadeGameRecord");
     if(record)record.textContent="Survive 25 seconds without crashing to earn 10 points · 100 points = ₹1";
-    stage.innerHTML='<div class="arcade-instructions">Use the LEFT and RIGHT buttons to steer. Avoid the traffic for 25 seconds to win 10 reward points.</div><div class="arcade-stats">Time left <b id="raceTime">25</b><span> · Score </span><b id="raceScore">0</b></div><div class="race-track" id="raceTrack"><div class="race-road-mark"></div><div class="race-player" id="racePlayer">🚗</div><div class="race-obstacle" id="raceObstacle">🚙</div><div class="race-obstacle race-obstacle-two" id="raceObstacleTwo">🚕</div><span class="race-lane-label">CLEANPULSE RACING</span></div><div class="race-controls"><button type="button" class="btn btn-outline" id="raceLeft">◀ LEFT</button><button type="button" class="btn btn-outline" id="raceRight">RIGHT ▶</button></div><button type="button" class="btn btn-primary arcade-start" id="arcadeStart">Start Car Racing</button><p class="arcade-feedback" id="arcadeFeedback">Ready, driver?</p>';
+    stage.innerHTML='<div class="arcade-instructions">Use the LEFT and RIGHT buttons to steer. Avoid the traffic for 25 seconds to win 10 reward points.</div><div class="arcade-stats">Time left <b id="raceTime">25</b><span> · Score </span><b id="raceScore">0</b></div><div class="race-track" id="raceTrack"><div class="race-road-mark"></div><div class="race-car race-player" id="racePlayer" aria-label="Your car"></div><div class="race-car race-obstacle" id="raceObstacle" aria-label="Traffic car"></div><div class="race-car race-obstacle race-obstacle-two" id="raceObstacleTwo" aria-label="Traffic car"></div><span class="race-lane-label">CLEANPULSE RACING</span></div><div class="race-controls"><button type="button" class="btn btn-outline" id="raceLeft">◀ LEFT</button><button type="button" class="btn btn-outline" id="raceRight">RIGHT ▶</button></div><button type="button" class="btn btn-primary arcade-start" id="arcadeStart">Start Car Racing</button><p class="arcade-feedback" id="arcadeFeedback">Ready, driver?</p>';
     const track=$("raceTrack"),player=$("racePlayer"),obstacles=[$("raceObstacle"),$("raceObstacleTwo")];
     const feedback=(s,bad=false)=>{const e=$("arcadeFeedback");if(e){e.textContent=s;e.classList.toggle("is-error",bad);}};
     let lane=1,active=false,started=0,last=0,raf=0,score=0,obstacleData=[];
