@@ -738,8 +738,9 @@
     const { data: capData, error: capError } = await db.rpc("cp_get_my_reward_discount_cap");
     if (capError) { message("bookingMsg", "Could not check your reward discount limit: " + capError.message, true); return; }
     const currentCap = Math.max(10, Math.min(100, Number(capData || 10)));
-    const rewardPoints = $("useRewardPoints")?.checked
-      ? Math.min(currentCap * 100, Number(customerRewardWallet.points_balance || 0))
+    const availablePoints = Math.min(currentCap * 100, Number(customerRewardWallet.points_balance || 0));
+    const rewardPoints = $("useRewardPoints")?.checked && availablePoints >= 500
+      ? availablePoints
       : 0;
     const { error } = await db.rpc("cp_create_booking_with_rewards", {
       p_plan_id: planId,
