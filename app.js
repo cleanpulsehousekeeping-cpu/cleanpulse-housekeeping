@@ -640,7 +640,7 @@
       '</b><span class="badge">' + escapeHTML(booking.status || "Pending") +
       '</span><p>' + escapeHTML(booking.address || "") +
       '</p><p>Date: ' + escapeHTML(booking.start_date || "To be confirmed") +
-      '</p><p>Estimated amount: ' + money(booking.final_amount) + '</p>' +
+      '</p><p>Discount: ' + money(booking.discount_amount || 0) + '</p><p><strong>Final bill after discount: ' + money(booking.final_amount) + '</strong></p>' +
       (Number(booking.reward_discount_amount || 0) > 0 ? '<p class="reward-applied">Game reward used: ' + money(booking.reward_discount_amount) + ' (' + Number(booking.reward_points_used || 0) + ' points)</p>' : '') +
       '</article>').join("") : "<p>No bookings yet.</p>";
     await loadRewardWallet();
