@@ -98,15 +98,9 @@
           </div>
           <div class="member-mini-game" id="memberMiniGame" aria-label="CleanPulse game arcade">
             <div class="mini-game-top"><span class="eyebrow">CLEANPULSE GAME ARCADE</span><span class="mini-game-spark">✦</span></div>
-            <h3>Choose Your Game</h3>
-            <p>Five quick games. Play, beat your best score and have fun!</p>
-            <div class="arcade-game-picker" role="group" aria-label="Choose a game">
-              <button type="button" class="arcade-game-choice active" data-game="bubble">🫧 Bubble Pop</button>
-              <button type="button" class="arcade-game-choice" data-game="clean">🧹 Cleaning Rush</button>
-              <button type="button" class="arcade-game-choice" data-game="memory">🧠 Memory Match</button>
-              <button type="button" class="arcade-game-choice" data-game="runner">⚡ Neon Runner</button>
-              <button type="button" class="arcade-game-choice" data-game="match">💎 Match 3</button>
-            </div>
+            <h3>Match 3 — Play & Earn</h3>
+            <p>Play the gem game and earn reward points for your next housekeeping booking.</p>
+            <div class="reward-wallet" aria-live="polite"><span>YOUR REWARD WALLET</span><strong id="rewardPointsBalance">0 Points</strong><b id="rewardRupeeBalance">Worth ₹0</b><small id="rewardTotalEarned">0 total earned</small></div>
             <div class="arcade-game-stage" id="arcadeGameStage" aria-live="polite"></div>
             <p class="arcade-game-record" id="arcadeGameRecord">Your best scores stay on this device.</p>
           </div>
@@ -244,6 +238,9 @@
 
         <label for="couponCode">Welcome Coupon (Optional)</label>
         <input id="couponCode" name="coupon_code" type="text" placeholder="Enter coupon code">
+
+        <label class="reward-use-option"><input type="checkbox" id="useRewardPoints" checked> Use my game points (up to ₹10 off)</label>
+        <p class="reward-use-hint" id="rewardUseHint">Your available game-point discount will appear here.</p>
 
         <button class="btn btn-primary btn-full" type="submit">Submit Booking</button>
         <p class="form-message" id="bookingMsg" aria-live="polite"></p>
@@ -524,7 +521,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="app.js?v=customer-mini-game-after-login-20261217"></script>
+<script src="app.js?v=match3-rewards-wallet-20261217"></script>
 </body>
             </html>
             
