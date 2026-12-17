@@ -1887,3 +1887,17 @@ body[data-site-theme] .btn-outline { color:var(--cp-accent-2) !important; border
 .match-gem{aspect-ratio:1;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:#142c3b;font-size:clamp(17px,5vw,25px);cursor:pointer}
 .match-gem.selected{outline:2px solid #ffe08a;background:#31556a;transform:scale(.94)}
 @media(max-width:640px){.arcade-game-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.bubble-field,.clean-room{height:190px}.member-mini-game{padding:18px 14px}}
+
+
+/* Match 3 rewards wallet and booking redemption */
+.reward-wallet{display:grid;gap:5px;margin:14px 0 18px;padding:18px;border:1px solid rgba(86,226,216,.38);border-radius:16px;background:linear-gradient(135deg,rgba(15,67,78,.72),rgba(24,35,75,.72));text-align:center}
+.reward-wallet>span{font-size:11px;letter-spacing:.16em;font-weight:800;color:#79e8df}
+.reward-wallet>strong{font-size:28px;color:#f2d17c}
+.reward-wallet>b{font-size:16px;color:#eaf8f5}
+.reward-wallet>small{color:#a8c6c8}
+.reward-use-option{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px;border:1px solid rgba(80,210,200,.35);border-radius:12px;color:#eaf8f5;font-weight:700}
+.reward-use-option input{width:20px;height:20px;accent-color:#19b9ad}
+.reward-use-hint,.reward-applied{color:#72d9cd;font-size:13px}
+.arcade-instructions{color:#b9d5d4;line-height:1.6}
+.arcade-finish{width:100%;margin-top:8px}
+.arcade-feedback.is-error{color:#ff9b9b}
