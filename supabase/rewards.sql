@@ -94,7 +94,10 @@ begin
   select least(100, 10 + 10 * count(*))::numeric(10,2)
     into v_discount_cap from public.cp_referrals
     where referrer_user_id = v_user and completed_at is not null;
-  if v_points < 0 or v_points > (v_discount_cap * 100)::integer then
+  if v_points < 0 or (v_points > 0 and v_points < 500) then
+    raise exception 'At least 500 points (₹5) are required to redeem game points.';
+  end if;
+  if v_points > (v_discount_cap * 100)::integer then
     raise exception 'Your current referral discount limit is ₹%.', v_discount_cap;
   end if;
   insert into public.customer_reward_wallets(user_id) values (v_user) on conflict (user_id) do nothing;
