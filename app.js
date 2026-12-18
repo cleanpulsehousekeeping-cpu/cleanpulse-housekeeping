@@ -1074,7 +1074,38 @@
   async function renderAdminCustomers(rows) {
     const host = $("adminCustomersList");
     if (!host) return;
-    host.innerHTML = rows.length ? rows.map((x) => `<article class="history-item"><b>${escapeHTML(x.full_name || x.email || "Customer")}</b><p>${escapeHTML(x.phone || "")} · ${escapeHTML(x.email || "")}</p></article>`).join("") : "<p>No customer profiles found.</p>";
+    host.innerHTML = rows.length ? rows.map((x) => `
+      <article class="history-item admin-customer-row">
+        <div><b>${escapeHTML(x.full_name || x.email || "Customer")}</b>
+        <p>${escapeHTML(x.phone || "")} · ${escapeHTML(x.email || "")}</p></div>
+        ${String(x.id) !== String(currentUser?.id) ? `<button type="button" class="btn btn-outline btn-small" data-delete-customer="${escapeHTML(x.id)}" style="border-color:#c62828;color:#c62828">Delete Account</button>` : '<span class="eyebrow">Current admin</span>'}
+      </article>`).join("") : "<p>No customer profiles found.</p>";
+    host.querySelectorAll("[data-delete-customer]").forEach((button) => {
+      button.addEventListener("click", () => deleteCustomerAccount(button.dataset.deleteCustomer));
+    });
+  }
+
+  async function deleteCustomerAccount(userId) {
+    if (!isAdmin || !userId || String(userId) === String(currentUser?.id)) return;
+    const customer = adminCustomers.find((x) => String(x.id) === String(userId));
+    const label = customer?.full_name || customer?.email || "this customer";
+    const approved = window.confirm(
+      `Permanently delete ${label}'s account? They will no longer be able to log in. This action cannot be undone.`
+    );
+    if (!approved) return;
+
+    const buttons = document.querySelectorAll(`[data-delete-customer="${CSS.escape(String(userId))}"]`);
+    buttons.forEach((button) => { button.disabled = true; button.textContent = "Deleting…"; });
+    const { data, error } = await db.functions.invoke("admin-delete-user", {
+      body: { user_id: userId }
+    });
+    if (error || data?.error) {
+      notify("Account could not be deleted: " + (data?.error || error?.message || "Unknown error"));
+      buttons.forEach((button) => { button.disabled = false; button.textContent = "Delete Account"; });
+      return;
+    }
+    notify("Customer account deleted successfully.");
+    await loadAdmin();
   }
 
 
