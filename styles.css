@@ -1994,3 +1994,18 @@ body[data-site-theme] .btn-outline { color:var(--cp-accent-2) !important; border
   text-decoration: underline;
   cursor: pointer;
 }
+
+
+/* Admin Website Analytics */
+.analytics-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.analytics-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.analytics-controls select{min-height:40px;border:1px solid var(--border-color,#d7e2ea);border-radius:10px;padding:8px 10px;background:var(--card-bg,#fff);color:inherit}
+.ga4-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 24px}
+.ga4-stat-card{padding:18px;border:1px solid var(--border-color,#d7e2ea);border-radius:14px;background:var(--card-bg,#fff);display:flex;flex-direction:column;gap:8px}
+.ga4-stat-card span{font-size:.88rem;color:var(--muted,#64748b)}
+.ga4-stat-card strong{font-size:1.8rem;color:var(--primary,#0B3B60);font-variant-numeric:tabular-nums}
+.ga4-top-pages{display:grid;gap:8px}
+.ga4-page-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border-color,#d7e2ea);border-radius:10px;overflow-wrap:anywhere}
+.ga4-page-row strong{white-space:nowrap}
+.analytics-updated{display:block;margin-top:14px;color:var(--muted,#64748b)}
+@media(max-width:560px){.ga4-stat-grid{grid-template-columns:1fr}.ga4-stat-card{padding:14px}.analytics-panel-heading{align-items:flex-start}}
