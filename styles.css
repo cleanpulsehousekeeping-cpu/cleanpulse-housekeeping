@@ -1977,3 +1977,20 @@ body[data-site-theme] .btn-outline { color:var(--cp-accent-2) !important; border
 
 /* Basic form spam honeypots: visually hidden from people, still present in form markup */
 .cp-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+
+
+/* Visible password recovery link on the customer login form */
+.forgot-password-link {
+  display: block;
+  width: 100%;
+  margin: 8px 0 14px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #008B9A;
+  font: inherit;
+  font-weight: 700;
+  text-align: right;
+  text-decoration: underline;
+  cursor: pointer;
+}
