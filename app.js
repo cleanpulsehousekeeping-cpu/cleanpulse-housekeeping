@@ -1577,7 +1577,16 @@
     const { data, error } = await db.functions.invoke("ga4-analytics", { body: { range } });
     if (button) { button.disabled = false; button.textContent = "Refresh"; }
     if (error || data?.error) {
-      message("ga4AnalyticsMsg", data?.error || error?.message || "Could not load analytics.", true);
+      let detail = data?.error || "";
+      if (!detail && error?.context) {
+        try {
+          const responseBody = await error.context.clone().json();
+          detail = responseBody?.error || responseBody?.message || "";
+        } catch {
+          try { detail = await error.context.clone().text(); } catch { /* keep fallback */ }
+        }
+      }
+      message("ga4AnalyticsMsg", detail || error?.message || "Could not load analytics.", true);
       return;
     }
     $("ga4Users").textContent = Number(data.activeUsers || 0).toLocaleString("en-IN");
