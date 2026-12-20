@@ -428,6 +428,7 @@
 
         <div class="admin-tabs" id="adminTabs">
           <button type="button" class="admin-tab active" data-tab="overview">Overview</button>
+          <button type="button" class="admin-tab" data-tab="analytics">Website Views</button>
           <button type="button" class="admin-tab" data-tab="pricing">Pricing</button>
           <button type="button" class="admin-tab" data-tab="bookings">Bookings</button>
           <button type="button" class="admin-tab" data-tab="staff">Staff</button>
@@ -441,6 +442,25 @@
           <h3>Dashboard Overview</h3>
           <h4>Recent Activity</h4>
           <div id="adminRecentActivity"></div>
+        </div>
+
+        <div class="admin-panel hidden" data-panel="analytics">
+          <div class="analytics-panel-heading">
+            <div><h3>Website Analytics</h3><p>Google Analytics data inside your CleanPulse Admin Dashboard.</p></div>
+            <div class="analytics-controls">
+              <select id="ga4Range" aria-label="Analytics date range"><option value="7days">Last 7 days</option><option value="30days">Last 30 days</option></select>
+              <button type="button" class="btn btn-primary btn-small" id="refreshGa4Btn">Refresh</button>
+            </div>
+          </div>
+          <p class="form-message" id="ga4AnalyticsMsg" aria-live="polite">Secure Google Analytics connection is being set up.</p>
+          <div class="ga4-stat-grid">
+            <article class="ga4-stat-card"><span>Visitors</span><strong id="ga4Users">—</strong></article>
+            <article class="ga4-stat-card"><span>Visits</span><strong id="ga4Sessions">—</strong></article>
+            <article class="ga4-stat-card"><span>Page Views</span><strong id="ga4PageViews">—</strong></article>
+          </div>
+          <h4>Most Viewed Pages</h4>
+          <div id="ga4TopPages" class="ga4-top-pages"><p>Analytics data will appear here after secure connection is configured.</p></div>
+          <small id="ga4UpdatedAt" class="analytics-updated"></small>
         </div>
 
         <div class="admin-panel hidden" data-panel="pricing">
