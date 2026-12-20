@@ -132,8 +132,18 @@
             Continue with Google
           </button>
           <p class="form-message" id="authMsg" aria-live="polite"></p>
+          <button class="btn btn-text btn-full" id="forgotPasswordBtn" type="button">Forgot Password?</button>
+          <p class="form-message hidden" id="forgotPasswordMsg" aria-live="polite"></p>
+          <button class="btn btn-outline btn-full hidden" id="sendResetEmailBtn" type="button">Send Password Reset Link</button>
           <button class="btn btn-outline btn-full hidden" id="resendConfirmationBtn" type="button">Resend Confirmation Email</button>
         </form>
+        <div class="form-card hidden" id="passwordRecoveryBox">
+          <h3>Set a New Password</h3>
+          <label for="newCustomerPassword">New Password</label>
+          <input id="newCustomerPassword" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" required>
+          <button class="btn btn-primary btn-full" id="saveNewPasswordBtn" type="button">Update Password</button>
+          <p class="form-message" id="passwordRecoveryMsg" aria-live="polite"></p>
+        </div>
       </div>
 
       <div class="customer-dashboard hidden" id="customerDash">
