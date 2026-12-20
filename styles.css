@@ -1951,3 +1951,25 @@ body[data-site-theme] .btn-outline { color:var(--cp-accent-2) !important; border
 .booking-bill-preview .bill-preview-total{margin-top:7px;border:0;font-size:18px;color:#fff;font-weight:800}
 .booking-bill-preview .bill-preview-total strong{color:#9cece4;font-size:22px}
 .booking-bill-preview p{margin:9px 0 0;color:#b9d9d5;font-size:12px;line-height:1.5}
+
+
+/* Legal pages, footer navigation and privacy-first cookie preferences */
+.footer-legal{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.footer-legal a,.cookie-consent a{color:var(--teal,#008b9a);text-decoration:underline;text-underline-offset:3px}
+.cookie-consent[hidden]{display:none!important}
+.cookie-consent{position:fixed;z-index:9999;left:16px;right:16px;bottom:16px;max-width:900px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fff;color:#16354b;border:1px solid #dce9ef;border-radius:16px;box-shadow:0 18px 50px #0b3b6030}
+.cookie-consent-copy{flex:1;min-width:0}
+.cookie-consent-copy strong{display:block;font-size:1rem;margin-bottom:4px}
+.cookie-consent-copy p{margin:0;font-size:.9rem;line-height:1.5}
+.cookie-consent-actions{display:flex;flex-wrap:wrap;gap:8px}
+.cookie-consent-actions .btn{white-space:nowrap}
+.legal-page{min-height:65vh;padding:54px 0}
+.legal-content{max-width:860px;margin:0 auto;background:#fff;border:1px solid #dce9ef;border-radius:18px;padding:clamp(22px,4vw,42px);box-shadow:0 12px 36px #0b3b6010}
+.legal-content h1{color:#0b3b60;margin:0 0 12px}
+.legal-content h2{color:#0b3b60;margin:28px 0 8px;font-size:1.2rem}
+.legal-content p,.legal-content li{line-height:1.75;color:#35566b}
+.legal-back{display:inline-block;margin-bottom:20px;color:#008b9a}
+.not-found{min-height:75vh;display:grid;place-items:center;text-align:center;padding:40px 20px}
+.not-found h1{font-size:clamp(3rem,12vw,6rem);line-height:1;margin:0;color:#0b3b60}
+.not-found p{max-width:520px;line-height:1.7;color:#557184}
+@media(max-width:680px){.cookie-consent{left:10px;right:10px;bottom:10px;display:block;padding:16px}.cookie-consent-actions{margin-top:12px}.cookie-consent-actions .btn{flex:1}.footer-inner{gap:12px;align-items:flex-start}}
