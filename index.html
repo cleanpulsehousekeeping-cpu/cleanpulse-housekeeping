@@ -122,6 +122,7 @@
 
           <label for="customerPassword">Password</label>
           <input id="customerPassword" name="password" type="password" minlength="6" placeholder="At least 6 characters" required>
+          <button class="forgot-password-link" id="forgotPasswordBtn" type="button">Forgot Password?</button>
 
           <div class="auth-actions">
             <button class="btn btn-primary" id="createAccountBtn" type="submit">Create Account</button>
@@ -132,7 +133,7 @@
             Continue with Google
           </button>
           <p class="form-message" id="authMsg" aria-live="polite"></p>
-          <button class="btn btn-outline btn-full" id="forgotPasswordBtn" type="button">Forgot Password?</button>
+          
           <p class="form-message hidden" id="forgotPasswordMsg" aria-live="polite"></p>
           <button class="btn btn-outline btn-full hidden" id="sendResetEmailBtn" type="button">Send Password Reset Link</button>
           <button class="btn btn-outline btn-full hidden" id="resendConfirmationBtn" type="button">Resend Confirmation Email</button>
@@ -606,7 +607,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="app.js?v=password-reset-20261220"></script>
+<script src="app.js?v=password-reset-fix-20261220"></script>
 <script>
 (function () {
   const banner = document.getElementById('cookieConsent');
