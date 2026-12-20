@@ -4,19 +4,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07131b">
-  <meta name="description" content="CleanPulse Housekeeping provides daily and monthly housekeeping staff in Cooch Behar, West Bengal.">
-  <title>CleanPulse Housekeeping | Professional Staff Services</title>
+  <meta name="theme-color" content="#0B3B60">
+  <meta name="description" content="CleanPulse Housekeeping provides reliable daily and monthly housekeeping staff for homes, offices and shops in Cooch Behar, West Bengal.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cleanpulsehousekeeping-cpu.github.io/cleanpulse-housekeeping/">
+  <title>CleanPulse Housekeeping | Daily & Monthly Staff in Cooch Behar</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanPulse Housekeeping">
+  <meta property="og:title" content="CleanPulse Housekeeping | Trusted Staff in Cooch Behar">
+  <meta property="og:description" content="Daily and monthly housekeeping staff for homes, offices and shops in Cooch Behar.">
+  <meta property="og:url" content="https://cleanpulsehousekeeping-cpu.github.io/cleanpulse-housekeeping/">
+  <meta property="og:image" content="https://cleanpulsehousekeeping-cpu.github.io/cleanpulse-housekeeping/social-preview.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CleanPulse Housekeeping">
+  <meta name="twitter:description" content="Reliable housekeeping staff in Cooch Behar.">
+  <meta name="twitter:image" content="https://cleanpulsehousekeeping-cpu.github.io/cleanpulse-housekeeping/social-preview.svg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=legal-cookie-seo-20261220">
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-54RM00C2YW"></script>
+  <!-- Google Analytics 4: analytics remains off until consent is given -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    let cpAnalyticsConsent = 'denied';
+    try { cpAnalyticsConsent = localStorage.getItem('cleanpulse-cookie-consent') === 'accepted' ? 'granted' : 'denied'; } catch (_) {}
+    gtag('consent', 'default', {analytics_storage: cpAnalyticsConsent, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
     gtag('js', new Date());
-    gtag('config', 'G-54RM00C2YW');
+    gtag('config', 'G-54RM00C2YW', {send_page_view: cpAnalyticsConsent === 'granted'});
   </script>
-  <link rel="stylesheet" href="styles.css?v=bill-preview-20261217">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-54RM00C2YW"></script>
 </head>
 <body>
 
@@ -539,16 +555,42 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div><strong>CleanPulse Housekeeping</strong><p>Reliable housekeeping staff in Cooch Behar.</p></div>
+    <div><strong>CleanPulse Housekeeping</strong><p>Reliable housekeeping staff in Cooch Behar.</p>
+      <nav class="footer-legal" aria-label="Legal links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></nav>
+    </div>
     <p>© <span id="year"></span> CleanPulse Housekeeping. All rights reserved.</p>
   </div>
 </footer>
+
+<section class="cookie-consent" id="cookieConsent" role="dialog" aria-live="polite" aria-label="Cookie preferences" hidden>
+  <div class="cookie-consent-copy"><strong>Cookie preferences</strong><p>We use Google Analytics only if you allow analytics cookies. Essential website functions work without them. Read our <a href="privacy.html">Privacy Policy</a>.</p></div>
+  <div class="cookie-consent-actions"><button type="button" class="btn btn-outline" id="cookieReject">Reject optional</button><button type="button" class="btn btn-primary" id="cookieAccept">Accept analytics</button></div>
+</section>
 
 <a class="whatsapp-float" id="floatingWhatsApp" href="https://wa.me/917477569655" target="_blank" rel="noopener">WhatsApp</a>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="app.js?v=referral-tier-bill-2"></script>
+<script>
+(function () {
+  const banner = document.getElementById('cookieConsent');
+  if (!banner) return;
+  let choice = null;
+  try { choice = localStorage.getItem('cleanpulse-cookie-consent'); } catch (_) {}
+  if (!choice) banner.hidden = false;
+  function saveConsent(value) {
+    try { localStorage.setItem('cleanpulse-cookie-consent', value); } catch (_) {}
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {analytics_storage: value === 'accepted' ? 'granted' : 'denied'});
+      if (value === 'accepted') window.gtag('event', 'page_view');
+    }
+    banner.hidden = true;
+  }
+  document.getElementById('cookieAccept')?.addEventListener('click', () => saveConsent('accepted'));
+  document.getElementById('cookieReject')?.addEventListener('click', () => saveConsent('rejected'));
+})();
+</script>
 </body>
             </html>
             
