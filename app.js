@@ -1565,9 +1565,35 @@
     await loadStaff();
   }
 
+  async function loadGa4Analytics() {
+    if (!db || !isAdmin || !currentUser) return;
+    const button = $("refreshGa4Btn");
+    const range = $("ga4Range")?.value === "30days" ? "30days" : "7days";
+    if (button) { button.disabled = true; button.textContent = "Loading…"; }
+    message("ga4AnalyticsMsg", "Loading website analytics…");
+    const { data, error } = await db.functions.invoke("ga4-analytics", { body: { range } });
+    if (button) { button.disabled = false; button.textContent = "Refresh"; }
+    if (error || data?.error) {
+      message("ga4AnalyticsMsg", data?.error || error?.message || "Could not load analytics.", true);
+      return;
+    }
+    $("ga4Users").textContent = Number(data.activeUsers || 0).toLocaleString("en-IN");
+    $("ga4Sessions").textContent = Number(data.sessions || 0).toLocaleString("en-IN");
+    $("ga4PageViews").textContent = Number(data.pageViews || 0).toLocaleString("en-IN");
+    const pages = Array.isArray(data.topPages) ? data.topPages : [];
+    $("ga4TopPages").innerHTML = pages.length
+      ? pages.map((page) => `<div class="ga4-page-row"><span>${escapeHTML(page.path)}</span><strong>${Number(page.views || 0).toLocaleString("en-IN")}</strong></div>`).join("")
+      : "<p>No page-view data for this period yet.</p>";
+    $("ga4UpdatedAt").textContent = data.generatedAt
+      ? "Updated: " + new Date(data.generatedAt).toLocaleString("en-IN")
+      : "";
+    message("ga4AnalyticsMsg", "Analytics data loaded successfully.");
+  }
+
   function switchAdminTab(tab) {
     document.querySelectorAll("[data-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.panel !== tab));
     document.querySelectorAll("[data-tab]").forEach((button) => button.classList.toggle("active", button.dataset.tab === tab));
+    if (tab === "analytics") loadGa4Analytics();
   }
 
   $("inquiryForm")?.addEventListener("submit", submitInquiry);
