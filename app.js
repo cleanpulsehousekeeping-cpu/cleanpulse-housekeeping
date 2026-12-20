@@ -364,8 +364,15 @@
     document.querySelectorAll(".signup-only").forEach((field) => { field.style.display = signup ? "" : "none"; });
     const create = $("createAccountBtn");
     const login = $("loginBtn");
+    const forgot = $("forgotPasswordBtn");
     if (create) create.style.display = signup ? "" : "none";
     if (login) login.style.display = signup ? "none" : "";
+    if (forgot) forgot.style.display = signup ? "none" : "";
+    if (signup) {
+      hide("forgotPasswordMsg");
+      hide("sendResetEmailBtn");
+      hide("passwordRecoveryBox");
+    }
     $("showLoginTab")?.classList.toggle("active", !signup);
     $("showSignupTab")?.classList.toggle("active", signup);
     message("authMsg", "");
@@ -517,6 +524,54 @@
       return;
     }
     message("authMsg", "Confirmation email requested. Check your Inbox and Spam folder.");
+  }
+
+  /* PASSWORD RESET FLOW */
+  async function requestPasswordReset() {
+    const email = String($("customerEmail")?.value || "").trim();
+    if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+      message("forgotPasswordMsg", "Enter your registered email address first.", true);
+      show("forgotPasswordMsg");
+      $("customerEmail")?.focus();
+      return;
+    }
+    if (!db) { message("forgotPasswordMsg", "Database is not connected.", true); show("forgotPasswordMsg"); return; }
+    const button = $("sendResetEmailBtn");
+    if (button) { button.disabled = true; button.textContent = "Sending..."; }
+    message("forgotPasswordMsg", "Sending password reset link...");
+    show("forgotPasswordMsg");
+    const redirectTo = window.location.origin + window.location.pathname + "#customer";
+    const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo });
+    if (button) { button.disabled = false; button.textContent = "Send Password Reset Link"; }
+    if (error) {
+      message("forgotPasswordMsg", "Could not send reset email: " + error.message, true);
+      return;
+    }
+    message("forgotPasswordMsg", "Password reset link sent. Check your Inbox and Spam folder.");
+  }
+
+  async function saveRecoveredPassword() {
+    const password = String($("newCustomerPassword")?.value || "");
+    if (password.length < 6) {
+      message("passwordRecoveryMsg", "Password must be at least 6 characters.", true);
+      return;
+    }
+    const button = $("saveNewPasswordBtn");
+    if (button) { button.disabled = true; button.textContent = "Updating..."; }
+    const { error } = await db.auth.updateUser({ password });
+    if (button) { button.disabled = false; button.textContent = "Update Password"; }
+    if (error) {
+      message("passwordRecoveryMsg", "Could not update password: " + error.message, true);
+      return;
+    }
+    $("newCustomerPassword").value = "";
+    hide("passwordRecoveryBox");
+    message("authMsg", "Password updated successfully. You can now log in with your new password.");
+    await db.auth.signOut();
+    currentUser = null;
+    isAdmin = false;
+    show("customerAuthBox");
+    setAuthMode("login");
   }
 
   /* =========================================
@@ -1523,6 +1578,13 @@
   $("loginBtn")?.addEventListener("click", customerLogin);
   $("resendConfirmationBtn")?.addEventListener("click", resendConfirmationEmail);
   $("customerEmail")?.addEventListener("input", restoreResendCooldown);
+  $("forgotPasswordBtn")?.addEventListener("click", () => {
+    show("forgotPasswordMsg");
+    show("sendResetEmailBtn");
+    message("forgotPasswordMsg", "Enter your registered email above, then request a reset link.");
+  });
+  $("sendResetEmailBtn")?.addEventListener("click", requestPasswordReset);
+  $("saveNewPasswordBtn")?.addEventListener("click", saveRecoveredPassword);
   $("googleLoginBtn")?.addEventListener("click", googleLogin);
   $("adminLoginForm")?.addEventListener("submit", adminLogin);
   $("bookingForm")?.addEventListener("submit", submitBooking);
@@ -1695,9 +1757,14 @@
     }
     await loadSettings();
     await loadPlans();
-    db.auth.onAuthStateChange((_event, session) => {
+    db.auth.onAuthStateChange((event, session) => {
       currentUser = session?.user || null;
       if (session) hide("resendConfirmationBtn");
+      if (event === "PASSWORD_RECOVERY") {
+        hide("customerAuthBox");
+        show("passwordRecoveryBox");
+        message("passwordRecoveryMsg", "Enter your new password below.");
+      }
       setTimeout(() => refreshAuth(), 0);
     });
     await refreshAuth();
