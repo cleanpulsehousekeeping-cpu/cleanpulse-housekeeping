@@ -622,6 +622,7 @@
     }
 
     clearAuthFailures(email);
+    hide("resendConfirmationBtn");
     message("authMsg", "Login successful.");
     await refreshAuth();
   }
@@ -668,6 +669,7 @@
 
     currentUser = null;
     isAdmin = false;
+    hide("resendConfirmationBtn");
     hide("customerDash");
     hide("booking");
     hide("adminDashboard");
@@ -1695,6 +1697,7 @@
     await loadPlans();
     db.auth.onAuthStateChange((_event, session) => {
       currentUser = session?.user || null;
+      if (session) hide("resendConfirmationBtn");
       setTimeout(() => refreshAuth(), 0);
     });
     await refreshAuth();
