@@ -918,8 +918,10 @@
     }
     host.innerHTML = rows.length ? rows.map((booking) => {
       const base = Number(booking.pricing_plans?.price || 0);
-      const couponDiscount = Number(booking.discount_amount || 0);
       const gameDiscount = Number(booking.reward_discount_amount || 0);
+      // discount_amount stores the combined coupon + game discount in the booking SQL.
+      // Subtract the separately stored game amount to avoid displaying it twice.
+      const couponDiscount = Math.max(0, Number(booking.discount_amount || 0) - gameDiscount);
       const totalDiscount = couponDiscount + gameDiscount;
       const finalBill = Number.isFinite(Number(booking.final_amount))
         ? Number(booking.final_amount)
@@ -1285,8 +1287,9 @@
           "Housekeeping service";
         const shortId = String(booking.id || "").slice(0, 8).toUpperCase();
         const basePrice = Number(allPlans.find((plan) => String(plan.id) === String(booking.plan_id))?.price || 0);
-        const couponDiscount = Number(booking.discount_amount || 0);
         const gameDiscount = Number(booking.reward_discount_amount || 0);
+        // discount_amount stores the combined coupon + game discount in the booking SQL.
+        const couponDiscount = Math.max(0, Number(booking.discount_amount || 0) - gameDiscount);
         const totalDiscount = couponDiscount + gameDiscount;
         const finalBill = Number.isFinite(Number(booking.final_amount))
           ? Number(booking.final_amount)
