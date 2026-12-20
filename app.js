@@ -408,15 +408,113 @@
 
     if (error) {
       message("authMsg", error.message, true);
+      if (/already registered|email not confirmed|rate limit/i.test(error.message || "")) {
+        show("resendConfirmationBtn");
+      }
       return;
     }
 
     if (data.session) {
+      hide("resendConfirmationBtn");
       message("authMsg", "Account created successfully.");
       await refreshAuth();
     } else {
-      message("authMsg", "Account created. Check your email to confirm it.");
+      show("resendConfirmationBtn");
+      message("authMsg", "Account created. Check your email to confirm it. If it does not arrive, use the button below.");
     }
+  }
+
+  /* =========================================
+     RESEND SIGNUP CONFIRMATION EMAIL
+     ========================================= */
+
+  const RESEND_COOLDOWN_SECONDS = 60;
+  const RESEND_COOLDOWN_KEY = "cleanpulse-confirmation-resend-v1";
+  let resendCountdownTimer = null;
+
+  function getResendCooldown(email) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(RESEND_COOLDOWN_KEY) || "{}");
+      const until = Number(saved[String(email || "").trim().toLowerCase()] || 0);
+      return Math.max(0, Math.ceil((until - Date.now()) / 1000));
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function startResendCooldown(email) {
+    const key = String(email || "").trim().toLowerCase();
+    const until = Date.now() + RESEND_COOLDOWN_SECONDS * 1000;
+    try {
+      const saved = JSON.parse(localStorage.getItem(RESEND_COOLDOWN_KEY) || "{}");
+      saved[key] = until;
+      localStorage.setItem(RESEND_COOLDOWN_KEY, JSON.stringify(saved));
+    } catch (_) {}
+
+    const button = $("resendConfirmationBtn");
+    if (!button) return;
+    button.disabled = true;
+    if (resendCountdownTimer) clearInterval(resendCountdownTimer);
+
+    const update = () => {
+      const remaining = getResendCooldown(key);
+      if (remaining <= 0) {
+        clearInterval(resendCountdownTimer);
+        resendCountdownTimer = null;
+        button.disabled = false;
+        button.textContent = "Resend Confirmation Email";
+        return;
+      }
+      button.textContent = "Resend available in " + remaining + "s";
+    };
+    update();
+    resendCountdownTimer = setInterval(update, 1000);
+  }
+
+  function restoreResendCooldown() {
+    const email = $("customerEmail")?.value || "";
+    const button = $("resendConfirmationBtn");
+    if (!button || !email) return;
+    const remaining = getResendCooldown(email);
+    if (remaining > 0) startResendCooldown(email);
+  }
+
+  async function resendConfirmationEmail() {
+    if (!db) {
+      message("authMsg", "Database connection is not ready.", true);
+      return;
+    }
+    const email = String($("customerEmail")?.value || "").trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      message("authMsg", "Enter the same valid email address you used to sign up.", true);
+      $("customerEmail")?.focus();
+      return;
+    }
+    const remaining = getResendCooldown(email);
+    if (remaining > 0) {
+      message("authMsg", "Please wait " + remaining + " second(s) before requesting another confirmation email.", true);
+      startResendCooldown(email);
+      return;
+    }
+
+    const button = $("resendConfirmationBtn");
+    if (button) button.disabled = true;
+    startResendCooldown(email);
+    message("authMsg", "Requesting a new confirmation email...");
+
+    const { error } = await db.auth.resend({
+      type: "signup",
+      email,
+      options: {
+        emailRedirectTo: "https://cleanpulsehousekeeping-cpu.github.io/cleanpulse-housekeeping/"
+      }
+    });
+
+    if (error) {
+      message("authMsg", "Could not resend confirmation email: " + error.message, true);
+      return;
+    }
+    message("authMsg", "Confirmation email requested. Check your Inbox and Spam folder.");
   }
 
   /* =========================================
@@ -511,6 +609,7 @@
     });
 
     if (error) {
+      if (/email not confirmed/i.test(error.message || "")) show("resendConfirmationBtn");
       if (isCredentialFailure(error)) {
         const waitSeconds = recordAuthFailure(email);
         message("authMsg", error.message + " Next attempt allowed after " + waitSeconds + " second(s).", true);
@@ -1413,10 +1512,13 @@
   }
 
   $("inquiryForm")?.addEventListener("submit", submitInquiry);
+  restoreResendCooldown();
   $("authForm")?.addEventListener("submit", customerSignup);
   $("showLoginTab")?.addEventListener("click", () => setAuthMode("login"));
   $("showSignupTab")?.addEventListener("click", () => setAuthMode("signup"));
   $("loginBtn")?.addEventListener("click", customerLogin);
+  $("resendConfirmationBtn")?.addEventListener("click", resendConfirmationEmail);
+  $("customerEmail")?.addEventListener("input", restoreResendCooldown);
   $("googleLoginBtn")?.addEventListener("click", googleLogin);
   $("adminLoginForm")?.addEventListener("submit", adminLogin);
   $("bookingForm")?.addEventListener("submit", submitBooking);
