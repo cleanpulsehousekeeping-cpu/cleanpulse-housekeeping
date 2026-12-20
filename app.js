@@ -442,14 +442,16 @@
     }
   }
 
-  function startResendCooldown(email) {
+  function startResendCooldown(email, persist = true) {
     const key = String(email || "").trim().toLowerCase();
-    const until = Date.now() + RESEND_COOLDOWN_SECONDS * 1000;
-    try {
-      const saved = JSON.parse(localStorage.getItem(RESEND_COOLDOWN_KEY) || "{}");
-      saved[key] = until;
-      localStorage.setItem(RESEND_COOLDOWN_KEY, JSON.stringify(saved));
-    } catch (_) {}
+    if (persist) {
+      const until = Date.now() + RESEND_COOLDOWN_SECONDS * 1000;
+      try {
+        const saved = JSON.parse(localStorage.getItem(RESEND_COOLDOWN_KEY) || "{}");
+        saved[key] = until;
+        localStorage.setItem(RESEND_COOLDOWN_KEY, JSON.stringify(saved));
+      } catch (_) {}
+    }
 
     const button = $("resendConfirmationBtn");
     if (!button) return;
@@ -476,7 +478,7 @@
     const button = $("resendConfirmationBtn");
     if (!button || !email) return;
     const remaining = getResendCooldown(email);
-    if (remaining > 0) startResendCooldown(email);
+    if (remaining > 0) startResendCooldown(email, false);
   }
 
   async function resendConfirmationEmail() {
