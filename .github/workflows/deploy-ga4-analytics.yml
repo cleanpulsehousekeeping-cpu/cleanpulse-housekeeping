@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "supabase/functions/ga4-analytics/**"
+      - ".github/workflows/deploy-ga4-analytics.yml"
 
 jobs:
   deploy:
