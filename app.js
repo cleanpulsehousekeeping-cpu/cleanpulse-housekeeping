@@ -408,7 +408,7 @@
      ========================================= */
 
   const AUTH_LOCK_KEY = "cleanpulse-auth-lock-v1";
-  const AUTH_WAIT_SECONDS = [5, 15, 30, 60, 120, 300, 600, 900];
+  const AUTH_WAIT_SECONDS = [10, 30, 60, 300, 900];
 
   function readAuthLock(email) {
     const key = String(email || "").trim().toLowerCase();
