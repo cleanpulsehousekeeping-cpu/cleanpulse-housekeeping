@@ -1630,6 +1630,8 @@
     const button = event.target.closest("[data-save-booking]");
     if (button) saveBookingStatus(button.dataset.saveBooking);
   });
+  $("refreshGa4Btn")?.addEventListener("click", loadGa4Analytics);
+  $("ga4Range")?.addEventListener("change", loadGa4Analytics);
   $("adminTabs")?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-tab]");
     if (button) switchAdminTab(button.dataset.tab);
