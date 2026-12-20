@@ -1,4 +1,5 @@
 // CleanPulse GA4 Analytics proxy. Keep service-account credentials in Supabase secrets only.
+// Deployment workflow pinned to a fixed Supabase CLI version.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const cors = {
