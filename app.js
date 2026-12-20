@@ -403,6 +403,66 @@
     }
   }
 
+  /* =========================================
+     LOGIN RATE LIMIT / ESCALATING WAIT
+     ========================================= */
+
+  const AUTH_LOCK_KEY = "cleanpulse-auth-lock-v1";
+  const AUTH_WAIT_SECONDS = [5, 15, 30, 60, 120, 300, 600, 900];
+
+  function readAuthLock(email) {
+    const key = String(email || "").trim().toLowerCase();
+    if (!key) return { attempts: 0, until: 0 };
+    try {
+      const all = JSON.parse(localStorage.getItem(AUTH_LOCK_KEY) || "{}");
+      const item = all[key] || { attempts: 0, until: 0 };
+      return {
+        attempts: Math.max(0, Number(item.attempts) || 0),
+        until: Math.max(0, Number(item.until) || 0)
+      };
+    } catch (_) {
+      return { attempts: 0, until: 0 };
+    }
+  }
+
+  function authWaitRemaining(email) {
+    return Math.max(0, readAuthLock(email).until - Date.now());
+  }
+
+  function recordAuthFailure(email) {
+    const key = String(email || "").trim().toLowerCase();
+    if (!key) return 0;
+    const previous = readAuthLock(key);
+    const attempts = previous.attempts + 1;
+    const seconds = AUTH_WAIT_SECONDS[Math.min(attempts - 1, AUTH_WAIT_SECONDS.length - 1)];
+    try {
+      const all = JSON.parse(localStorage.getItem(AUTH_LOCK_KEY) || "{}");
+      all[key] = { attempts, until: Date.now() + seconds * 1000 };
+      localStorage.setItem(AUTH_LOCK_KEY, JSON.stringify(all));
+    } catch (_) {}
+    return seconds;
+  }
+
+  function clearAuthFailures(email) {
+    const key = String(email || "").trim().toLowerCase();
+    if (!key) return;
+    try {
+      const all = JSON.parse(localStorage.getItem(AUTH_LOCK_KEY) || "{}");
+      delete all[key];
+      localStorage.setItem(AUTH_LOCK_KEY, JSON.stringify(all));
+    } catch (_) {}
+  }
+
+  function isCredentialFailure(error) {
+    const msg = String(error?.message || "").toLowerCase();
+    return /invalid login credentials|invalid password|email or password|invalid email or password/.test(msg);
+  }
+
+  function showAuthWait(targetId, remainingMs) {
+    const seconds = Math.max(1, Math.ceil(remainingMs / 1000));
+    message(targetId, "Too many incorrect attempts. Please wait " + seconds + " second(s) before trying again.", true);
+  }
+
   async function customerLogin() {
     if (!db) {
       message("authMsg", "Database is not connected.", true);
@@ -421,6 +481,12 @@
       return;
     }
 
+    const remaining = authWaitRemaining(email);
+    if (remaining > 0) {
+      showAuthWait("authMsg", remaining);
+      return;
+    }
+
     message("authMsg", "Logging in...");
 
     const { error } = await db.auth.signInWithPassword({
@@ -429,10 +495,16 @@
     });
 
     if (error) {
-      message("authMsg", error.message, true);
+      if (isCredentialFailure(error)) {
+        const waitSeconds = recordAuthFailure(email);
+        message("authMsg", error.message + " Next attempt allowed after " + waitSeconds + " second(s).", true);
+      } else {
+        message("authMsg", error.message, true);
+      }
       return;
     }
 
+    clearAuthFailures(email);
     message("authMsg", "Login successful.");
     await refreshAuth();
   }
@@ -573,19 +645,32 @@
     }
 
     const v = formValues(event.currentTarget);
+    const adminEmail = String(v.adminEmail || "").trim();
+
+    const remaining = authWaitRemaining(adminEmail);
+    if (remaining > 0) {
+      showAuthWait("adminMsg", remaining);
+      return;
+    }
 
     message("adminMsg", "Checking admin account...");
 
     const { error } = await db.auth.signInWithPassword({
-      email: v.adminEmail,
+      email: adminEmail,
       password: v.adminPassword
     });
 
     if (error) {
-      message("adminMsg", error.message, true);
+      if (isCredentialFailure(error)) {
+        const waitSeconds = recordAuthFailure(adminEmail);
+        message("adminMsg", error.message + " Next attempt allowed after " + waitSeconds + " second(s).", true);
+      } else {
+        message("adminMsg", error.message, true);
+      }
       return;
     }
 
+    clearAuthFailures(adminEmail);
     const { data } = await db.auth.getUser();
     const account = data.user;
 
