@@ -91,7 +91,7 @@
           <input class="signup-only" id="customerName" name="full_name" type="text" placeholder="Your full name" required>
 
           <label class="signup-only" for="customerPhone">Phone Number</label>
-          <input class="signup-only" id="customerPhone" name="phone" type="tel" placeholder="10-digit mobile number" required>
+          <input class="signup-only" id="customerPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required>
           <label class="signup-only" for="referralCode">Referral Code (Optional)</label>
           <input class="signup-only" id="referralCode" name="referral_code" type="text" placeholder="Friend’s referral code">
 
@@ -150,9 +150,9 @@
         <input id="startDate" name="start_date" type="date" required>
 
         <label for="bookingPhone">Customer Phone Number</label>
-        <input id="bookingPhone" name="customerPhone" type="tel" inputmode="tel"
+        <input id="bookingPhone" name="customerPhone" type="tel" inputmode="numeric"
           autocomplete="tel" placeholder="Enter 10-digit mobile number"
-          minlength="10" maxlength="15" required>
+          pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required>
 
         <label for="bookingAddress">Full Address</label>
         <textarea id="bookingAddress" name="address" rows="3" required></textarea>
@@ -327,7 +327,7 @@
           <input id="inquiryName" name="name" required>
 
           <label for="inquiryPhone">Phone Number</label>
-          <input id="inquiryPhone" name="phone" type="tel" required>
+          <input id="inquiryPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required>
 
           <label for="inquiryEmail">Email (Optional)</label>
           <input id="inquiryEmail" name="email" type="email">
@@ -448,7 +448,7 @@
             <label for="staffName">Staff Name</label>
             <input id="staffName" name="full_name" required>
             <label for="staffPhone">Phone Number</label>
-            <input id="staffPhone" name="phone" required>
+            <input id="staffPhone" name="phone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required>
             <label for="staffRole">Job Role</label>
             <input id="staffRole" name="job_title" value="Housekeeping Staff">
             <label for="staffStatus">Status</label>
