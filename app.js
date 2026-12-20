@@ -291,6 +291,22 @@
       message("inquiryMsg", "Database connection is not ready.", true);
       return;
     }
+    if (v.website) {
+      // Honeypot: silently reject basic automated form submissions.
+      form.reset();
+      return;
+    }
+    const inquiryPhoneDigits = digits(v.phone || v.inquiryPhone || "");
+    if (inquiryPhoneDigits.length !== 10 || !/^[6-9]/.test(inquiryPhoneDigits)) {
+      message("inquiryMsg", "Please enter a valid 10-digit Indian mobile number.", true);
+      return;
+    }
+    if (String(v.name || v.inquiryName || "").trim().length < 2 ||
+        String(v.address || v.inquiryAddress || "").trim().length < 5) {
+      message("inquiryMsg", "Please enter your name and a complete address.", true);
+      return;
+    }
+
     if (!currentUser || isAdmin) {
       message("inquiryMsg", "Please log in with your customer account before sending an inquiry.", true);
       $("customer")?.scrollIntoView({ behavior: "smooth" });
@@ -331,7 +347,7 @@
 
     if (notifyError) {
       console.error("Inquiry saved, but email notification failed:", notifyError);
-      message("Your enquiry was received, but the email notification could not be sent. Please contact us directly.", true);
+      message("inquiryMsg", "Your enquiry was received, but the email notification could not be sent. Please contact us directly.", true);
     } else {
       message("Thank you! Your enquiry has been received.");
     }
@@ -839,6 +855,10 @@
 
     const form = event.currentTarget;
     const v = formValues(form);
+    if (v.website) {
+      form.reset();
+      return;
+    }
 
     const planId = v.bookingPlan || v.plan_id || "";
     const propertyType = v.propertyType || v.property_type || "";
@@ -856,8 +876,8 @@
       return;
     }
 
-    if (!planId || !address || phoneDigits.length < 10 || phoneDigits.length > 15) {
-      message("bookingMsg", "Select a plan, enter your address and a valid phone number (10–15 digits).", true);
+    if (!planId || !address || phoneDigits.length !== 10 || !/^[6-9]/.test(phoneDigits)) {
+      message("bookingMsg", "Select a plan, enter your address and a valid 10-digit Indian mobile number.", true);
       return;
     }
 
