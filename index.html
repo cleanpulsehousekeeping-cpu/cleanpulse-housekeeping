@@ -135,6 +135,7 @@
       </div>
 
       <form id="bookingForm" class="form-card">
+        <div class="cp-honeypot" aria-hidden="true"><label for="bookingWebsite">Leave this field empty</label><input id="bookingWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <label for="bookingPlan">Select Plan</label>
         <select id="bookingPlan" name="plan_id" required></select>
 
@@ -323,6 +324,7 @@
 
         <form id="inquiryForm" class="form-card">
           <h3>Send an Inquiry</h3>
+          <div class="cp-honeypot" aria-hidden="true"><label for="inquiryWebsite">Leave this field empty</label><input id="inquiryWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <label for="inquiryName">Your Name</label>
           <input id="inquiryName" name="name" required>
 
