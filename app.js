@@ -30,7 +30,7 @@
   let adminCustomers = [];
   let adminCoupons = [];
   let settings = {
-    business_name: "CleanPulse Housekeeping",
+    business_name: "Deba Cleaning Service",
     phone: "+91 7477569655",
     whatsapp: "+917477569655",
     email: "cleanpulsehousekeeping@gmail.com",
@@ -125,7 +125,7 @@
     }
 
     document.querySelectorAll("[data-business-name]").forEach((el) => {
-      el.textContent = settings.business_name || "CleanPulse Housekeeping";
+      el.textContent = settings.business_name || "Deba Cleaning Service";
     });
   }
 
@@ -215,7 +215,7 @@
 
     // Never expose service names, prices or booking options to signed-out visitors.
     if (!currentUser) {
-      host.innerHTML = `<div class="plans-locked"><span class="lock-mark">⌑</span><strong>Members-only pricing</strong><p>Log in or create a CleanPulse account to unlock all service plans and prices.</p><a class="btn btn-primary" href="#customer">Login / Sign Up</a></div>`;
+      host.innerHTML = `<div class="plans-locked"><span class="lock-mark">⌑</span><strong>Members-only pricing</strong><p>Log in or create a Deba Cleaning Service account to unlock all service plans and prices.</p><a class="btn btn-primary" href="#customer">Login / Sign Up</a></div>`;
       const bookingSelect = $("bookingPlan");
       if (bookingSelect) bookingSelect.innerHTML = '<option value="">Log in to view plans</option>';
       return;
@@ -956,9 +956,9 @@
     if (button && button.dataset.ready !== "yes") {
       button.dataset.ready = "yes";
       button.addEventListener("click", async () => {
-        const invite = "Join CleanPulse Housekeeping with my referral code " + code + ": " + link;
+        const invite = "Join Deba Cleaning Service with my referral code " + code + ": " + link;
         try {
-          if (navigator.share) await navigator.share({ title: "CleanPulse referral", text: invite, url: link });
+          if (navigator.share) await navigator.share({ title: "Deba Cleaning Service referral", text: invite, url: link });
           else { await navigator.clipboard.writeText(invite); notify("Referral link copied."); }
         } catch (e) {
           if (e?.name !== "AbortError") {
